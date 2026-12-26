@@ -1,0 +1,5 @@
+ready pid=<pid> go=go1.27.5 inline=false setup_ns=78672334
+fixture=A bytes=121 sha256=5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7
+Read label=A deferreturn=0x0 openDeferSlot=0x2a8 typedescBytes=680
+load label=A hit=false
+fatal error: missing deferreturn

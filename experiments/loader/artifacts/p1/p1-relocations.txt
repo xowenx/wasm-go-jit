@@ -1,0 +1,8 @@
+dyn/va.adjust STEXT nosplit size=10 align=0x0 args=0x8 locals=0x0 funcid=0x0
+dyn/va.Eval STEXT size=66 align=0x0 args=0x8 locals=0x10 funcid=0x0
+	rel 19+4 t=R_CALL dyn/va.adjust+0
+	rel 33+4 t=R_PCREL go:string."abcDEF!@"+0
+dyn/vb.adjust STEXT nosplit size=10 align=0x0 args=0x8 locals=0x0 funcid=0x0
+dyn/vb.Eval STEXT size=66 align=0x0 args=0x8 locals=0x10 funcid=0x0
+	rel 19+4 t=R_CALL dyn/vb.adjust+0
+	rel 33+4 t=R_PCREL go:string."abcDEF!@"+0

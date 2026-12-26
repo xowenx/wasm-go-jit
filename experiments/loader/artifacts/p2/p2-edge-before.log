@@ -1,0 +1,4 @@
+meta LoopRecover deferreturn=0x0
+LoopRecover deferreturn static=0x98 dynamic=0x0
+static 801
+fatal error: no deferreturn

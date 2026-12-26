@@ -1,0 +1,100 @@
+package main
+
+import (
+	wasm "MOD"
+	"MOD/api"
+	"context"
+	"crypto/sha256"
+	"fmt"
+	"os"
+	"runtime"
+	"strings"
+	/*SPECIAL*/)
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+func check(c bool, s string) {
+	if !c {
+		panic(s)
+	}
+}
+func main() {
+	ctx := context.Background()
+	cfg := wasm.NewRuntimeConfigInterpreter()
+	if os.Args[1] == "compiler" {
+		cfg = wasm.NewRuntimeConfigCompiler()
+	}
+	/*FEATURES*/
+	r := wasm.NewRuntimeWithConfig(ctx, cfg)
+	defer r.Close(ctx)
+	pauses := 0
+	_, err := r.NewHostModuleBuilder("env").NewFunctionBuilder().WithFunc(func() { pauses++ }).Export("pause").Instantiate(ctx)
+	must(err)
+	fmt.Println("host", runtime.Version(), runtime.GOOS, runtime.GOARCH, "mode", os.Args[1])
+	for _, k := range []string{"A", "B", "C"} {
+		func() {
+			b, err := os.ReadFile(os.Args[2] + "/" + k + ".wasm")
+			must(err)
+			fmt.Printf("input=%s len=%d sha=%x\n", k, len(b), sha256.Sum256(b))
+			/*PRE*/
+			c, err := r.CompileModule(ctx, b)
+			if err != nil {
+				fmt.Printf("reject=%s reason=%v\n", k, err)
+				return
+			}
+			defer c.Close(ctx)
+			makeInst := func(name string) api.Module {
+				m, e := r.InstantiateModule(ctx, c, wasm.NewModuleConfig().WithName(k+name))
+				must(e)
+				return m
+			}
+			m := makeInst("one")
+			defer m.Close(ctx)
+			eval := func(m api.Module, x int32) int32 {
+				ret, e := m.ExportedFunction("eval").Call(ctx, uint64(uint32(x)))
+				must(e)
+				return int32(ret[0])
+			}
+			read := func(m api.Module) int32 {
+				ret, e := m.ExportedFunction("read").Call(ctx)
+				must(e)
+				return int32(ret[0])
+			}
+			trap := func(m api.Module) {
+				_, e := m.ExportedFunction("read").Call(ctx)
+				check(e != nil, "missing trap")
+				msg := strings.SplitN(e.Error(), "\n", 2)[0]
+				fmt.Printf("trap=%s reason=%s\n", k, msg)
+				check(strings.Contains(strings.ToLower(msg), "null"), "unexpected trap")
+			}
+			offset := int32(25)
+			if k == "C" {
+				offset = 26
+			}
+			expected := 17 + offset
+			before := pauses
+			trap(m)
+			check(eval(m, 17) == expected, "eval")
+			runtime.GC()
+			if k == "A" {
+				trap(m)
+			} else {
+				check(read(m) == 17, "lost object after GC")
+			}
+			other := makeInst("two")
+			defer other.Close(ctx)
+			trap(other)
+			check(eval(other, -40) == -40+offset, "negative")
+			if k != "A" {
+				check(read(other) == -40 && read(m) == 17, "alias")
+			}
+			check(eval(m, 2147483647) == int32(2147483647)+offset, "wrap")
+			check(pauses-before == 3, "callback count")
+			/*POST*/
+			fmt.Printf("PASS %s eval=%d retained=%v forcedGC=true isolated=true wrap=true pause_count=3\n", k, expected, k != "A")
+		}()
+	}
+}

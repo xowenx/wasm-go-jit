@@ -1,0 +1,31 @@
++ go build .
+package github.com/eh-steve/goloader
+	imports github.com/eh-steve/goloader/objabi/symkind: build constraints exclude all Go files in <lab>/src/eh/objabi/symkind
+package github.com/eh-steve/goloader
+	imports github.com/eh-steve/goloader/objabi/dataindex: build constraints exclude all Go files in <lab>/src/eh/objabi/dataindex
+package github.com/eh-steve/goloader
+	imports github.com/eh-steve/goloader/objabi/reloctype: build constraints exclude all Go files in <lab>/src/eh/objabi/reloctype
+package github.com/eh-steve/goloader
+	imports github.com/eh-steve/goloader/objabi/tls: build constraints exclude all Go files in <lab>/src/eh/objabi/tls
+root exit=1
++ go build -o <lab>/work/eh/patchgc ./patchgc
+package github.com/eh-steve/goloader/jit/patchgc
+	imports github.com/eh-steve/goloader/objabi/symkind: build constraints exclude all Go files in <lab>/cache/mod/github.com/eh-steve/goloader@v0.0.0-20240111193324-64f971021f52/objabi/symkind
+package github.com/eh-steve/goloader/jit/patchgc
+	imports github.com/eh-steve/goloader/objabi/dataindex: build constraints exclude all Go files in <lab>/cache/mod/github.com/eh-steve/goloader@v0.0.0-20240111193324-64f971021f52/objabi/dataindex
+package github.com/eh-steve/goloader/jit/patchgc
+	imports github.com/eh-steve/goloader/objabi/reloctype: build constraints exclude all Go files in <lab>/cache/mod/github.com/eh-steve/goloader@v0.0.0-20240111193324-64f971021f52/objabi/reloctype
+package github.com/eh-steve/goloader/jit/patchgc
+	imports github.com/eh-steve/goloader/objabi/tls: build constraints exclude all Go files in <lab>/cache/mod/github.com/eh-steve/goloader@v0.0.0-20240111193324-64f971021f52/objabi/tls
+patchgc build exit=1
+package github.com/eh-steve/goloader/jit
+	imports github.com/eh-steve/goloader/objabi/symkind: build constraints exclude all Go files in <lab>/cache/mod/github.com/eh-steve/goloader@v0.0.0-20240111193324-64f971021f52/objabi/symkind
+package github.com/eh-steve/goloader/jit
+	imports github.com/eh-steve/goloader/objabi/dataindex: build constraints exclude all Go files in <lab>/cache/mod/github.com/eh-steve/goloader@v0.0.0-20240111193324-64f971021f52/objabi/dataindex
+package github.com/eh-steve/goloader/jit
+	imports github.com/eh-steve/goloader/objabi/reloctype: build constraints exclude all Go files in <lab>/cache/mod/github.com/eh-steve/goloader@v0.0.0-20240111193324-64f971021f52/objabi/reloctype
+package github.com/eh-steve/goloader/jit
+	imports github.com/eh-steve/goloader/objabi/tls: build constraints exclude all Go files in <lab>/cache/mod/github.com/eh-steve/goloader@v0.0.0-20240111193324-64f971021f52/objabi/tls
+FAIL	github.com/eh-steve/goloader/jit [setup failed]
+FAIL
+jit test build exit=1

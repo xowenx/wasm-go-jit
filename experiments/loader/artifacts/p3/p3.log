@@ -1,0 +1,84 @@
+dyn/roots.Hold codeMap=4096 dataMap=4096 pclntab=636 mapping=r-xp
+Store runtime.writeBarrier targetMatches=true
+Store runtime.gcWriteBarrier2 targetMatches=true
+stack probe.local/lab/roots.Drop id=1 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=91 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=201 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=331 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=2 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=92 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=202 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=332 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=3 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=93 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=203 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=333 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=4 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=94 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=204 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=334 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=5 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=95 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=205 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=335 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=6 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=96 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=206 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=336 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=7 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=97 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=207 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=337 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=8 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=98 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=208 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=338 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=9 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=99 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=209 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=339 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=10 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=100 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=210 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=340 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=11 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=101 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=211 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=341 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=12 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=102 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=212 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=342 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=13 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=103 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=213 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=343 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=14 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=104 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=214 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=344 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=15 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=105 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=215 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=345 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+stack probe.local/lab/roots.Drop id=16 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack probe.local/lab/roots.Hold id=106 stackMoved=true localIndex=-1 bits=-1 map= parkedLive=true identityChecked=true gcUntilNil=1
+stack dyn/roots.Drop id=216 stackMoved=true localIndex=2 bits=0 map= parkedLive=false identityChecked=false gcUntilNil=1
+stack dyn/roots.Hold id=346 stackMoved=true pcOffset=48 localIndex=2 bits=1 map=01 parkedLive=true identityChecked=true gcUntilNil=1
+barrier static round=1 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier static round=2 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier static round=3 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier static round=4 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier static round=5 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier static round=6 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier static round=7 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier static round=8 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier dynamic round=1 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier dynamic round=2 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier dynamic round=3 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier dynamic round=4 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier dynamic round=5 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier dynamic round=6 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier dynamic round=7 phase=mark enabled=1 identity=ok gcUntilNil=1
+barrier dynamic round=8 phase=mark enabled=1 identity=ok gcUntilNil=1
+PASS P3

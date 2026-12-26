@@ -1,0 +1,16 @@
+CGO_ENABLED=1
++ go build -o <lab>/work/baseline/loader github.com/pkujhd/goloader/examples/loader
+	build	CGO_ENABLED=1
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	vcs.revision=597f583be1faa4efd9ed8df8d12a56630838af1a
++ timeout -k 2s 20s <lab>/work/baseline/loader -o <lab>/work/baseline/const.o -run main.main
+LoaderString: 0
+LoaderString: 1
+exit=0
++ timeout -k 2s 20s <lab>/work/baseline/loader -o <lab>/work/baseline/base.o -run main.main
+exit=0
++ timeout -k 2s 20s <lab>/work/baseline/loader -o <lab>/work/baseline/gctest.o -run main.main
+I am a string 1000
+I am a string 1000
+exit=0

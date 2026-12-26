@@ -1,0 +1,254 @@
+diff --git a/link/addcgosymbol.go b/link/addcgosymbol.go
+index e600921..19d55c1 100644
+--- a/link/addcgosymbol.go
++++ b/link/addcgosymbol.go
+@@ -1,3 +1,5 @@
++//go:build cgo
++
+ package link
+ 
+ import (
+diff --git a/link/ld.go b/link/ld.go
+index 4dfcf59..1300d96 100644
+--- a/link/ld.go
++++ b/link/ld.go
+@@ -8,6 +8,8 @@ import (
+ 	"reflect"
+ 	"runtime"
+ 	"strings"
++	"syscall"
++	"time"
+ 	"unsafe"
+ 
+ 	"github.com/pkujhd/goloader/constants"
+@@ -60,6 +62,7 @@ type CodeModule struct {
+ 	Syms      map[string]uintptr
+ 	stringMap map[string]*string
+ 	module    *moduledata
++	LinkUntil time.Time
+ }
+ 
+ type LinkerData struct {
+@@ -597,7 +600,7 @@ func Load(linker *Linker, symPtr map[string]uintptr) (codeModule *CodeModule, er
+ 	dataSeg.dataOff = 0
+ 	dataByte, err := MmapData(dataSeg.maxLen)
+ 	if err != nil {
+-		_ = Munmap(dataSeg.dataByte)
++		_ = Munmap(codeSeg.codeByte)
+ 		return nil, err
+ 	}
+ 	dataSeg.dataByte = dataByte
+@@ -616,6 +619,13 @@ func Load(linker *Linker, symPtr map[string]uintptr) (codeModule *CodeModule, er
+ 	copy(dataSeg.dataByte[dataSeg.dataOff:], linker.NoPtrBss)
+ 	dataSeg.dataOff += dataSeg.noPtrBssLen
+ 
++	registered := false
++	defer func() {
++		if !registered {
++			_ = Munmap(dataSeg.dataByte)
++			_ = Munmap(codeSeg.codeByte)
++		}
++	}()
+ 	codeModule.stringMap = linker.StringMap
+ 
+ 	linker.adaptSymbolOffset(codeModule)
+@@ -623,7 +633,12 @@ func Load(linker *Linker, symPtr map[string]uintptr) (codeModule *CodeModule, er
+ 	var symbolMap map[string]uintptr
+ 	if symbolMap, err = linker.addSymbolMap(symPtr, codeModule); err == nil {
+ 		if err = linker.relocate(codeModule, symbolMap, symPtr); err == nil {
++			codeModule.LinkUntil = time.Now()
++			if err := syscall.Mprotect(codeByte, syscall.PROT_READ|syscall.PROT_EXEC); err != nil {
++				return nil, err
++			}
+ 			if err = linker.buildModule(codeModule, symbolMap, symPtr); err == nil {
++				registered = true
+ 				MakeThreadJITCodeExecutable(uintptr(codeModule.codeBase), codeSeg.maxLen)
+ 				if err = linker.doInitialize(symPtr, symbolMap); err == nil {
+ 					return codeModule, err
+diff --git a/link/readobj.go b/link/readobj.go
+index 18863e6..279d375 100644
+--- a/link/readobj.go
++++ b/link/readobj.go
+@@ -27,6 +27,10 @@ func (linker *Linker) readObj(file, pkgPath string) error {
+ 	if err := pkg.Symbols(); err != nil {
+ 		return fmt.Errorf("read error: %v", err)
+ 	}
++	return linker.addReadPkg(pkg)
++}
++
++func (linker *Linker) addReadPkg(pkg obj.Pkg) error {
+ 	if linker.Arch != nil && linker.Arch.Name != pkg.Arch {
+ 		return fmt.Errorf("read obj error: Arch %s != Arch %s", linker.Arch.Name, pkg.Arch)
+ 	} else {
+diff --git a/mmap/mmap_linux_amd64.go b/mmap/mmap_linux_amd64.go
+index 7a202ba..96f7e2c 100644
+--- a/mmap/mmap_linux_amd64.go
++++ b/mmap/mmap_linux_amd64.go
+@@ -16,7 +16,7 @@ func Mmap(size int) ([]byte, error) {
+ 		0,
+ 		0,
+ 		size,
+-		syscall.PROT_READ|syscall.PROT_WRITE|syscall.PROT_EXEC,
++		syscall.PROT_READ|syscall.PROT_WRITE,
+ 		syscall.MAP_PRIVATE|syscall.MAP_ANON|syscall.MAP_32BIT)
+ 	if err != nil {
+ 		err = os.NewSyscallError("syscall.Mmap", err)
+diff --git a/obj/readobj.1.16.go b/obj/readobj.1.16.go
+index 383b617..86de742 100644
+--- a/obj/readobj.1.16.go
++++ b/obj/readobj.1.16.go
+@@ -101,6 +101,12 @@ func (pkg *Pkg) Symbols() error {
+ 	if err != nil {
+ 		return err
+ 	}
++	return pkg.readArchive(a, file)
++}
++
++func (pkg *Pkg) readArchive(a *archive.Archive, file interface {
++	ReadAt([]byte, int64) (int, error)
++}) error {
+ 	goArchive := Archive{
+ 		symVersions: make([]map[string]symIndex, 0),
+ 		refNames:    make(map[goobj.SymRef]string, 0),
+@@ -161,7 +167,7 @@ func (pkg *Pkg) Symbols() error {
+ 		case archive.EntryNativeObj:
+ 			//CGo files must be parsed by an elf/macho etc. native reader
+ 		default:
+-			return fmt.Errorf("Parse open %s: unrecognized archive member %s\n", file.Name(), e.Name)
++			return fmt.Errorf("Parse open %s: unrecognized archive member %s\n", pkg.File, e.Name)
+ 		}
+ 	}
+ 	return nil
+diff --git a/link/nocgo.go b/link/nocgo.go
+new file mode 100644
+index 0000000..c35bb51
+--- /dev/null
++++ b/link/nocgo.go
+@@ -0,0 +1,12 @@
++//go:build !cgo
++
++package link
++
++import "fmt"
++
++func (linker *Linker) AddCgoSymbols(symPtr map[string]uintptr) error {
++	if len(linker.CgoImportMap) != 0 {
++		return fmt.Errorf("cgo imports not supported in this probe")
++	}
++	return nil
++}
+diff --git a/link/memory.go b/link/memory.go
+new file mode 100644
+index 0000000..038574e
+--- /dev/null
++++ b/link/memory.go
+@@ -0,0 +1,29 @@
++package link
++
++import (
++	"fmt"
++	"github.com/pkujhd/goloader/obj"
++)
++
++func ReadMemory(raw []byte, name string) (*Linker, error) {
++	l := initLinker()
++	pkg := obj.Pkg{Syms: make(map[string]*obj.ObjSymbol), CgoImports: make(map[string]*obj.CgoImport), File: "(memory)", PkgPath: name}
++	if err := pkg.Memory(raw); err != nil {
++		return nil, err
++	}
++	if err := l.addReadPkg(pkg); err != nil {
++		return nil, err
++	}
++	l.resolveSymbols()
++	l.initPcHeader()
++	if err := l.addSymbols(); err != nil {
++		return nil, err
++	}
++	if len(l.Code) == 0 {
++		return nil, fmt.Errorf("empty code")
++	}
++	return l, nil
++}
++func (m *CodeModule) Bounds() (uintptr, uintptr, int, int, int) {
++	return m.module.minpc, m.module.maxpc, len(m.codeByte), len(m.dataByte), len(m.module.pclntable)
++}
+diff --git a/obj/memory.go b/obj/memory.go
+new file mode 100644
+index 0000000..6788d3e
+--- /dev/null
++++ b/obj/memory.go
+@@ -0,0 +1,74 @@
++package obj
++
++import (
++	"bytes"
++	"cmd/objfile/archive"
++	"cmd/objfile/goobj"
++	"cmd/objfile/objabi"
++	"fmt"
++	"strconv"
++	"strings"
++)
++
++// Only the two-member archive emitted by this toolchain for trusted pure Go inputs.
++// This is not a validator for untrusted guest code.
++func ObjectBytes(blob []byte) ([]byte, error) {
++	if !bytes.HasPrefix(blob, []byte("!<arch>\n")) {
++		return nil, fmt.Errorf("archive magic")
++	}
++	data := blob[8:]
++	var obj []byte
++	for _, name := range []string{"__.PKGDEF", "_go_.o"} {
++		if len(data) < 60 || string(data[58:60]) != "`\n" || strings.TrimSpace(string(data[:16])) != name {
++			return nil, fmt.Errorf("archive header %s", name)
++		}
++		n, err := strconv.Atoi(strings.TrimSpace(string(data[48:58])))
++		data = data[60:]
++		if err != nil || n < 1 || n > len(data) || (n&1) > len(data)-n {
++			return nil, fmt.Errorf("archive size %s", name)
++		}
++		member := data[:n]
++		if !bytes.HasPrefix(member, []byte(objabi.HeaderString())) {
++			return nil, fmt.Errorf("ABI or version mismatch in %s", name)
++		}
++		data = data[n+(n&1):]
++		if name == "_go_.o" {
++			i := bytes.Index(member, []byte("\n!\n"))
++			if i < 0 || bytes.Contains(member[:i], []byte("cgo")) {
++				return nil, fmt.Errorf("unexpected object header")
++			}
++			obj = member[i+3:]
++		}
++	}
++	if len(data) != 0 {
++		return nil, fmt.Errorf("unexpected archive members")
++	}
++	h := goobj.Header{Magic: goobj.Magic}
++	if len(obj) < h.Size() {
++		return nil, fmt.Errorf("object too short")
++	}
++	r := goobj.NewReaderFromBytes(obj, true)
++	if r == nil || h.Read(r) != nil {
++		return nil, fmt.Errorf("object magic")
++	}
++	prev := h.Size()
++	for _, off := range h.Offsets {
++		if int(off) < prev || int(off) > len(obj) {
++			return nil, fmt.Errorf("object block offsets")
++		}
++		prev = int(off)
++	}
++	if prev != len(obj) {
++		return nil, fmt.Errorf("object length")
++	}
++	return obj, nil
++}
++
++func (pkg *Pkg) Memory(blob []byte) error {
++	b, err := ObjectBytes(blob)
++	if err != nil {
++		return err
++	}
++	entry := archive.Entry{Name: "_go_.o", Type: archive.EntryGoObj, Obj: &archive.GoObj{Arch: "amd64", Data: archive.Data{Offset: 0, Size: int64(len(b))}}}
++	return pkg.readArchive(&archive.Archive{Entries: []archive.Entry{entry}}, bytes.NewReader(b))
++}

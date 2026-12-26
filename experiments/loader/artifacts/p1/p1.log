@@ -1,0 +1,14 @@
+Go go1.27.5 expected go object linux amd64 go1.27.5 GOAMD64=v1 X:regabiwrappers,regabiargs,dwarf5,jsonv2,greenteagc,randomizedheapbase64,sizespecializedmalloc
+dyn/va.Eval codeMap=4096 dataMap=4096 pclntab=428 mapping=r-xp
+A matches=4106 max=1640531630
+dyn/vb.Eval codeMap=4096 dataMap=4096 pclntab=428 mapping=r-xp
+B matches=4106 max=1640531706
+reject badMagic: archive magic | old A/B OK
+reject truncated: archive size _go_.o | old A/B OK
+reject version: ABI or version mismatch in __.PKGDEF | old A/B OK
+reject arch: ABI or version mismatch in __.PKGDEF | old A/B OK
+reject symbol: unresolve external:dyn/missing.Absent | old A/B OK
+reject reloc: unknown reloc type:RelocType(30000) sym:dyn/va.adjust | old A/B OK
+A-recheck matches=4106 max=1640531630
+B-recheck matches=4106 max=1640531706
+PASS

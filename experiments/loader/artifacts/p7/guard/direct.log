@@ -1,0 +1,7 @@
+load label=A hit=false
+PASS 16 explicit errors, old entry callable
+p7-mem-normal PASS
+p7-mem-normal-trace PASS
+p7-mem-noinline PASS
+p7-mem-noinline-trace PASS
+PASS old_result=42 new_result=43 escaped_77=102 samples_in_guest=81574 allstacks=202 concurrent_gc=96 calls=20863484 observed_versions=126 denied=1024 retained=128 published=127

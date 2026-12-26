@@ -1,0 +1,49 @@
++ cd src/hotgraft
++ git rev-parse HEAD
+886d4d69ef60d8c220b189aab8f1fc27a137ba8c
++ go version
+go version go1.27.5 linux/amd64
++ go env GOROOT CGO_ENABLED
+<lab>/tools/go
+0
++ timeout -k 5s 200s go test -count=1 -timeout 90s -gcflags=all=-l '-ldflags=-checklinkname=0 -s=false' -run '^(TestApply|TestDeferReturn)$' -v ./agent
+=== RUN   TestApply
+=== RUN   TestApply/string
+=== RUN   TestApply/method
+=== RUN   TestApply/method_through_an_interface
+=== RUN   TestApply/type_switch
+=== RUN   TestApply/error_type
+=== RUN   TestApply/jump_table
+=== RUN   TestApply/generic_body
+=== RUN   TestApply/panic
+=== RUN   TestApply/nil_dereference
+=== RUN   TestApply/recover
+=== RUN   TestApply/defers_in_a_loop
+=== RUN   TestApply/recover,_defer_in_a_loop
+=== RUN   TestApply/recover,_many_returns
+=== RUN   TestApply/names
+=== RUN   TestApply/stack_growth
+=== RUN   TestApply/new_function
+=== RUN   TestApply/new_variable
+--- PASS: TestApply (3.36s)
+    --- PASS: TestApply/string (0.45s)
+    --- PASS: TestApply/method (0.20s)
+    --- PASS: TestApply/method_through_an_interface (0.18s)
+    --- PASS: TestApply/type_switch (0.16s)
+    --- PASS: TestApply/error_type (0.17s)
+    --- PASS: TestApply/jump_table (0.16s)
+    --- PASS: TestApply/generic_body (0.16s)
+    --- PASS: TestApply/panic (0.17s)
+    --- PASS: TestApply/nil_dereference (0.18s)
+    --- PASS: TestApply/recover (0.16s)
+    --- PASS: TestApply/defers_in_a_loop (0.17s)
+    --- PASS: TestApply/recover,_defer_in_a_loop (0.16s)
+    --- PASS: TestApply/recover,_many_returns (0.18s)
+    --- PASS: TestApply/names (0.30s)
+    --- PASS: TestApply/stack_growth (0.21s)
+    --- PASS: TestApply/new_function (0.17s)
+    --- PASS: TestApply/new_variable (0.16s)
+=== RUN   TestDeferReturn
+--- PASS: TestDeferReturn (0.09s)
+PASS
+ok  	github.com/hamdiwanis/hotgraft/agent	3.473s

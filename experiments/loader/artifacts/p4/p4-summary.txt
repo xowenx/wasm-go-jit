@@ -1,0 +1,33 @@
+median/nearest-rank p95 | n loop_ms late_ms GC_end_ms PauseTotalDelta_us peer_steps GC_end_before_timestamp_count
+p4-1-default-trace dynamic 1 341.417/341.417 7.968/7.968 340.682/340.682 20.322/20.322 18.000/18.000 1
+p4-1-default-trace static 1 376.856/376.856 14.297/14.297 376.936/376.936 41.370/41.370 20.000/20.000 0
+  asyncPreempt events (one count per transition) {'dynamic': 17, 'static': 18} dynamic pc offsets [15, 28]
+p4-1-default dynamic 7 341.319/388.209 6.641/12.170 341.358/388.351 35.883/2281.679 18.000/21.000 2
+p4-1-default static 7 312.033/391.090 9.115/12.814 312.100/374.237 37.408/1835.586 16.000/21.000 1
+p4-1-off-trace dynamic 1 402.913/402.913 397.563/397.563 405.516/405.516 30.407/30.407 1.000/1.000 0
+p4-1-off-trace static 1 379.084/379.084 373.529/373.529 381.512/381.512 40.832/40.832 1.000/1.000 0
+  asyncPreempt events (one count per transition) {} dynamic pc offsets []
+p4-1-off dynamic 7 366.037/738.270 360.564/733.033 366.851/744.350 41.975/4738.418 2.000/2.000 0
+p4-1-off static 7 524.943/590.114 519.710/573.911 527.160/600.575 61.311/4022.237 1.000/3.000 0
+p4-4-default-trace dynamic 1 298.520/298.520 0.523/0.523 8.101/8.101 340.902/340.902 148.000/148.000 1
+p4-4-default-trace static 1 294.479/294.479 0.475/0.475 15.530/15.530 1614.007/1614.007 146.000/146.000 1
+  asyncPreempt events (one count per transition) {'dynamic': 18, 'static': 20} dynamic pc offsets [15, 28]
+p4-4-default dynamic 7 324.326/435.133 0.548/0.678 9.572/14.128 211.905/1234.863 162.000/216.000 7
+p4-4-default static 7 307.520/483.839 0.494/1.609 7.948/25.753 498.620/9617.440 153.000/239.000 7
+p4-4-off-trace dynamic 1 395.344/395.344 0.592/0.592 398.101/398.101 389706.957/389706.957 2.000/2.000 0
+p4-4-off-trace static 1 529.195/529.195 2.393/2.393 530.804/530.804 521760.512/521760.512 4.000/4.000 0
+  asyncPreempt events (one count per transition) {} dynamic pc offsets []
+p4-4-off dynamic 7 336.590/458.570 0.250/0.686 338.803/460.941 330804.232/453012.724 3.000/3.000 0
+p4-4-off static 7 369.042/473.034 0.513/1.091 370.835/476.342 363165.527/467528.092 3.000/3.000 0
+p4-cross-180000000-default dynamic 5 353.765/424.427 11.849/14.109 344.865/383.295 34.160/37.116 19.000/24.000 2
+p4-cross-180000000-default static 5 340.711/366.832 9.010/17.898 338.688/366.851 35.586/202.351 20.000/20.000 2
+Counter({('dynamic', 'true', 'false'): 3, ('static', 'true', 'false'): 3, ('static', 'true', 'true'): 2, ('dynamic', 'true', 'true'): 2})
+  asyncPreempt events (one count per transition) {'dynamic': 90, 'dynamicAfterMark': 80, 'static': 85, 'staticAfterMark': 74, 'dynamicAfterGC': 8} dynamic pc offsets [11, 15, 28]
+p4-cross-180000000-off dynamic 3 375.644/378.422 367.991/370.354 377.226/385.831 340.560/923.839 1.000/2.000 0
+p4-cross-180000000-off static 3 342.082/406.778 336.831/396.199 344.021/410.720 64.643/1822.971 2.000/4.000 0
+Counter({('dynamic', 'false', 'false'): 3, ('static', 'false', 'false'): 3})
+  asyncPreempt events (one count per transition) {} dynamic pc offsets []
+p4-cross-650000000-default dynamic 5 1211.810/1320.275 6.479/19.473 356.588/375.495 37.924/1395.888 65.000/66.000 5
+p4-cross-650000000-default static 5 1101.531/1202.540 6.352/18.531 376.155/377.684 63.658/1271.904 56.000/62.000 5
+Counter({('dynamic', 'true', 'true'): 5, ('static', 'true', 'true'): 5})
+  asyncPreempt events (one count per transition) {'dynamic': 294, 'dynamicAfterMark': 283, 'dynamicAfterGC': 205, 'static': 277, 'staticAfterMark': 266, 'staticAfterGC': 183} dynamic pc offsets [1, 11, 15, 25, 28, 31]

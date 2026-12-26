@@ -1,0 +1,18 @@
+work/testlab: go1.27.5
+	path	cmd/compile
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+38988310 work/testlab
+T cmd/compile/internal/gc.Main
+T cmd/compile/internal/ssa.Compile
+t cmd/compile/internal/ssa.Compile.func1
+T cmd/labloader/link.Load
+T cmd/labloader/link.ReadMemory
+T main.Compile
+  Type           Offset             VirtAddr           PhysAddr
+
+There is no dynamic section in this file.

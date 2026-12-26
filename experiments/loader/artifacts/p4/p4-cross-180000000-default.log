@@ -1,0 +1,24 @@
+dyn/spin.Loop codeMap=4096 dataMap=4096 pclntab=284 mapping=r-xp
+env  rounds 5 Go go1.27.5
+columns kind k P n loop_ns timer_late_ns gc_done_since_start_ns pauseTotalDelta_ns peer_steps GC_count timer_inside gc_inside value setup_ns
+inside dynamic 0 pre=true post=false
+result dynamic 0 1 180000000 344067090 11848817 344137760 19782 19 1 true false 0xc51c798ea8d25d11 2094
+inside static 0 pre=true post=false
+result static 0 1 180000000 366832431 11506032 366851484 31839 20 1 true false 0xc51c798ea8d25d11 1736
+inside static 1 pre=true post=true
+result static 1 1 180000000 340711076 9009606 338687861 35300 20 1 true true 0xac0936f7f44b9112 2401
+inside dynamic 1 pre=true post=false
+result dynamic 1 1 180000000 344836122 13101448 344864657 34160 17 1 true false 0xac0936f7f44b9112 1995
+inside dynamic 2 pre=true post=false
+result dynamic 2 1 180000000 382955726 14109156 383295072 37116 23 1 true false 0x92f5f4613fc4c513 1770
+inside static 2 pre=true post=true
+result static 2 1 180000000 333636933 6547797 316295206 202351 19 1 true true 0x92f5f4613fc4c513 3632
+inside static 3 pre=true post=false
+result static 3 1 180000000 335599033 17897501 335839578 35633 18 1 true false 0x79e2b1ca8b3df914 2012
+inside dynamic 3 pre=true post=true
+result dynamic 3 1 180000000 424426885 6503808 376850406 33511 24 1 true true 0x79e2b1ca8b3df914 2608
+inside dynamic 4 pre=true post=true
+result dynamic 4 1 180000000 353765138 7876159 216910635 36047 18 1 true true 0x60cf6f33d6b72d15 2047
+inside static 4 pre=true post=false
+result static 4 1 180000000 349440163 1571600 350475135 35586 20 1 true false 0x60cf6f33d6b72d15 2856
+runs complete

@@ -1,0 +1,9 @@
+main profile_distinct_Eval 68 warm_to_retired_heap_delta 2485424 retired_heap 10707736 rss 39878656 VmHWM 49418240 pcln 229976
+PASS old_result=42 new_result=43 escaped_77=102 samples_in_guest=78294 allstacks=108 concurrent_gc=147 calls=20022556 observed_versions=126 denied=1024 retained=128 published=127
+repeat profile_distinct_Eval 45 warm_to_retired_heap_delta 2501488 retired_heap 10721640 rss 40349696 VmHWM 48066560 pcln 230032
+PASS old_result=42 new_result=43 escaped_77=102 samples_in_guest=74199 allstacks=57 concurrent_gc=83 calls=18976732 observed_versions=126 denied=1024 retained=128 published=127
+single profile_distinct_Eval 2 warm_to_retired_heap_delta 1477152 retired_heap 8610488 rss 37765120 VmHWM 50847744 pcln 230016
+PASS old_result=42 new_result=43 escaped_77=102 samples_in_guest=10115 allstacks=62 concurrent_gc=18 calls=2555904 observed_versions=26 denied=1024 retained=128 published=127
+checkmark profile_distinct_Eval 61 warm_to_retired_heap_delta 2468976 retired_heap 10684720 rss 43429888 VmHWM 48164864 pcln 229968
+PASS old_result=42 new_result=43 escaped_77=102 samples_in_guest=75242 allstacks=133 concurrent_gc=184 calls=19243408 observed_versions=126 denied=1024 retained=128 published=127
+sums across processes; counts only: {'allstacks': 360, 'concurrent_gc': 432, 'calls': 60798600, 'denied': 4096}

@@ -1,0 +1,50 @@
+Go cache before
+426M	<lab>/work/check-pack/cache/p7-control
+go version go1.27.5 linux/amd64
+linux
+amd64
+v1
+1
+gcc (Debian 14.2.0-19) 14.2.0
+BUILD host elapsed_ns 1070094827 exit 0 maxrss_kib 82788 cache <lab>/work/check-pack/cache/p7-control go build -pgo=off -o <lab>/work/check-pack/work/control/host ./host
+BUILD compiler-plugin elapsed_ns 4200525014 exit 0 maxrss_kib 359192 cache <lab>/work/check-pack/cache/p7-control go build -pgo=off -buildmode=plugin -overlay <lab>/work/check-pack/work/control/compiler-plugin.json -o <lab>/work/check-pack/work/control/ircompile.so cmd/compile
+
+real	0m0.082s
+user	0m0.072s
+sys	0m0.059s
+BUILD independent elapsed_ns 1531065281 exit 0 maxrss_kib 341308 cache <lab>/work/check-pack/cache/p7-control go build -pgo=off -overlay <lab>/work/check-pack/work/control/overlay.json -o <lab>/work/check-pack/work/control/ircompile cmd/compile
+5879984 <lab>/work/check-pack/work/control/host
+46949984 <lab>/work/check-pack/work/control/ircompile.so
+35828662 <lab>/work/check-pack/work/control/ircompile
+5590 <lab>/work/check-pack/work/control/deps.cfg
+7293518 <lab>/work/check-pack/tools/go/pkg/tool/linux_amd64/link
+429M	<lab>/work/check-pack/cache/p7-control
+<lab>/work/check-pack/work/control/host: go1.27.5
+	path	example.org/wasmjitlab/host
+	mod	example.org/wasmjitlab	(devel)
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=21bfffec6167ea6157f6a74530c4ebbb4cf970af81d6a95ba468a2b99a44768d
+	build	vcs.time=2026-12-26T19:14:53Z
+	build	vcs.modified=false
+<lab>/work/check-pack/work/control/ircompile.so: go1.27.5
+	path	cmd/compile
+	build	-buildmode=plugin
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

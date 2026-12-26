@@ -1,0 +1,16 @@
+go version go1.21.13 linux/amd64
++ go build -o <lab>/work/eh/patch121 ./patchgc
++ timeout 220s <lab>/work/eh/patch121
+2026/12/27 03:34:44 patched <lab>/tools/go121/go/src/cmd/compile/internal/base/flag.go
+2026/12/27 03:34:44 patched <lab>/tools/go121/go/src/cmd/compile/internal/gc/obj.go
+2026/12/27 03:35:18 replaced <lab>/tools/go121/go/pkg/tool/linux_amd64/compile
++ timeout 90s <lab>/work/eh/jit121.test -test.v -test.run '^TestJitSimpleFunctions$'
+=== RUN   TestJitSimpleFunctions
+=== RUN   TestJitSimpleFunctions/BuildGoFiles
+=== RUN   TestJitSimpleFunctions/BuildGoPackage
+=== RUN   TestJitSimpleFunctions/BuildGoText
+--- PASS: TestJitSimpleFunctions (25.39s)
+    --- PASS: TestJitSimpleFunctions/BuildGoFiles (25.05s)
+    --- PASS: TestJitSimpleFunctions/BuildGoPackage (0.17s)
+    --- PASS: TestJitSimpleFunctions/BuildGoText (0.17s)
+PASS

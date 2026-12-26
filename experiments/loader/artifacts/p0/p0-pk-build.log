@@ -1,0 +1,3 @@
++ go build -o <lab>/work/pk/loader github.com/pkujhd/goloader/examples/loader
+package github.com/pkujhd/goloader/examples/loader
+	imports github.com/pkujhd/goloader/libdl: build constraints exclude all Go files in <lab>/src/pk/libdl

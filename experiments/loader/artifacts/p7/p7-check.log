@@ -1,0 +1,9 @@
+p7-upstream-normal PASS
+p7-upstream-noinline PASS
+p7-upstream-inproc PASS
+p7-plugin-normal PASS
+p7-mem-normal PASS
+p7-plugin-noinline PASS
+p7-mem-noinline PASS
+p7-mem-normal-trace PASS
+p7-mem-noinline-trace PASS

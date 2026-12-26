@@ -1,0 +1,65 @@
+func (e *engine) initPlatform() {
+	e.tmp = os.Args[3]
+	e.linker = os.Args[4]
+	compiler, err := plugin.Open(filepath.Join(e.tmp, "ircompile.so"))
+	must(err)
+	entry, err := compiler.Lookup("Compile")
+	must(err)
+	e.compile = entry.(func([]string, string))
+}
+func (e *engine) build(raw []byte, pkg string, r *phase) *code {
+	prefix := filepath.Join(e.tmp, filepath.Base(pkg))
+	src, archive, lib := prefix+".wasm", prefix+".a", prefix+".so"
+	for _, path := range []string{archive, lib} {
+		_, err := os.Stat(path)
+		check(os.IsNotExist(err), "stale guest")
+	}
+	must(os.WriteFile(src, raw, 0600))
+	cfg := filepath.Join(e.tmp, "deps.cfg")
+	args := []string{"-o", archive, "-p", pkg, "-lang=go1.27", "-complete", "-installsuffix", "dynlink", "-goversion", runtime.Version(), "-dynlink", "-importcfg", cfg, "-pack"}
+	if e.noinline {
+		args = append(args, "-l")
+	}
+	args = append(args, filepath.Join(e.tmp, "guest.go"))
+	e.compile(args, src)
+	r.compiled = time.Now()
+	cmd := exec.Command(e.linker, "-o", lib, "-importcfg", cfg, "-installsuffix", "dynlink", "-pluginpath", pkg, "-buildmode=plugin", "-w", "-extld=gcc", archive)
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, string(out))
+		panic(err)
+	}
+	r.linked = time.Now()
+	p, err := plugin.Open(lib)
+	must(err)
+	sym, err := p.Lookup("NewGuest")
+	must(err)
+	e.slots++
+	return &code{newGuest: sym.(factory)}
+}
+func (e *engine) mappingBytes() int {
+	data, err := os.ReadFile("/proc/self/maps")
+	must(err)
+	var n int
+	for _, l := range strings.Split(string(data), "\n") {
+		if !strings.Contains(l, e.tmp+"/m") || !strings.HasSuffix(l, ".so") {
+			continue
+		}
+		var lo, hi uintptr
+		_, err = fmt.Sscanf(l, "%x-%x", &lo, &hi)
+		must(err)
+		n += int(hi - lo)
+	}
+	check(n > 0, "plugin mappings missing")
+	return n
+}
+func main() {
+	switch os.Args[1] {
+	case "p7check":
+		checkP7(os.Args[2] == "noinline")
+	case "p7bench":
+		benchP7(os.Args[2])
+	default:
+		panic("unknown action")
+	}
+}

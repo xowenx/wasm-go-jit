@@ -1,0 +1,28 @@
+60 pairs, 120 hosts, 360 loads. Median/p95 by nearest rank. All stage sums verified.
+engine label type n  compile_ms link_ms register_publish_ms ready_ms first_eval_ns repeat_eval_ns  cold_ms_or_dash
+mem A warm 40 5.1411/7.4860 0.3910/1.8312 0.3493/1.9060 5.8750/11.8888 588.0000/780.0000 4.0191/8.1796 -
+mem A first 20 9.0156/11.1930 0.4673/1.1289 0.2723/1.4778 9.9652/12.3774 768.5000/928.0000 4.2643/13.6315 72.6854/85.9643
+mem B warm 40 4.8563/7.3746 0.4114/0.7056 0.3143/1.5604 5.7802/8.0404 609.0000/1005.0000 10.5125/67.0637 -
+mem B first 20 9.6087/12.5485 0.5032/1.4559 0.3416/0.6216 10.5408/13.2684 815.0000/976.0000 10.8118/29.2362 73.7095/93.2129
+mem C warm 40 4.9197/8.3577 0.4208/0.6290 0.3220/2.1849 5.7331/9.5845 631.5000/1261.0000 10.1840/55.8607 -
+mem C first 20 10.4839/24.6077 0.5268/1.3089 0.2859/1.3404 11.3874/28.0435 816.5000/1101.0000 12.3810/44.1281 73.2321/173.2899
+mem n=60 init_ms 56.2945/112.5909 rss_MiB 32.6719/34.7500 VmHWM_MiB 39.5371/40.8945 heap_MiB 9.5711/9.5839 mapped_B 24576.0000/24576.0000 pcln_subset_B 5408.0000/5420.0000
+mem A cache_hits 6060 hit_ns 282.0000/647.0000
+mem B cache_hits 6060 hit_ns 281.0000/561.0000
+mem C cache_hits 6060 hit_ns 282.0000/632.0000
+plugin A warm 40 10.0796/16.5422 226.1946/297.4865 3.7971/6.9922 241.8450/315.6795 803.5000/994.0000 4.6869/26.1134 -
+plugin A first 20 12.1186/22.2212 219.9781/292.6580 3.3884/5.2442 235.0404/308.5219 795.5000/944.0000 5.8802/15.3515 252.9192/322.7064
+plugin B warm 40 8.8862/14.7190 226.1244/306.1359 3.9234/6.6500 240.9472/318.1365 1036.5000/1399.0000 17.6551/46.8808 -
+plugin B first 20 12.8645/15.3495 224.4660/313.7723 3.7029/7.5433 239.9497/333.4915 1054.0000/1293.0000 19.5962/68.7021 259.2133/348.8233
+plugin C warm 40 9.4922/13.5074 223.7081/292.6295 4.8107/9.5021 239.5682/305.7774 1071.0000/1427.0000 17.5694/63.0296 -
+plugin C first 20 12.6086/20.4849 236.2139/282.4195 4.2709/7.9070 250.6811/309.0755 1081.5000/1317.0000 22.0761/49.3571 267.7423/349.4301
+plugin n=60 init_ms 12.7246/18.5376 rss_MiB 37.7500/38.3164 VmHWM_MiB 40.6914/41.4336 heap_MiB 4.4520/4.4647 mapped_B 4902912.0000/4902912.0000 pcln_subset_B -
+plugin A cache_hits 6060 hit_ns 304.0000/586.0000
+plugin B cache_hits 6060 hit_ns 339.0000/593.0000
+plugin C cache_hits 6060 hit_ns 313.0000/604.0000
+A warm paired endpoint wins 40 / 40 median paired speed ratio 40.82 link_under_1ms 35 ready_under_10ms 36
+A first paired endpoint wins 20 / 20 median paired speed ratio 3.54 link_under_1ms 18 ready_under_10ms 10
+B warm paired endpoint wins 40 / 40 median paired speed ratio 41.76 link_under_1ms 38 ready_under_10ms 39
+B first paired endpoint wins 20 / 20 median paired speed ratio 3.73 link_under_1ms 16 ready_under_10ms 7
+C warm paired endpoint wins 40 / 40 median paired speed ratio 41.05 link_under_1ms 39 ready_under_10ms 38
+C first paired endpoint wins 20 / 20 median paired speed ratio 3.56 link_under_1ms 17 ready_under_10ms 5

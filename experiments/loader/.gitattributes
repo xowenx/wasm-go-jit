@@ -1,0 +1,4 @@
+# Unified diff context uses a leading space even for blank or tab-indented lines.
+repro/patches/*.patch whitespace=-blank-at-eol,-space-before-tab
+repro/comparison/*.txt linguist-language=Go
+repro/compiler/lifetime.txt linguist-language=Go

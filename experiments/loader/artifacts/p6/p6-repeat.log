@@ -1,0 +1,14 @@
+env go=go1.27.5 P=4 debug= cap=128 mapping_cap=1048576
+resident stage=warm slots=0 published=0 rx=0 rw=0 pcln_in_rw=0 type_in_rw=0 ftab_heap_cap=0 typemap_entries=0 liveheap=8220152 rss=37732352 highwater=42442752 numgc=5
+resident stage=first slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1804 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=10023912 rss=37552128 highwater=42442752 numgc=6
+saved_func_offset_in_old_rw=2880 old_rw_bytes=4096
+resident stage=switched slots=2 published=2 rx=8192 rw=8192 pcln_in_rw=3600 type_in_rw=1360 ftab_heap_cap=256 typemap_entries=16 liveheap=10031024 rss=37703680 highwater=42442752 numgc=8
+rejected_before=Wasm IR: truncated fixture slots=2
+rejected_after=test policy declined activation after registration slots=3
+resident stage=filling slots=8 published=7 rx=32768 rw=32768 pcln_in_rw=14336 type_in_rw=5440 ftab_heap_cap=1024 typemap_entries=64 liveheap=11691128 rss=44085248 highwater=44085248 numgc=13
+resident stage=filling slots=32 published=31 rx=131072 rw=131072 pcln_in_rw=57456 type_in_rw=21760 ftab_heap_cap=4096 typemap_entries=256 liveheap=11795776 rss=44388352 highwater=45232128 numgc=31
+resident stage=filling slots=64 published=63 rx=262144 rw=262144 pcln_in_rw=114992 type_in_rw=43520 ftab_heap_cap=8192 typemap_entries=512 liveheap=12033200 rss=47308800 highwater=48066560 numgc=52
+resident stage=filling slots=96 published=95 rx=393216 rw=393216 pcln_in_rw=172528 type_in_rw=65280 ftab_heap_cap=12288 typemap_entries=768 liveheap=12954992 rss=43765760 highwater=48066560 numgc=73
+resident stage=filling slots=128 published=127 rx=524288 rw=524288 pcln_in_rw=230032 type_in_rw=87040 ftab_heap_cap=16384 typemap_entries=1024 liveheap=12354152 rss=47476736 highwater=48066560 numgc=97
+resident stage=retired slots=128 published=127 rx=524288 rw=524288 pcln_in_rw=230032 type_in_rw=87040 ftab_heap_cap=16384 typemap_entries=1024 liveheap=10721640 rss=40349696 highwater=48066560 numgc=99
+PASS old_result=42 new_result=43 escaped_77=102 samples_in_guest=74199 allstacks=57 concurrent_gc=83 calls=18976732 observed_versions=126 denied=1024 retained=128 published=127

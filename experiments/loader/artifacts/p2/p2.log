@@ -1,0 +1,37 @@
+dyn/frames.Outer codeMap=4096 dataMap=4096 pclntab=1380 mapping=r-xp
+meta Outer deferreturn=0x6e
+meta Inner deferreturn=0x67
+meta recurse deferreturn=0x173
+meta LoopRecover deferreturn=0x98
+LoopRecover deferreturn static=0x98 dynamic=0x98
+frame probe.local/lab/frames.recurse <lab>/work/lab/frames/stack.go:21
+frame probe.local/lab/frames.Inner <lab>/work/lab/frames/stack.go:12
+between: main.exercise.func4
+frame probe.local/lab/frames.Outer <lab>/work/lab/frames/stack.go:6
+run probe.local/lab/frames fail=false moved=true recursion=513 result=65290 recovered=<nil> defers=515
+frame dyn/frames.recurse <lab>/work/lab/frames/stack.go:21
+frame dyn/frames.Inner <lab>/work/lab/frames/stack.go:12
+between: main.exercise.func4
+frame dyn/frames.Outer <lab>/work/lab/frames/stack.go:6
+run dyn/frames fail=false moved=true recursion=513 result=65290 recovered=<nil> defers=515
+frame probe.local/lab/frames.recurse <lab>/work/lab/frames/stack.go:21
+frame probe.local/lab/frames.Inner <lab>/work/lab/frames/stack.go:12
+between: main.exercise.func4
+frame probe.local/lab/frames.Outer <lab>/work/lab/frames/stack.go:6
+run probe.local/lab/frames fail=true moved=true recursion=513 result=0 recovered=8321 defers=515
+frame dyn/frames.recurse <lab>/work/lab/frames/stack.go:21
+frame dyn/frames.Inner <lab>/work/lab/frames/stack.go:12
+between: main.exercise.func4
+frame dyn/frames.Outer <lab>/work/lab/frames/stack.go:6
+run dyn/frames fail=true moved=true recursion=513 result=0 recovered=8321 defers=515
+frame probe.local/lab/frames.recurse <lab>/work/lab/frames/stack.go:21
+frame probe.local/lab/frames.Inner <lab>/work/lab/frames/stack.go:12
+between: main.exercise.func4
+frame probe.local/lab/frames.Outer <lab>/work/lab/frames/stack.go:6
+run probe.local/lab/frames fail=false moved=true recursion=513 result=65290 recovered=<nil> defers=515
+frame dyn/frames.recurse <lab>/work/lab/frames/stack.go:21
+frame dyn/frames.Inner <lab>/work/lab/frames/stack.go:12
+between: main.exercise.func4
+frame dyn/frames.Outer <lab>/work/lab/frames/stack.go:6
+run dyn/frames fail=false moved=true recursion=513 result=65290 recovered=<nil> defers=515
+PASS chain

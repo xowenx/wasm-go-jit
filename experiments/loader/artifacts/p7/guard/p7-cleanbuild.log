@@ -1,0 +1,6 @@
+4.0K	<lab>/cache/p7-guard-clean
+BUILD final-guard elapsed_ns 59742027855 exit 0 maxrss_kib 1427884 cache <lab>/cache/p7-guard-clean go build -pgo=off -o <lab>/work/final-clean cmd/compile
+89636d1478f640149af150722fa1b4f1e23daaf85b4dfe7e3ef47da7fe46054f  work/test7
+89636d1478f640149af150722fa1b4f1e23daaf85b4dfe7e3ef47da7fe46054f  work/final-clean
+39088193 work/final-clean
+231M	<lab>/cache/p7-guard-clean

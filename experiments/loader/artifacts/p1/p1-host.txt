@@ -1,0 +1,12 @@
+../testp1: go1.27.5
+	path	probe.local/lab/p1
+	mod	probe.local/lab	(devel)
+	dep	github.com/pkujhd/goloader	v0.0.0
+	=>	../../src/p1loader	(devel)
+
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
