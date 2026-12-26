@@ -1,0 +1,53 @@
+treatment 00 direct 0 reuse 0 timed 768 instrumented 256
+compile us p50 p95 5062.8 11800.47
+emit us p50 p95 259.58 930.25
+parse us p50 p95 309.82 1066.63
+finalize us p50 p95 373.29 1603.68
+instantiate us p50 p95 0.56 1.22
+ready us p50 p95 5995.42 13278.94
+compile_bytes median 2700936.0
+compile_allocs median 14578.5
+loader_bytes median 581744.0
+loader_allocs median 6012.0
+gc/32 10.0 bytes/op 3280881 mallocs/op 20557
+treatment 01 direct 0 reuse 1 timed 768 instrumented 256
+compile us p50 p95 4604.21 10949.06
+emit us p50 p95 272.32 923.91
+parse us p50 p95 346.25 1583.18
+finalize us p50 p95 395.2 1892.3
+instantiate us p50 p95 0.6 1.31
+ready us p50 p95 5736.63 12976.36
+compile_bytes median 1364240.0
+compile_allocs median 14331.0
+loader_bytes median 581800.0
+loader_allocs median 6011.5
+gc/32 6.0 bytes/op 1943478 mallocs/op 20309
+treatment 10 direct 1 reuse 0 timed 768 instrumented 256
+compile us p50 p95 5001.95 11431.08
+emit us p50 p95 48.97 230.66
+parse us p50 p95 283.01 1073.66
+finalize us p50 p95 358.17 1261.56
+instantiate us p50 p95 0.55 1.15
+ready us p50 p95 5859.48 12883.48
+compile_bytes median 2589200.0
+compile_allocs median 13542.0
+loader_bytes median 549732.0
+loader_allocs median 5848.0
+gc/32 9.0 bytes/op 3136662 mallocs/op 19330
+treatment 11 direct 1 reuse 1 timed 768 instrumented 256
+compile us p50 p95 4083.43 8909.36
+emit us p50 p95 52.12 231.97
+parse us p50 p95 299.61 981.93
+finalize us p50 p95 386.19 1677.58
+instantiate us p50 p95 0.56 1.18
+ready us p50 p95 5089.43 10295.57
+compile_bytes median 1253420.0
+compile_allocs median 13285.5
+loader_bytes median 549692.0
+loader_allocs median 5848.0
+gc/32 5.0 bytes/op 1799952 mallocs/op 19086
+01 vs 00 median paired change % -5.82 wins 15 / 24
+10 vs 00 median paired change % -6.69 wins 18 / 24
+11 vs 01 median paired change % -10.29 wins 18 / 24
+11 vs 10 median paired change % -7.02 wins 17 / 24
+11 vs 00 median paired change % -14.44 wins 21 / 24

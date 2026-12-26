@@ -1,0 +1,2 @@
+page_bytes=4096 allocated= 288 released= 32 RX= 128 RW= 128
+pairs 1: RX RW | 2..17: both unmapped | 18..144: RX RW

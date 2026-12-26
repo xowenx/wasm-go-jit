@@ -1,0 +1,2 @@
+resident stage=uncertain slots=2 published=1 rx=8192 rw=8192 pcln_in_rw=3592 type_in_rw=1360 ftab_heap_cap=256 typemap_entries=16 liveheap=10049320 rss=40734720 highwater=42303488 numgc=5
+PASS stage=registered charged=2 bytes=16384 blocked=true B=42

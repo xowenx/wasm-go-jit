@@ -1,0 +1,26 @@
+moonbit-linux-x86_64.tar.gz: OK
+core-1.0.0-rc3+59b6157b9.tar.gz: OK
+./moonlex.wasm: OK
+./moonyacc.wasm: OK
+./moonfmt: OK
+./mooninfo: OK
+./mooncake: OK
+./moon: OK
+./moon-lsp: OK
+./moon_cove_report: OK
+./moon-wasm-opt: OK
+./moonc-prove: OK
+./moonrun: OK
+./moon-ide: OK
+./moonc: OK
+./moon_cove.wasm: OK
+./moon_new.wasm: OK
+./mooncram.wasm: OK
+./moon-cram: OK
+./moondoc: OK
+./internal/tcc: OK
+moon 0.1.20261218 (6ec65ea 2026-12-18) /tmp/wasm-go-next.618A8LqD/work/fourteen/sdk/bin/moon
+moonc v1.0.0-rc3+59b6157b9 (2026-12-22) /tmp/wasm-go-next.618A8LqD/work/fourteen/sdk/bin/moonc
+moonrun 0.1.20261218 (6ec65ea 2026-12-18) /tmp/wasm-go-next.618A8LqD/work/fourteen/sdk/bin/moonrun
+limits.mbt: OK
+limits.mbt: OK

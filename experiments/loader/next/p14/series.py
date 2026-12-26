@@ -17,6 +17,9 @@ cli.add_argument(
     "directory", type=Path, help="output directory for --measure, otherwise existing results"
 )
 cli.add_argument("--measure", action="store_true", help="run in the P14 replay environment")
+cli.add_argument(
+    "--by-order", action="store_true", help="also split matched deltas by which engine ran first"
+)
 opt = cli.parse_args()
 data = opt.directory / "series.csv"
 summary = opt.directory / "series.txt"
@@ -76,12 +79,13 @@ checks = [0]
 for k in range(128):
     checks.append(checks[-1] + work(57 + k))
 totals = {case: {} for case in cases}
+starts = {case: {} for case in cases}
 with data.open() as f:
     table = csv.DictReader(f)
     assert table.fieldnames == fields
     for spec, row in zip(order(), table, strict=True):
         block, pos, pairs, tasks, mode = spec
-        assert tuple(row.values())[:5] == tuple(map(str, spec))
+        assert None not in row and tuple(row.values())[:5] == tuple(map(str, spec))
         assert 0 < int(row["first_ns"]) < int(row["total_ns"])
         assert int(row["balance"]) == 32 * (pairs // 32) * (1 + pairs // 32)
         assert int(row["checksum"]) == checks[tasks]
@@ -89,18 +93,28 @@ with data.open() as f:
         assert (int(row["compiled"]), int(row["interpreted"])) == (
             (n, 0) if mode == "compiler" else (0, n)
         )
+        assert 0 <= int(row["optimized"]) <= int(row["compiled"])
         assert int(row["instr_exits"]) == 0
         totals[pairs, tasks][block, mode] = int(row["total_ns"])
+        if pos % 2 == 0:
+            starts[pairs, tasks][block] = mode
 
 lines = [
     "Per workload, 30 process pairs. Total time starts before CompileModule and includes used(0), then state pairs, then work(4096).",
     "pairs tasks compiler_p50_us interpreter_p50_us paired_delta_us compiler_wins",
 ]
+by_order = ["pairs tasks runs_first paired_delta_us compiler_wins processes_per_mode"]
 for pairs, tasks in cases:
     values = totals[pairs, tasks]
     assert len(values) == 60
     x, y = ([values[i, k] for i in range(30)] for k in modes)
     delta = [a - b for a, b in zip(x, y, strict=True)]
+    for mode in modes:
+        subset = [t for b, t in enumerate(delta) if starts[pairs, tasks][b] == mode]
+        assert len(subset) == 15
+        by_order.append(
+            f"{pairs} {tasks} {mode} {median(subset) / 1e3:.3f} {sum(t < 0 for t in subset)} {len(subset)}"
+        )
     lines.append(
         f"{pairs} {tasks} {median(x) / 1e3:.3f} {median(y) / 1e3:.3f} {median(delta) / 1e3:.3f} {sum(v < 0 for v in delta)}"
     )
@@ -110,3 +124,5 @@ if opt.measure:
 else:
     assert summary.read_text() == report
 print(report, end="")
+if opt.by_order:
+    print(*by_order, sep="\n")
