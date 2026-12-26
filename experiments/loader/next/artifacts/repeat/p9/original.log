@@ -1,0 +1,6 @@
+resident stage=B slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8196400 rss=40206336 highwater=42315776 numgc=6
+state stage=B used=1 bytes=8192 filled=1 registered=1 published=1 snap=""
+failure err=unresolve external:dyn/missing.Absent
+state stage=missing used=2 bytes=16384 filled=1 registered=1 published=1 snap="runtime error: invalid memory address or nil pointer dereference"
+state stage=C used=3 bytes=24576 filled=2 registered=2 published=2 snap="runtime error: invalid memory address or nil pointer dereference"
+end saw_nil_deref=true recurring=true old=42 new=43

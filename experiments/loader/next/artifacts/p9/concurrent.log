@@ -1,0 +1,14 @@
+env go=go1.27.5 P=4 debug= cap=128 mapping_cap=1048576
+resident stage=warm slots=0 published=0 rx=0 rw=0 pcln_in_rw=0 type_in_rw=0 ftab_heap_cap=0 typemap_entries=0 liveheap=8186424 rss=39215104 highwater=39215104 numgc=5
+resident stage=first slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=9997520 rss=35254272 highwater=38862848 numgc=6
+saved_func_ptr=0x412eeaa0 old_rw=[0x412ee000,0x412ef000) saved_old_pc=0x416761a0
+resident stage=switched slots=2 published=2 rx=8192 rw=8192 pcln_in_rw=3592 type_in_rw=1360 ftab_heap_cap=256 typemap_entries=16 liveheap=10019192 rss=35508224 highwater=38862848 numgc=8
+rejected_before=Wasm IR: truncated fixture slots=2
+rejected_after=test policy declined activation after registration slots=3
+resident stage=filling slots=8 published=7 rx=32768 rw=32768 pcln_in_rw=14328 type_in_rw=5440 ftab_heap_cap=1024 typemap_entries=64 liveheap=11664464 rss=41660416 highwater=43008000 numgc=16
+resident stage=filling slots=32 published=31 rx=131072 rw=131072 pcln_in_rw=57432 type_in_rw=21760 ftab_heap_cap=4096 typemap_entries=256 liveheap=11847448 rss=42565632 highwater=45277184 numgc=48
+resident stage=filling slots=64 published=63 rx=262144 rw=262144 pcln_in_rw=114904 type_in_rw=43520 ftab_heap_cap=8192 typemap_entries=512 liveheap=12092768 rss=43831296 highwater=47353856 numgc=85
+resident stage=filling slots=96 published=95 rx=393216 rw=393216 pcln_in_rw=172376 type_in_rw=65280 ftab_heap_cap=12288 typemap_entries=768 liveheap=12583960 rss=42983424 highwater=47599616 numgc=129
+resident stage=filling slots=128 published=127 rx=524288 rw=524288 pcln_in_rw=229848 type_in_rw=87040 ftab_heap_cap=16384 typemap_entries=1024 liveheap=12597440 rss=46161920 highwater=48099328 numgc=172
+resident stage=retired slots=128 published=127 rx=524288 rw=524288 pcln_in_rw=229848 type_in_rw=87040 ftab_heap_cap=16384 typemap_entries=1024 liveheap=10715408 rss=41254912 highwater=48099328 numgc=175
+PASS old_result=42 new_result=43 escaped_77=102 samples_in_guest=84808 allstacks=203 concurrent_gc=159 calls=21692801 observed_versions=126 denied=1024 retained=128 published=127

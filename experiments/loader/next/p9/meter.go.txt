@@ -1,0 +1,50 @@
+package main
+
+import (
+	. "cmd/labloader/common"
+	"cmd/labloader/link"
+)
+
+// This publisher is the only writer to the global pinned list. The loader
+// invokes the returned settlement callback before releasing its serial lock.
+func (p *publisher) charge(code, data int) (func(link.Receipt, error), error) {
+	if p.blocked {
+		return nil, full
+	}
+	q := p.quota
+	Check(q.used == link.LabCount(), "another publisher owns pins")
+	if err := p.quota.charge(code, data); err != nil {
+		return nil, err
+	}
+	return func(r link.Receipt, err error) {
+		Check(p.used == q.used+1 && p.bytes > q.bytes, "overlapping reservation")
+		switch {
+		case link.LabCount() == p.used:
+			// LabPermanent is written before runtime can see this module. Even
+			// loss of the receipt cannot cause a refund for a pinned module.
+			pinned := link.LabPin(q.used)
+			Check(pinned != nil, "missing permanent holder")
+			p.slots[q.used] = &dispatch{module: pinned, id: p.used}
+			if err != nil || r.Retained != pinned {
+				p.blocked = true
+			}
+		case link.LabCount() == q.used && r.Cleared && r.Retained == nil && err != nil:
+			p.quota = q
+		default:
+			p.quarantine[q.used] = p.bytes - q.bytes
+			p.blocked = true
+		}
+	}, nil
+}
+
+// The P7 comparison host is intentionally fail-stop and has no publisher.
+func (q *quota) reserveOnly(code, data int) (func(link.Receipt, error), error) {
+	return nil, q.charge(code, data)
+}
+
+// Test entry point exposing the same receipt used by the callback.
+func (p *publisher) loadVersion(data []byte, pkg, entry string) (*link.CodeModule, link.Receipt, error) {
+	var r link.Receipt
+	m, _, err := LoadTracked(data, pkg, entry, p.charge, &r)
+	return m, r, err
+}
