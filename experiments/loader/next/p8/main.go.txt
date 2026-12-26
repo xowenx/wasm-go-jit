@@ -1,0 +1,149 @@
+// P8. The observer can see only a weak pointer until GC has returned.
+package main
+
+import (
+	"bytes"
+	"context"
+	_ "embed"
+	"fmt"
+	"os"
+	. "probe.local/lab/common"
+	"probe.local/lab/live"
+	"reflect"
+	"runtime"
+	"runtime/debug"
+	"runtime/trace"
+	"strconv"
+	"sync/atomic"
+	"time"
+	"weak"
+)
+
+//go:embed live.a
+var data []byte
+
+type blob = live.Blob
+type fn = func(func() *blob, func(*blob) bool, uint64, uint64) (uint64, uint64)
+type obs struct{ before, after, seen bool }
+
+//go:noinline
+func factory(slot *atomic.Pointer[weak.Pointer[blob]], seed uint64) *blob {
+	p := new(blob)
+	for k := range p {
+		p[k] = seed + uint64(k)*37
+	}
+	w := weak.Make(p)
+	slot.Store(&w)
+	return p
+}
+
+//go:noinline
+func alive(w weak.Pointer[blob]) bool { return w.Value() != nil }
+
+func inside(name string) bool {
+	var buf [1 << 16]byte
+	n := runtime.Stack(buf[:], true)
+	Check(n < len(buf), "stack buffer full")
+	return bytes.Contains(buf[:n], []byte("\n"+name+"("))
+}
+func log(kind, id string) { trace.Log(context.Background(), kind, id) }
+func expected(x, n uint64) uint64 {
+	a, b := uint64(6364136223846793005), uint64(1442695040888963407)
+	for n > 0 {
+		if n&1 != 0 {
+			x = a*x + b
+		}
+		a, b = a*a, a*b+b
+		n >>= 1
+	}
+	return x
+}
+func trial(kind, name string, k int, f fn, n uint64) {
+	id := fmt.Sprintf("%s_%s_%02d", kind, name, k)
+	full := "dyn/live." + name
+	if kind == "static" {
+		full = "probe.local/lab/live." + name
+	}
+	seed := uint64(7001 + 3*k)
+	var w atomic.Pointer[weak.Pointer[blob]]
+	var checked bool
+	makeOne := func() *blob { return factory(&w, seed) }
+	verify := func(p *blob) bool {
+		checked = true
+		if p == nil || weak.Make(p) != *w.Load() {
+			return false
+		}
+		for i, x := range p {
+			if x != seed+uint64(i)*37 {
+				return false
+			}
+		}
+		return true
+	}
+	ready := make(chan obs, 1)
+	runtime.GC()
+	pc := reflect.ValueOf(f).Pointer()
+	Check(runtime.FuncForPC(pc).Name() == full, "incorrect entry")
+	log("enter", id)
+	time.AfterFunc(5*time.Millisecond, func() {
+		pre := inside(full)
+		log("request", id)
+		runtime.GC()
+		log("postGC", id)
+		post := inside(full)
+		p := w.Load()
+		ready <- obs{pre, post, p != nil && alive(*p)}
+	})
+	start := time.Now()
+	r, z := f(makeOne, verify, seed, n)
+	elapsed := time.Since(start)
+	log("returned", id)
+	o := <-ready
+	Check(r == expected(seed, n) && z == seed^(seed+80*37)^(seed+256*37), "value mismatch")
+	Check(checked == (name == "Hold"), "identity check not executed as designed")
+	if o.before && o.after && name == "Hold" {
+		Check(o.seen, "live pointer disappeared in loop")
+	}
+	rounds := 0
+	for rounds < 8 {
+		rounds++
+		runtime.GC()
+		if !alive(*w.Load()) {
+			break
+		}
+	}
+	Check(!alive(*w.Load()), "not released within calibrated window")
+	fmt.Printf("trial %s entry=%#x pre=%v post=%v live=%v identity=%v release=%d answer=%d ns=%d\n", id, pc, o.before, o.after, o.seen, checked, rounds, r, elapsed.Nanoseconds())
+}
+func main() {
+	Check(runtime.GOMAXPROCS(0) == 1, "one P required")
+	debug.SetGCPercent(-1)
+	m, _, err := Load(data, "dyn/live", "dyn/live.Hold")
+	Must(err)
+	fmt.Println(runtime.Version(), "GOMAXPROCS=1", os.Getenv("GODEBUG"))
+	rounds, e := strconv.Atoi(os.Args[1])
+	Must(e)
+	n, e := strconv.ParseUint(os.Args[2], 10, 64)
+	Must(e)
+	out, e := os.Create(os.Args[3])
+	Must(e)
+	Must(trace.Start(out))
+	for k := 0; k < rounds; k++ {
+		for _, it := range []struct {
+			name   string
+			static fn
+		}{{"Hold", live.Hold}, {"Drop", live.Drop}, {"Early", live.Early}} {
+			dyn := Func[fn](m, "dyn/live."+it.name)
+			if k%2 == 0 {
+				trial("dynamic", it.name, k, dyn, n)
+			}
+			trial("static", it.name, k, it.static, n)
+			if k%2 != 0 {
+				trial("dynamic", it.name, k, dyn, n)
+			}
+		}
+	}
+	trace.Stop()
+	Must(out.Close())
+	fmt.Println("PASS values identity release")
+}
