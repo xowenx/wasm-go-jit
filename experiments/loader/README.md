@@ -1,8 +1,10 @@
 # Dynamic Go Code Loading & Runtime Integration
 
-**研究计划 · P0–P7 均待验证。** 能否在运行中的 Go 宿主里，把 Go 编译器输出的目标代码加载为普通 Go 函数，让 GC、栈增长和调度器正确处理它，同时去掉 `plugin.Open`、CGO 和外部链接器？
+**研究计划 · P0 已完成首轮源码调研，实验待复现。** 能否在运行中的 Go 宿主里，把 Go 编译器输出的目标代码加载为普通 Go 函数，让 GC、栈增长和调度器正确处理它，同时去掉 `plugin.Open`、CGO 和外部链接器？
 
-先用普通 Go 函数隔离加载问题。P3 检验动态栈帧能否独立保活堆对象。P5 再接入进程内编译器，P7 回到已有的 WasmGC 样例。实验在本目录独立开展，不依赖 wazero fork 的版本进度。目前这里只提供计划，仓库的 `make check` 和 `make reproduce` 仍只覆盖已有实验。
+先用普通 Go 函数隔离加载问题。P3 检验动态栈帧能否独立保活堆对象。P5 再接入进程内编译器，P7 回到已有的 WasmGC 样例。实验在本目录独立开展，不依赖 wazero fork 的版本进度。仓库的 `make check` 和 `make reproduce` 仍只覆盖已有实验。
+
+[首轮调研记录 · Sonic 与 Hotgraft](sonic-hotgraft.md) 对照了 `B.Eval` 的实际编译产物、两种加载路径和外部 CI 结果，给出了 P0–P7 各阶段尚需验证的事项。
 
 ## 为什么先研究加载
 
@@ -26,10 +28,12 @@
 
 ### P0 · 评估已有 loader
 
-先在隔离的工具链副本中复现两个项目的最小示例，保留原始安装和构建日志，不改动用户的 GOROOT。
+优先复现 Hotgraft 的 Go Object 加载路径，用 Sonic 单独验证机器码和函数元数据的注册。保留两个 goloader 项目作对照。在隔离的工具链副本中复现各候选的最小示例，保存原始安装和构建日志，不改动用户的 GOROOT。
 
 | 候选 | 核查重点 |
 | --- | --- |
+| [Hotgraft](https://github.com/hamdiwanis/hotgraft/blob/886d4d69ef60d8c220b189aab8f1fc27a137ba8c/internal/goloader/HOTGRAFT.md) | 首选评估其 `internal/goloader`。核查内存输入、宿主符号、Go 版本适配和 W^X，实测无 CGO 的宿主能否调用动态函数。 |
+| [Sonic loader v0.5.3](https://github.com/bytedance/sonic/blob/02863a8a9d090946eff1370497963cbb2959c905/loader/loader_latest.go#L135-L162) | 以底层 `Load` 作注册对照。核对不同调用点的栈图和抢占安全点。Go Object 解析与重定位需由调用方另行完成。 |
 | [pkujhd/goloader](https://github.com/pkujhd/goloader/tree/597f583be1faa4efd9ed8df8d12a56630838af1a) | [CI](https://github.com/pkujhd/goloader/blob/597f583be1faa4efd9ed8df8d12a56630838af1a/.github/workflows/go.yml) 已列入 Go 1.27.x。复现对象加载和 `gctest`，核查 `cmd/internal` 副本、符号解析、元数据注册和卸载假设。 |
 | [eh-steve/goloader](https://github.com/eh-steve/goloader/tree/90ff3cfdae399da8dd0c3291ec791113d297953f) | [CI](https://github.com/eh-steve/goloader/blob/90ff3cfdae399da8dd0c3291ec791113d297953f/.github/workflows/go.yml) 覆盖 CGO 开关，Go 版本列到 1.21。核查编译器补丁、类型信息和 1.27.5 的兼容成本。 |
 
