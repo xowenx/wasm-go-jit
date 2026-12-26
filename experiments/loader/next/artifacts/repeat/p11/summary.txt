@@ -1,0 +1,33 @@
+host generation ms p50 p95 131.959 288.369
+pie generation ms p50 p95 147.461 231.095
+elf n 60
+cold ms p50 p95 71.842 110.373
+init ms p50 p95 55.132 91.854
+header ms p50 p95 0.000 0.000
+host_hash ms p50 p95 0.000 0.000
+symbols ms p50 p95 41.132 73.825
+cache ms p50 p95 5.758 9.766
+types ms p50 p95 8.092 15.672
+itabs ms p50 p95 0.119 0.315
+full n 60
+cold ms p50 p95 88.387 190.120
+init ms p50 p95 75.653 171.369
+header ms p50 p95 4.100 8.589
+host_hash ms p50 p95 40.725 81.451
+symbols ms p50 p95 9.528 20.146
+cache ms p50 p95 6.167 11.813
+types ms p50 p95 11.891 22.272
+itabs ms p50 p95 0.137 0.301
+note n 60
+cold ms p50 p95 44.013 65.204
+init ms p50 p95 31.017 48.606
+header ms p50 p95 4.010 7.169
+host_hash ms p50 p95 0.000 0.000
+symbols ms p50 p95 8.857 18.626
+cache ms p50 p95 5.957 9.756
+types ms p50 p95 11.058 17.651
+itabs ms p50 p95 0.123 0.289
+elf minus full cold_ns median_ms -18.098 wins 13 / 60
+elf minus full init_ns median_ms -21.274 wins 11 / 60
+elf minus note cold_ns median_ms 28.421 wins 57 / 60
+elf minus note init_ns median_ms 24.838 wins 59 / 60

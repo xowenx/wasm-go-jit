@@ -1,0 +1,27 @@
+Before the ET_EXEC guard | PIE | LAB_MODE=elf | p7check normal | excerpt
+EQUAL names=32223 base=0x55be432e1cc8
+ready pid=106301 go=go1.27.5 inline=true setup_ns=112844292
+fixture=A bytes=121 sha256=5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7
+Read label=A deferreturn=0x0 openDeferSlot=0xffffffff typedescBytes=680
+load label=A hit=false
+runtime: g1: frame.sp=0x2c79ab613af8 top=0x2c79ab613fe0
+	stack=[0x2c79ab604000-0x2c79ab614000
+fatal error: traceback did not unwind completely
+
+runtime stack:
+runtime.throw({0x55be42203ff0?, 0x1?})
+	$GOROOT/src/runtime/panic.go:1245 +0x4a fp=0x2c79aa44bce8 sp=0x2c79aa44bcb8 pc=0x55be4154b68a
+runtime.(*unwinder).finishInternal(0x2c79aa44bdd8?)
+	$GOROOT/src/runtime/traceback.go:572 +0x12a fp=0x2c79aa44bd28 sp=0x2c79aa44bce8 pc=0x55be415340ca
+runtime.(*unwinder).next(0x2c79aa44bdd8?)
+	$GOROOT/src/runtime/traceback.go:452 +0x23f fp=0x2c79aa44bda0 sp=0x2c79aa44bd28 pc=0x55be41533edf
+runtime.copystack(0x2c79aa3dc1e0, 0x800000002?)
+	$GOROOT/src/runtime/stack.go:1005 +0x2d5 fp=0x2c79aa44be98 sp=0x2c79aa44bda0 pc=0x55be4152a975
+runtime.newstack()
+	$GOROOT/src/runtime/stack.go:1216 +0x4ad fp=0x2c79aa44bfc8 sp=0x2c79aa44be98 pc=0x55be4152af4d
+runtime.morestack()
+	$GOROOT/src/runtime/asm_amd64.s:650 +0x78 fp=0x2c79aa44bfd0 sp=0x2c79aa44bfc8 pc=0x55be41550918
+
+goroutine 1 gp=0x2c79aa3dc1e0 m=3 mp=0x2c79aa480008 [copystack]:
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Read(0x0)
+	$NEXT/guest.go:17 +0x6 fp=0x2c79ab613b00 sp=0x2c79ab613af8 pc=0x41076006
