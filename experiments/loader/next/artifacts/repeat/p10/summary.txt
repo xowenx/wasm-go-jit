@@ -1,0 +1,13 @@
+stock main.go:5:2: package cmd/compile/jitlab is not in std
+private packages cmd/compile/internal + cmd/internal 64
+loader packages 11
+normal exe 39068782 b9b50494a75d1e053a794dee4a5eff6b8d4743afef092b7a73d4c3907d2af68f
+stripped exe 27943072 eb377b6313679356714cdf70d8788ae646ab564c9910270966e7d3bc49996daf
+api exit 0 PASS API escaped_B=102
+stripped exit 2 panic: not found function:runtime.lock in runtime [recovered, repanicked]
+normal exit 0 done pid=2 compiled=3 cache_hits=1 result=42 PASS
+after app exec: extra exec/fork=0 thread calls= 5 directory stats= 6 open/readlink/create/unlink calls= 5
+noinline exit 0 done pid=2 compiled=3 cache_hits=1 result=42 PASS
+sweep exit 0 PASS pid=2 byte_identical=256 rejected=24 loaded=256 median_us=4149.8 p95_us=10498.9
+trace exit 0 PASS pid=2 byte_identical=256 rejected=24 loaded=256 median_us=5230.2 p95_us=12405.6
+after app exec: extra exec/fork=0 thread calls= 6 directory stats= 560 open/readlink/create/unlink calls= 8

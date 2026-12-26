@@ -1,0 +1,6 @@
+103996 execve("/app", ["/app", "p7check", "normal"], 0x55815f184b30 /* 4 vars */) = 0
+103996 openat(AT_FDCWD, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = -1 ENOENT (No such file or directory)
+103996 openat(AT_FDCWD, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3
+103996 openat(AT_FDCWD, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3
+103996 readlinkat(AT_FDCWD, "/proc/self/exe", "/app", 128) = 4
+103996 openat(AT_FDCWD, "/app", O_RDONLY|O_CLOEXEC) = 3

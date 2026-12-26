@@ -1,0 +1,69 @@
+// This file and the three original fixture bytes form an independent module.
+package main
+
+import (
+	"cmd/compile/jitlab"
+	"embed"
+	"flag"
+	"fmt"
+	"os"
+	"runtime"
+)
+
+//go:embed *.wasm
+var fixtures embed.FS
+
+func must(e error) {
+	if e != nil {
+		panic(e)
+	}
+}
+func main() {
+	flag.Bool("lab_host_probe", true, "host flag identity")
+	switch os.Args[1] {
+	case "api":
+		engine, err := jitlab.New()
+		if err != nil {
+			fmt.Printf("rejected before load: %v\n", err)
+			os.Exit(3)
+		}
+		var previous func(int32) int32
+		for i, k := range "ABC" {
+			name := string(k)
+			raw, e := fixtures.ReadFile(name + ".wasm")
+			must(e)
+			if _, _, e = engine.Instantiate(name, raw[:len(raw)-1]); e == nil {
+				panic("truncated input accepted")
+			}
+			eval, read, e := engine.Instantiate(name, raw)
+			must(e)
+			want := int32(42)
+			if k == 'C' {
+				want = 43
+			}
+			if eval(17) != want {
+				panic("result")
+			}
+			runtime.GC()
+			if i > 0 && read() != 17 {
+				panic("state")
+			}
+			if k == 'B' {
+				previous = eval
+			}
+			fmt.Printf("api %s result=%d bad_input=rejected\n", name, want)
+		}
+		if previous(77) != 102 {
+			panic("old B")
+		}
+		fmt.Println("PASS API escaped_B=102")
+	case "sweep":
+		jitlab.Sweep()
+	case "p7check":
+		jitlab.CheckFixtures(os.Args[2] == "noinline")
+	case "p7bench":
+		jitlab.Bench(os.Args[2])
+	default:
+		panic("unknown experiment")
+	}
+}
