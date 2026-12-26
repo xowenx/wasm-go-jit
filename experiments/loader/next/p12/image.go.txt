@@ -1,0 +1,93 @@
+// Local handoff for the closed, single-package Go 1.27.5 fixtures only.
+// Reuse the compiler's normalization of names, ABI, relocations and aux entries.
+package obj
+
+import (
+	"cmd/internal/goobj"
+	"cmd/internal/objabi"
+	"path/filepath"
+	"slices"
+)
+
+type LabSymbol struct {
+	Name  string
+	Sym   goobj.Sym
+	Data  []byte
+	Reloc []goobj.Reloc
+	Aux   []goobj.Aux
+}
+type LabImage struct {
+	Path                     string
+	Counts                   [5]int
+	Packages, Files, Imports []string
+	Symbols                  []LabSymbol
+	Names                    map[goobj.SymRef]string
+}
+
+func (x *LabImage) NSym() int         { return x.Counts[0] }
+func (x *LabImage) NHashed64def() int { return x.Counts[1] }
+func (x *LabImage) NHasheddef() int   { return x.Counts[2] }
+func (x *LabImage) NNonpkgdef() int   { return x.Counts[3] }
+func (x *LabImage) NPkg() int         { return len(x.Packages) }
+func (x *LabImage) Pkg(k int) string  { return x.Packages[k] }
+func (x *LabImage) File(k int) string { return x.Files[k] }
+func (x *LabImage) Data(k uint32) []byte {
+	// Match goobj.Reader.BytesAt: a missing zero-length table is nil.
+	data := x.Symbols[k].Data
+	if len(data) == 0 {
+		return nil
+	}
+	return data
+}
+func (x *LabImage) Auxs(k uint32) []goobj.Aux     { return x.Symbols[k].Aux }
+func (x *LabImage) Relocs(k uint32) []goobj.Reloc { return x.Symbols[k].Reloc }
+
+func LabCapture(ctxt *Link) *LabImage {
+	if ctxt.IsAsm || ctxt.Std || ctxt.Flag_shared || ctxt.Pkgpath == "" || ctxt.Pkgpath == UnlinkablePkg {
+		panic("unsupported unit")
+	}
+	debugAsmEmit(ctxt)
+	genFuncInfoSyms(ctxt)
+	img := &LabImage{Path: ctxt.Pkgpath, Names: make(map[goobj.SymRef]string)}
+	w := writer{ctxt: ctxt, pkgpath: objabi.PathToPrefix(ctxt.Pkgpath), lab: img}
+	w.init()
+	img.Packages = w.pkglist
+	for _, f := range ctxt.PosTable.FileTable() {
+		img.Files = append(img.Files, filepath.ToSlash(f))
+	}
+	for _, p := range ctxt.Imports {
+		img.Imports = append(img.Imports, p.Pkg)
+	}
+	lists := [][]*LSym{ctxt.defs, ctxt.hashed64defs, ctxt.hasheddefs, ctxt.nonpkgdefs, ctxt.nonpkgrefs}
+	n := 0
+	for i, l := range lists {
+		img.Counts[i] = len(l)
+		n += len(l)
+	}
+	img.Symbols = make([]LabSymbol, n)
+	i := 0
+	for family, l := range lists {
+		for _, s := range l {
+			r := &img.Symbols[i]
+			i++
+			w.labCurrent = r
+			w.Sym(s)
+			if family == 4 {
+				continue
+			}
+			if s.File() != nil {
+				panic("embedded file not supported")
+			}
+			r.Data = make([]byte, len(s.P))
+			copy(r.Data, s.P)
+			slices.SortFunc(s.R, relocByOffCmp)
+			r.Reloc = make([]goobj.Reloc, 0, len(s.R))
+			for j := range s.R {
+				w.Reloc(&s.R[j])
+			}
+			w.Aux(s)
+		}
+	}
+	w.refNames()
+	return img
+}
