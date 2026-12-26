@@ -1,6 +1,6 @@
 # wasm-go-jit
 
-[English](README.md) · [设计说明](docs/design.md) · [同一份 Wasm 的执行对照](experiments/compare/README.md)
+[English](README.md) · [设计说明](docs/design.md) · [同一份 Wasm 的执行对照](experiments/compare/README.md) · [动态加载与 Go runtime 集成实验计划](experiments/loader/README.md)
 
 能否让已经启动的 Go 程序接收 Wasm，把它编译为由 Go 调度、由 Go GC 管理的原生函数？
 
