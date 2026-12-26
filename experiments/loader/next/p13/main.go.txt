@@ -1,0 +1,254 @@
+// P13. Read-only stack-size observation and one writer, no unregistration.
+package main
+
+import (
+	. "cmd/labloader/common"
+	"cmd/labloader/link"
+	"fmt"
+	"os"
+	"runtime"
+	"runtime/debug"
+	"slices"
+	"strconv"
+	"strings"
+	"time"
+)
+
+const pkg = "dyn/scale"
+const depth = 100
+
+type fn = func(int, func() int) int
+type point struct {
+	f    fn
+	pc   uintptr
+	name string
+}
+type stats struct {
+	text, rx, rw, pcln, backingLost, overflow, ftab, typ int
+}
+
+func mem() (int64, uint64) {
+	debug.FreeOSMemory()
+	var s runtime.MemStats
+	runtime.ReadMemStats(&s)
+	b, e := os.ReadFile("/proc/self/smaps_rollup")
+	Must(e)
+	for _, line := range strings.Split(string(b), "\n") {
+		if strings.HasPrefix(line, "Rss:") {
+			var n int64
+			_, e = fmt.Sscanf(line, "Rss: %d kB", &n)
+			Must(e)
+			return n * 1024, s.HeapAlloc
+		}
+	}
+	panic("no RSS")
+}
+func flags() (int, int) {
+	b, e := os.ReadFile("/proc/self/maps")
+	Must(e)
+	rx, low := 0, 0
+	for _, line := range strings.Split(string(b), "\n") {
+		if line == "" {
+			continue
+		}
+		var a, z uintptr
+		var perm string
+		_, e := fmt.Sscanf(line, "%x-%x %s", &a, &z, &perm)
+		Must(e)
+		if a >= 1<<31 {
+			continue
+		}
+		if perm == "r-xp" {
+			rx++
+		}
+		if perm == "rw-p" || perm == "r-xp" {
+			low++
+		}
+	}
+	return rx, low
+}
+
+var sink *runtime.Func
+
+func lookup(q point, reps int) float64 {
+	f := runtime.FuncForPC(q.pc)
+	Check(f != nil && f.Entry() == q.pc && f.Name() == q.name, "wrong function")
+	start := time.Now()
+	for i := 0; i < reps; i++ {
+		sink = runtime.FuncForPC(q.pc)
+	}
+	elapsed := time.Since(start)
+	Check(sink == f, "unstable lookup")
+	return float64(elapsed.Nanoseconds()) / float64(reps)
+}
+func stack(q point) (int64, int64) {
+	var capture, total int64
+	result := q.f(depth-1, func() int {
+		var pcs [depth + 32]uintptr
+		t := time.Now()
+		count := runtime.Callers(1, pcs[:])
+		capture = time.Since(t).Nanoseconds()
+		frames := runtime.CallersFrames(pcs[:count])
+		seen := 0
+		for {
+			frame, more := frames.Next()
+			if frame.Entry == q.pc {
+				Check(frame.Function == q.name && frame.Line > 0, "bad frames")
+				seen++
+			}
+			if !more {
+				break
+			}
+		}
+		total = time.Since(t).Nanoseconds()
+		Check(seen == depth, "wrong depth")
+		return 1
+	})
+	Check(result == depth, "wrong return")
+	return capture, total
+}
+
+type growth struct {
+	n1, n2     uintptr
+	cold, warm int64
+}
+
+func expand(q point) growth {
+	c := make(chan growth, 1)
+	go func() {
+		var res growth
+		inner := func() int { res.n2 = runtime.LabStack13(); return 1 }
+		res.n1 = runtime.LabStack13()
+		t := time.Now()
+		v := q.f(depth-1, inner)
+		res.cold = time.Since(t).Nanoseconds()
+		size := res.n2
+		t = time.Now()
+		v += q.f(depth-1, inner)
+		res.warm = time.Since(t).Nanoseconds()
+		Check(v == 2*depth && size == res.n2 && size > res.n1, "no observed stack growth")
+		c <- res
+	}()
+	return <-c
+}
+func collection() int64 {
+	t := time.Now()
+	runtime.GC()
+	return time.Since(t).Nanoseconds()
+}
+func gcFrames(q point) int64 {
+	ready, release, done := make(chan struct{}), make(chan struct{}), make(chan int, 1)
+	go func() {
+		done <- q.f(depth-1, func() int {
+			close(ready)
+			<-release
+			return 1
+		})
+	}()
+	<-ready
+	elapsed := collection()
+	close(release)
+	Check(<-done == depth, "parked return")
+	return elapsed
+}
+
+func main() {
+	Check(runtime.GOMAXPROCS(0) == 1, "P")
+	n, e := strconv.Atoi(os.Args[1])
+	Must(e)
+	width, e := strconv.Atoi(os.Args[2])
+	Must(e)
+	Check(n > 0 && width > 0 && n%width == 0, "groups")
+	raw, e := os.ReadFile(fmt.Sprintf("unit%d.a", width))
+	Must(e)
+	Must(Init())
+	reps := n / width
+	before, heap0 := mem()
+	rx0, vm0 := flags()
+	var first, last point
+	var s stats
+	var initNS int64
+	for i := 0; i < reps; i++ {
+		start := time.Now()
+		m, _, err := Load(raw, pkg, pkg+".F0000")
+		Must(err)
+		initNS += time.Since(start).Nanoseconds()
+		lo, hi, rx, rw, pcln := m.Bounds()
+		_, ftab, ty, _ := m.LabDetails()
+		actual, budget, inside := m.LabBacking13()
+		Check(actual == pcln && hi > lo && int(hi-lo) <= rx, "spans")
+		s.text += int(hi - lo)
+		s.rx += rx
+		s.rw += rw
+		s.pcln += pcln
+		s.typ += ty
+		s.ftab += ftab
+		if !inside {
+			s.backingLost++
+		}
+		if actual > budget {
+			s.overflow += actual - budget
+		}
+		var minPC, maxPC point
+		for j := 0; j < width; j++ {
+			key := fmt.Sprintf("%s.F%04d", pkg, j)
+			pc := m.Syms[key]
+			f := runtime.FuncForPC(pc)
+			Check(pc >= lo && pc < hi && f != nil && f.Entry() == pc && f.Name() == key, "PC mismatch")
+			if minPC.pc == 0 || pc < minPC.pc {
+				minPC = point{Func[fn](m, key), pc, key}
+			}
+			if pc > maxPC.pc {
+				maxPC = point{Func[fn](m, key), pc, key}
+			}
+		}
+		Check(minPC.pc == lo, "first entry")
+		if i == 0 {
+			first = minPC
+		}
+		if i == reps-1 {
+			last = maxPC
+		}
+	}
+	Check(link.LabCount() == reps, "pin count")
+	after, heap1 := mem()
+	rx1, vm1 := flags()
+	fmt.Printf("size n=%d width=%d modules=%d text=%d rx=%d rw=%d pcln=%d outside=%d excess=%d ftab=%d types=%d rx_vma_delta=%d low_vma_delta=%d rss_base=%d rss_end=%d heap_delta=%d load_ns=%d\n", n, width, reps, s.text, s.rx, s.rw, s.pcln, s.backingLost, s.overflow, s.ftab, s.typ, rx1-rx0, vm1-vm0, before, after, int64(heap1)-int64(heap0), initNS)
+	if len(os.Args) > 3 && os.Args[3] == "inspect" {
+		return
+	}
+	Check(s.backingLost == 0 && s.overflow == 0, "pclntable outside reservation")
+	Check(first.f(5, func() int { return 11 }) == 16 && last.f(7, func() int { return 13 }) == 20, "callbacks")
+	debug.SetGCPercent(-1)
+	for _, q := range []point{first, last} {
+		lookup(q, 10)
+		stack(q)
+		expand(q)
+		gcFrames(q)
+	}
+	for trial := 0; trial < 7; trial++ {
+		labels := []string{"first", "last"}
+		if trial%2 > 0 {
+			slices.Reverse(labels)
+		}
+		fmt.Printf("idle trial=%d gc_ns=%d\n", trial, collection())
+		for _, label := range labels {
+			q := first
+			if label == "last" {
+				q = last
+			}
+			k := 100000
+			if label == "last" && reps >= 32 {
+				k = max(1000, 800000/reps)
+			}
+			ns := lookup(q, k)
+			capture, trace := stack(q)
+			g := expand(q)
+			gc := gcFrames(q)
+			fmt.Printf("sample trial=%d where=%s reps=%d lookup_ns=%.3f capture_ns=%d trace_ns=%d stack0=%d stack1=%d grow_ns=%d warm_ns=%d parked_gc_ns=%d\n",
+				trial, label, k, ns, capture, trace, g.n1, g.n2, g.cold, g.warm, gc)
+		}
+	}
+	runtime.KeepAlive(raw)
+	fmt.Println("PASS")
+}

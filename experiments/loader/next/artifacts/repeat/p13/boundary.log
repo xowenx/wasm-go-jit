@@ -1,0 +1,12 @@
+original size n=1 width=1 modules=1 text=96 rx=4096 rw=4096 pcln=308 outside=0 excess=0 ftab=32 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=9183232 rss_end=9445376 heap_delta=1904 load_ns=694980
+bound size n=1 width=1 modules=1 text=96 rx=4096 rw=4096 pcln=308 outside=0 excess=0 ftab=32 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=9138176 rss_end=9494528 heap_delta=1952 load_ns=359051
+original size n=16 width=16 modules=1 text=1536 rx=4096 rw=4096 pcln=2596 outside=0 excess=0 ftab=256 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=9187328 rss_end=9527296 heap_delta=3128 load_ns=551470
+bound size n=16 width=16 modules=1 text=1536 rx=4096 rw=4096 pcln=2596 outside=0 excess=0 ftab=256 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=9203712 rss_end=9523200 heap_delta=3112 load_ns=670685
+original size n=128 width=128 modules=1 text=12288 rx=12288 rw=24576 pcln=19680 outside=1 excess=16 ftab=2048 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=9457664 rss_end=10035200 heap_delta=39592 load_ns=4621981
+bound size n=128 width=128 modules=1 text=12288 rx=12288 rw=24576 pcln=19660 outside=0 excess=0 ftab=2048 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=9625600 rss_end=9990144 heap_delta=12328 load_ns=2429839
+original size n=512 width=512 modules=1 text=49152 rx=49152 rw=90112 pcln=78228 outside=1 excess=20 ftab=6784 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=10346496 rss_end=11329536 heap_delta=142000 load_ns=19206488
+bound size n=512 width=512 modules=1 text=49152 rx=49152 rw=90112 pcln=78208 outside=0 excess=0 ftab=6784 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=10326016 rss_end=11177984 heap_delta=43712 load_ns=13024065
+original size n=2048 width=2048 modules=1 text=196608 rx=196608 rw=348160 pcln=312420 outside=1 excess=20 ftab=20480 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=12812288 rss_end=15093760 heap_delta=557160 load_ns=79088113
+bound size n=2048 width=2048 modules=1 text=196608 rx=196608 rw=348160 pcln=312400 outside=0 excess=0 ftab=20480 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=12918784 rss_end=14770176 heap_delta=163992 load_ns=73951190
+original size n=10000 width=10000 modules=1 text=960000 rx=962560 rw=1687552 pcln=1524844 outside=0 excess=0 ftab=98304 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=25931776 rss_end=33529856 heap_delta=696648 load_ns=386456120
+bound size n=10000 width=10000 modules=1 text=960000 rx=962560 rw=1687552 pcln=1524844 outside=0 excess=0 ftab=98304 types=8 rx_vma_delta=1 low_vma_delta=2 rss_base=25890816 rss_end=32854016 heap_delta=696648 load_ns=561192627
