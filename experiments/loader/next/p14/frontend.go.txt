@@ -1,0 +1,50 @@
+package main
+
+import (
+	"cmd/labloader/link"
+	"crypto/sha256"
+	"fmt"
+	"os"
+	"runtime"
+)
+
+func rejected(e *engine, raw []byte) (msg string) {
+	defer func() {
+		p := recover()
+		if p != "unsupported input" {
+			panic(fmt.Sprintf("unexpected admission result %v", p))
+		}
+		msg = fmt.Sprint(p)
+	}()
+	e.load("A", raw)
+	return
+}
+func probe14() {
+	e := newEngine(false)
+	c := e.load("B", bBytes)
+	f, _ := c.newGuest(noOp)
+	e.publish(f)
+	check(e.call(17) == 42, "old")
+	for _, arg := range os.Args[2:] {
+		raw, err := os.ReadFile(arg)
+		must(err)
+		before := link.LabCount()
+		front := rejected(e, raw)
+		// Independent diagnostic of the existing fixture compiler. Nothing is published.
+		data, x := Compile("example.org/wasmjitlab/limit", raw, false)
+		check(data == nil && x != nil && x.Error() == "Wasm IR: unsupported Wasm fixture", "unexpected IR result")
+		checkClean()
+		runtime.GC()
+		check(link.LabCount() == before && e.call(17) == 42 && e.q.used == 1, "rejection changed published code")
+		i := 0
+		for i < len(aBytes) && i < len(raw) && aBytes[i] == raw[i] {
+			i++
+		}
+		fmt.Printf("input=%s hash=%x admission=%q compiler=%q first_fixture_diff=%d expected=%#x observed=%#x type_count=%d first_type=%#x old=42\n", arg, sha256.Sum256(raw), front, x, i, aBytes[i], raw[i], raw[10], raw[11])
+	}
+	c = e.load("C", cBytes)
+	g, _ := c.newGuest(noOp)
+	e.publish(g)
+	check(e.call(17) == 43 && e.q.used == 2, "next")
+	fmt.Println("PASS rejected=2 old=42 new=43")
+}

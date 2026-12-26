@@ -1,0 +1,74 @@
+// Measure an entire new module's workload, including lazy compilation and tiering.
+// All inputs are the fixed, trusted P14 fixture. No extra work warms the module.
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"fmt"
+	wasm "github.com/go-quickjs/go-quickjs/wasm"
+	"github.com/go-quickjs/go-quickjs/wasm/internal/engine"
+	"os"
+	"strconv"
+	"time"
+)
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+func main() {
+	mode := os.Args[1]
+	pairs, err := strconv.Atoi(os.Args[2])
+	must(err)
+	tasks, err := strconv.Atoi(os.Args[3])
+	must(err)
+	raw, err := os.ReadFile("original.wasm")
+	must(err)
+	if fmt.Sprintf("%x", sha256.Sum256(raw)) != "62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a" {
+		panic("fixture")
+	}
+	ctx := context.Background()
+	cfg := wasm.NewRuntimeConfigInterpreter()
+	if mode == "compiler" {
+		cfg = wasm.NewRuntimeConfigCompiler()
+	} else if mode != "interpreter" {
+		panic(mode)
+	}
+	r := wasm.NewRuntimeWithConfig(ctx, cfg)
+	defer r.Close(ctx)
+	start := time.Now()
+	mod, err := r.CompileModule(ctx, raw)
+	must(err)
+	m, err := r.InstantiateModule(ctx, mod, wasm.NewModuleConfig().WithName("case0"))
+	must(err)
+	reserve, used, work := m.ExportedFunction("reserve"), m.ExportedFunction("used"), m.ExportedFunction("work")
+	first, err := used.Call(ctx, 0)
+	must(err)
+	if len(first) != 1 || first[0] != 0 {
+		panic("initial")
+	}
+	load := time.Since(start)
+	var sum, balance int64
+	for i := 0; i < pairs; i++ {
+		j := uint64(i % 32)
+		v, e := reserve.Call(ctx, j, 1, 1000)
+		must(e)
+		balance += int64(int32(v[0]))
+		v, e = used.Call(ctx, j)
+		must(e)
+		balance += int64(int32(v[0]))
+	}
+	for i := 0; i < tasks; i++ {
+		v, e := work.Call(ctx, 4096, uint64(57+i))
+		must(e)
+		sum += int64(int32(v[0]))
+	}
+	total := time.Since(start)
+	st := engine.ReadJITStats()
+	if !engine.JITAvailable() || len(st.Refused) != 0 || st.InstrExits != 0 {
+		panic("unexpected execution mode")
+	}
+	fmt.Println(load.Nanoseconds(), total.Nanoseconds(), balance, sum, st.Compiled, st.Interpreted, st.Optimized, st.InstrExits)
+}
