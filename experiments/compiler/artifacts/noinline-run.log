@@ -1,0 +1,11 @@
+ready pid=35442 go=go1.27.5 platform=linux/amd64 entries=0
+load label=A module=5a4f278182cc compile_us=11937 link_us=161814 open_lookup_us=1353 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+load label=B module=b32eccc26e0e compile_us=14289 link_us=168756 open_lookup_us=1302 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+load label=C module=66e5e2f03e07 compile_us=13762 link_us=181049 open_lookup_us=1283 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=35442 compiled=3 cache_hits=1 result=42 PASS

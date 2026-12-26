@@ -1,0 +1,77 @@
+ready pid=35527 go=go1.27.5 platform=linux/amd64 entries=0
+load label=A module=5a4f278182cc compile_us=11034 link_us=157227 open_lookup_us=1110 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+load label=B module=b32eccc26e0e compile_us=10803 link_us=172706 open_lookup_us=1722 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+load label=C module=66e5e2f03e07 compile_us=10445 link_us=174864 open_lookup_us=1536 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=35527 compiled=3 cache_hits=1 result=42 PASS
+ready pid=35689 go=go1.27.5 platform=linux/amd64 entries=0
+load label=A module=5a4f278182cc compile_us=11810 link_us=200057 open_lookup_us=1931 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+load label=B module=b32eccc26e0e compile_us=13465 link_us=194979 open_lookup_us=1211 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+load label=C module=66e5e2f03e07 compile_us=13152 link_us=195806 open_lookup_us=1805 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=35689 compiled=3 cache_hits=1 result=42 PASS
+ready pid=35851 go=go1.27.5 platform=linux/amd64 entries=0
+load label=A module=5a4f278182cc compile_us=11453 link_us=187128 open_lookup_us=1436 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+load label=B module=b32eccc26e0e compile_us=13778 link_us=178682 open_lookup_us=1776 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+load label=C module=66e5e2f03e07 compile_us=30548 link_us=197550 open_lookup_us=1321 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=35851 compiled=3 cache_hits=1 result=42 PASS
+ready pid=36011 go=go1.27.5 platform=linux/amd64 entries=0
+load label=A module=5a4f278182cc compile_us=16243 link_us=231526 open_lookup_us=1165 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+load label=B module=b32eccc26e0e compile_us=12304 link_us=207328 open_lookup_us=2024 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+load label=C module=66e5e2f03e07 compile_us=14641 link_us=229746 open_lookup_us=1561 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=36011 compiled=3 cache_hits=1 result=42 PASS
+ready pid=36183 go=go1.27.5 platform=linux/amd64 entries=0
+load label=A module=5a4f278182cc compile_us=12507 link_us=385009 open_lookup_us=2003 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+load label=B module=b32eccc26e0e compile_us=14790 link_us=254846 open_lookup_us=1230 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+load label=C module=66e5e2f03e07 compile_us=19484 link_us=226591 open_lookup_us=1550 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=36183 compiled=3 cache_hits=1 result=42 PASS
+ready pid=36348 go=go1.27.5 platform=linux/amd64 entries=0
+load label=A module=5a4f278182cc compile_us=12651 link_us=192819 open_lookup_us=1673 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+load label=B module=b32eccc26e0e compile_us=12039 link_us=201562 open_lookup_us=1844 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+load label=C module=66e5e2f03e07 compile_us=13204 link_us=325520 open_lookup_us=1379 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=36348 compiled=3 cache_hits=1 result=42 PASS
+ready pid=36510 go=go1.27.5 platform=linux/amd64 entries=0
+load label=A module=5a4f278182cc compile_us=12150 link_us=189346 open_lookup_us=1743 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+load label=B module=b32eccc26e0e compile_us=12021 link_us=209091 open_lookup_us=2178 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+load label=C module=66e5e2f03e07 compile_us=14964 link_us=200405 open_lookup_us=2170 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=36510 compiled=3 cache_hits=1 result=42 PASS

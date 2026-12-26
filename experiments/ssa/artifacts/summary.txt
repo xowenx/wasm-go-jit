@@ -1,0 +1,3 @@
+default.log Burn on stack at both samples: 15/15 timer, GC return, loop return in ms: 15.38 99.34 375.25
+asyncpreemptoff.log Burn on stack at both samples: 0/15 timer, GC return, loop return in ms: 361.22 361.64 361.35
+Phi, typed Store, write barrier, function metadata, call-free loop and controls verified.

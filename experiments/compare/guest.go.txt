@@ -1,0 +1,4 @@
+package main
+
+//go:noinline
+func Mix(x, count int32) int32 { panic("unmodified numeric stub") }

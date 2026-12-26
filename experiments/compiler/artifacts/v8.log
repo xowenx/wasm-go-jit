@@ -1,0 +1,4 @@
+node v24.22.3 v8 13.6.233.17-node.63
+V8 PASS label=A bytes=121 answer=42 retained=false trap=true wrap=true isolated=true
+V8 PASS label=B bytes=125 answer=42 retained=true trap=true wrap=true isolated=true
+V8 PASS label=C bytes=125 answer=43 retained=true trap=true wrap=true isolated=true

@@ -1,0 +1,788 @@
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210110002001100141196a0b
+WASM-IR Read 00230010010b
+guest.go:19:6: can inline NullTrap with cost 3 as: func() { panic("wasm: null reference") }
+guest.go:11:6: can inline Consume with cost 18 as: func(*Cell) int32 { .autotmp_2 = p; if .autotmp_2 == nil { NullTrap() }; .autotmp_3 = .autotmp_2.Value; return .autotmp_3 }
+guest.go:14:6: cannot inline Eval: marked go:noinline
+guest.go:17:6: cannot inline Read: marked go:noinline
+guest.go:21:6: can inline NewGuest with cost 41 as: func(func()) (func(int32) int32, func() int32) { env := &Instance{...}; return func literal, func literal }
+guest.go:23:9: can inline NewGuest.func1 with cost 62 as: func(int32) int32 { return Eval(x, env) }
+guest.go:23:54: can inline NewGuest.func2 with cost 61 as: func() int32 { return Read(env) }
+guest.go:11:6: inlining call to NullTrap
+guest.go:14:6: inlining call to Consume
+guest.go:14:6: inlining call to NullTrap
+guest.go:17:6: inlining call to Consume
+guest.go:17:6: inlining call to NullTrap
+guest.go:11:6: "wasm: null reference" escapes to heap in Consume:
+guest.go:11:6:   flow: {heap} ← &{storage for "wasm: null reference"}:
+guest.go:11:6:     from "wasm: null reference" (spill) at guest.go:11:6
+guest.go:11:6:     from panic("wasm: null reference") (call parameter) at guest.go:11:6
+guest.go:11:14: p does not escape
+guest.go:11:6: "wasm: null reference" escapes to heap
+guest.go:14:6: "wasm: null reference" escapes to heap in Eval:
+guest.go:14:6:   flow: {heap} ← &{storage for "wasm: null reference"}:
+guest.go:14:6:     from "wasm: null reference" (spill) at guest.go:14:6
+guest.go:14:6:     from panic("wasm: null reference") (call parameter) at guest.go:14:6
+guest.go:14:20: env does not escape
+guest.go:14:6: new(Cell) does not escape
+guest.go:14:6: "wasm: null reference" escapes to heap
+guest.go:17:6: "wasm: null reference" escapes to heap in Read:
+guest.go:17:6:   flow: {heap} ← &{storage for "wasm: null reference"}:
+guest.go:17:6:     from "wasm: null reference" (spill) at guest.go:17:6
+guest.go:17:6:     from panic("wasm: null reference") (call parameter) at guest.go:17:6
+guest.go:17:11: env does not escape
+guest.go:17:6: "wasm: null reference" escapes to heap
+guest.go:19:25: "wasm: null reference" escapes to heap in NullTrap:
+guest.go:19:25:   flow: {heap} ← &{storage for "wasm: null reference"}:
+guest.go:19:25:     from "wasm: null reference" (spill) at guest.go:19:25
+guest.go:19:25:     from panic("wasm: null reference") (call parameter) at guest.go:19:24
+guest.go:19:25: "wasm: null reference" escapes to heap
+guest.go:22:2: NewGuest capturing by value: env (addr=false assign=false width=8)
+guest.go:22:2: NewGuest capturing by value: env (addr=false assign=false width=8)
+guest.go:23:54: func literal escapes to heap in NewGuest:
+guest.go:23:54:   flow: ~r1 ← &{storage for func literal}:
+guest.go:23:54:     from func literal (spill) at guest.go:23:54
+guest.go:23:54:     from return func literal, func literal (return) at guest.go:23:2
+guest.go:22:9: &Instance{...} escapes to heap in NewGuest:
+guest.go:22:9:   flow: env ← &{storage for &Instance{...}}:
+guest.go:22:9:     from &Instance{...} (spill) at guest.go:22:9
+guest.go:22:9:     from env := &Instance{...} (assign) at guest.go:22:6
+guest.go:22:9:   flow: {storage for func literal} ← env:
+guest.go:22:9:     from env (captured by a closure) at guest.go:23:81
+guest.go:23:9: func literal escapes to heap in NewGuest:
+guest.go:23:9:   flow: ~r0 ← &{storage for func literal}:
+guest.go:23:9:     from func literal (spill) at guest.go:23:9
+guest.go:23:9:     from return func literal, func literal (return) at guest.go:23:2
+guest.go:21:15: parameter pause leaks to {storage for &Instance{...}} for NewGuest with derefs=0:
+guest.go:21:15:   flow: {storage for &Instance{...}} ← pause:
+guest.go:21:15:     from Instance{...} (struct literal element) at guest.go:22:18
+guest.go:21:15: leaking param: pause
+guest.go:22:9: &Instance{...} escapes to heap
+guest.go:23:9: func literal escapes to heap
+guest.go:23:54: func literal escapes to heap
+guest.go:23:54: write barrier
+guest.go:23:9: write barrier
+guest.go:22:19: write barrier
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Consume STEXT size=66 align=0x0 args=0x8 locals=0x18 funcid=0x0
+	0x0000 00000 (guest.go:11)	TEXT	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Consume(SB), ABIInternal, $24-8
+	0x0000 00000 (guest.go:11)	CMPQ	SP, 16(R14)
+	0x0004 00004 (guest.go:11)	PCDATA	$0, $-2
+	0x0004 00004 (guest.go:11)	JLS	47
+	0x0006 00006 (guest.go:11)	PCDATA	$0, $-1
+	0x0006 00006 (guest.go:11)	PUSHQ	BP
+	0x0007 00007 (guest.go:11)	MOVQ	SP, BP
+	0x000a 00010 (guest.go:11)	SUBQ	$16, SP
+	0x000e 00014 (guest.go:11)	FUNCDATA	$0, gclocals·wvjpxkknJ4nY1JtrArJJaw==(SB)
+	0x000e 00014 (guest.go:11)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x000e 00014 (guest.go:11)	FUNCDATA	$5, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Consume.arginfo1(SB)
+	0x000e 00014 (guest.go:11)	FUNCDATA	$6, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Consume.argliveinfo(SB)
+	0x000e 00014 (guest.go:11)	PCDATA	$3, $1
+	0x000e 00014 (guest.go:11)	TESTQ	AX, AX
+	0x0011 00017 (guest.go:11)	JEQ	27
+	0x0013 00019 (guest.go:11)	MOVL	(AX), AX
+	0x0015 00021 (guest.go:11)	ADDQ	$16, SP
+	0x0019 00025 (guest.go:11)	POPQ	BP
+	0x001a 00026 (guest.go:11)	RET
+	0x001b 00027 (<unknown line number>)	NOP
+	0x001b 00027 (guest.go:19)	MOVQ	type:string@GOT(SB), AX
+	0x0022 00034 (guest.go:19)	LEAQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..stmp_0(SB), BX
+	0x0029 00041 (guest.go:19)	PCDATA	$1, $1
+	0x0029 00041 (guest.go:19)	CALL	runtime.gopanic(SB)
+	0x002e 00046 (guest.go:19)	XCHGL	AX, AX
+	0x002f 00047 (guest.go:19)	NOP
+	0x002f 00047 (guest.go:11)	PCDATA	$1, $-1
+	0x002f 00047 (guest.go:11)	PCDATA	$0, $-2
+	0x002f 00047 (guest.go:11)	MOVQ	AX, 8(SP)
+	0x0034 00052 (guest.go:11)	CALL	runtime.morestack_noctxt(SB)
+	0x0039 00057 (guest.go:11)	PCDATA	$0, $-1
+	0x0039 00057 (guest.go:11)	MOVQ	8(SP), AX
+	0x003e 00062 (guest.go:11)	NOP
+	0x0040 00064 (guest.go:11)	JMP	0
+	0x0000 49 3b 66 10 76 29 55 48 89 e5 48 83 ec 10 48 85  I;f.v)UH..H...H.
+	0x0010 c0 74 08 8b 00 48 83 c4 10 5d c3 48 8b 05 00 00  .t...H...].H....
+	0x0020 00 00 48 8d 1d 00 00 00 00 e8 00 00 00 00 90 48  ..H............H
+	0x0030 89 44 24 08 e8 00 00 00 00 48 8b 44 24 08 66 90  .D$......H.D$.f.
+	0x0040 eb be                                            ..
+	rel 2+0 t=R_USEIFACE type:string+0
+	rel 30+4 t=R_GOTPCREL type:string+0
+	rel 37+4 t=R_PCREL example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..stmp_0+0
+	rel 42+4 t=R_CALL runtime.gopanic+0
+	rel 53+4 t=R_CALL runtime.morestack_noctxt+0
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Eval STEXT size=66 align=0x0 args=0x10 locals=0x10 funcid=0x0
+	0x0000 00000 (guest.go:14)	TEXT	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Eval(SB), ABIInternal, $16-16
+	0x0000 00000 (guest.go:14)	CMPQ	SP, 16(R14)
+	0x0004 00004 (guest.go:14)	PCDATA	$0, $-2
+	0x0004 00004 (guest.go:14)	JLS	40
+	0x0006 00006 (guest.go:14)	PCDATA	$0, $-1
+	0x0006 00006 (guest.go:14)	PUSHQ	BP
+	0x0007 00007 (guest.go:14)	MOVQ	SP, BP
+	0x000a 00010 (guest.go:14)	SUBQ	$8, SP
+	0x000e 00014 (guest.go:14)	FUNCDATA	$0, gclocals·Ih7UaEzxol4qYE7mnpMg6w==(SB)
+	0x000e 00014 (guest.go:14)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x000e 00014 (guest.go:14)	FUNCDATA	$5, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Eval.arginfo1(SB)
+	0x000e 00014 (guest.go:14)	FUNCDATA	$6, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Eval.argliveinfo(SB)
+	0x000e 00014 (guest.go:14)	PCDATA	$3, $1
+	0x000e 00014 (guest.go:14)	MOVL	AX, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..autotmp_13+4(SP)
+	0x0012 00018 (guest.go:14)	MOVQ	8(BX), DX
+	0x0016 00022 (guest.go:14)	MOVQ	(DX), AX
+	0x0019 00025 (guest.go:14)	PCDATA	$1, $1
+	0x0019 00025 (guest.go:14)	CALL	AX
+	0x001b 00027 (guest.go:14)	MOVL	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..autotmp_13+4(SP), AX
+	0x001f 00031 (guest.go:14)	ADDL	$25, AX
+	0x0022 00034 (guest.go:14)	ADDQ	$8, SP
+	0x0026 00038 (guest.go:14)	POPQ	BP
+	0x0027 00039 (guest.go:14)	RET
+	0x0028 00040 (guest.go:14)	NOP
+	0x0028 00040 (guest.go:14)	PCDATA	$1, $-1
+	0x0028 00040 (guest.go:14)	PCDATA	$0, $-2
+	0x0028 00040 (guest.go:14)	MOVL	AX, 8(SP)
+	0x002c 00044 (guest.go:14)	MOVQ	BX, 16(SP)
+	0x0031 00049 (guest.go:14)	CALL	runtime.morestack_noctxt(SB)
+	0x0036 00054 (guest.go:14)	PCDATA	$0, $-1
+	0x0036 00054 (guest.go:14)	MOVL	8(SP), AX
+	0x003a 00058 (guest.go:14)	MOVQ	16(SP), BX
+	0x003f 00063 (guest.go:14)	NOP
+	0x0040 00064 (guest.go:14)	JMP	0
+	0x0000 49 3b 66 10 76 22 55 48 89 e5 48 83 ec 08 89 44  I;f.v"UH..H....D
+	0x0010 24 04 48 8b 53 08 48 8b 02 ff d0 8b 44 24 04 83  $.H.S.H.....D$..
+	0x0020 c0 19 48 83 c4 08 5d c3 89 44 24 08 48 89 5c 24  ..H...]..D$.H.\$
+	0x0030 10 e8 00 00 00 00 8b 44 24 08 48 8b 5c 24 10 90  .......D$.H.\$..
+	0x0040 eb be                                            ..
+	rel 2+0 t=R_USEIFACE type:string+0
+	rel 25+0 t=R_CALLIND +0
+	rel 50+4 t=R_CALL runtime.morestack_noctxt+0
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Read STEXT size=67 align=0x0 args=0x8 locals=0x18 funcid=0x0
+	0x0000 00000 (guest.go:17)	TEXT	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Read(SB), ABIInternal, $24-8
+	0x0000 00000 (guest.go:17)	CMPQ	SP, 16(R14)
+	0x0004 00004 (guest.go:17)	PCDATA	$0, $-2
+	0x0004 00004 (guest.go:17)	JLS	50
+	0x0006 00006 (guest.go:17)	PCDATA	$0, $-1
+	0x0006 00006 (guest.go:17)	PUSHQ	BP
+	0x0007 00007 (guest.go:17)	MOVQ	SP, BP
+	0x000a 00010 (guest.go:17)	SUBQ	$16, SP
+	0x000e 00014 (guest.go:17)	FUNCDATA	$0, gclocals·wvjpxkknJ4nY1JtrArJJaw==(SB)
+	0x000e 00014 (guest.go:17)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x000e 00014 (guest.go:17)	FUNCDATA	$5, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Read.arginfo1(SB)
+	0x000e 00014 (guest.go:17)	FUNCDATA	$6, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Read.argliveinfo(SB)
+	0x000e 00014 (guest.go:17)	PCDATA	$3, $1
+	0x000e 00014 (guest.go:17)	MOVQ	(AX), CX
+	0x0011 00017 (guest.go:17)	TESTQ	CX, CX
+	0x0014 00020 (guest.go:11)	JEQ	30
+	0x0016 00022 (guest.go:17)	MOVL	(CX), AX
+	0x0018 00024 (guest.go:17)	ADDQ	$16, SP
+	0x001c 00028 (guest.go:17)	POPQ	BP
+	0x001d 00029 (guest.go:17)	RET
+	0x001e 00030 (<unknown line number>)	NOP
+	0x001e 00030 (guest.go:19)	MOVQ	type:string@GOT(SB), AX
+	0x0025 00037 (guest.go:19)	LEAQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..stmp_2(SB), BX
+	0x002c 00044 (guest.go:19)	PCDATA	$1, $1
+	0x002c 00044 (guest.go:19)	CALL	runtime.gopanic(SB)
+	0x0031 00049 (guest.go:19)	XCHGL	AX, AX
+	0x0032 00050 (guest.go:19)	NOP
+	0x0032 00050 (guest.go:17)	PCDATA	$1, $-1
+	0x0032 00050 (guest.go:17)	PCDATA	$0, $-2
+	0x0032 00050 (guest.go:17)	MOVQ	AX, 8(SP)
+	0x0037 00055 (guest.go:17)	CALL	runtime.morestack_noctxt(SB)
+	0x003c 00060 (guest.go:17)	PCDATA	$0, $-1
+	0x003c 00060 (guest.go:17)	MOVQ	8(SP), AX
+	0x0041 00065 (guest.go:17)	JMP	0
+	0x0000 49 3b 66 10 76 2c 55 48 89 e5 48 83 ec 10 48 8b  I;f.v,UH..H...H.
+	0x0010 08 48 85 c9 74 08 8b 01 48 83 c4 10 5d c3 48 8b  .H..t...H...].H.
+	0x0020 05 00 00 00 00 48 8d 1d 00 00 00 00 e8 00 00 00  .....H..........
+	0x0030 00 90 48 89 44 24 08 e8 00 00 00 00 48 8b 44 24  ..H.D$......H.D$
+	0x0040 08 eb bd                                         ...
+	rel 2+0 t=R_USEIFACE type:string+0
+	rel 33+4 t=R_GOTPCREL type:string+0
+	rel 40+4 t=R_PCREL example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..stmp_2+0
+	rel 45+4 t=R_CALL runtime.gopanic+0
+	rel 56+4 t=R_CALL runtime.morestack_noctxt+0
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NullTrap STEXT size=45 align=0x0 args=0x0 locals=0x18 funcid=0x0
+	0x0000 00000 (guest.go:19)	TEXT	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NullTrap(SB), ABIInternal, $24-0
+	0x0000 00000 (guest.go:19)	CMPQ	SP, 16(R14)
+	0x0004 00004 (guest.go:19)	PCDATA	$0, $-2
+	0x0004 00004 (guest.go:19)	JLS	38
+	0x0006 00006 (guest.go:19)	PCDATA	$0, $-1
+	0x0006 00006 (guest.go:19)	PUSHQ	BP
+	0x0007 00007 (guest.go:19)	MOVQ	SP, BP
+	0x000a 00010 (guest.go:19)	SUBQ	$16, SP
+	0x000e 00014 (guest.go:19)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x000e 00014 (guest.go:19)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x000e 00014 (guest.go:19)	MOVQ	type:string@GOT(SB), AX
+	0x0015 00021 (guest.go:19)	LEAQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..stmp_3(SB), BX
+	0x001c 00028 (guest.go:19)	PCDATA	$1, $0
+	0x001c 00028 (guest.go:19)	NOP
+	0x0020 00032 (guest.go:19)	CALL	runtime.gopanic(SB)
+	0x0025 00037 (guest.go:19)	XCHGL	AX, AX
+	0x0026 00038 (guest.go:19)	NOP
+	0x0026 00038 (guest.go:19)	PCDATA	$1, $-1
+	0x0026 00038 (guest.go:19)	PCDATA	$0, $-2
+	0x0026 00038 (guest.go:19)	CALL	runtime.morestack_noctxt(SB)
+	0x002b 00043 (guest.go:19)	PCDATA	$0, $-1
+	0x002b 00043 (guest.go:19)	JMP	0
+	0x0000 49 3b 66 10 76 20 55 48 89 e5 48 83 ec 10 48 8b  I;f.v UH..H...H.
+	0x0010 05 00 00 00 00 48 8d 1d 00 00 00 00 0f 1f 40 00  .....H........@.
+	0x0020 e8 00 00 00 00 90 e8 00 00 00 00 eb d3           .............
+	rel 2+0 t=R_USEIFACE type:string+0
+	rel 17+4 t=R_GOTPCREL type:string+0
+	rel 24+4 t=R_PCREL example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..stmp_3+0
+	rel 33+4 t=R_CALL runtime.gopanic+0
+	rel 39+4 t=R_CALL runtime.morestack_noctxt+0
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest STEXT size=265 align=0x0 args=0x8 locals=0x38 funcid=0x0
+	0x0000 00000 (guest.go:21)	TEXT	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest(SB), ABIInternal, $56-8
+	0x0000 00000 (guest.go:21)	CMPQ	SP, 16(R14)
+	0x0004 00004 (guest.go:21)	PCDATA	$0, $-2
+	0x0004 00004 (guest.go:21)	JLS	245
+	0x000a 00010 (guest.go:21)	PCDATA	$0, $-1
+	0x000a 00010 (guest.go:21)	PUSHQ	BP
+	0x000b 00011 (guest.go:21)	MOVQ	SP, BP
+	0x000e 00014 (guest.go:21)	SUBQ	$48, SP
+	0x0012 00018 (guest.go:21)	FUNCDATA	$0, gclocals·HyXHvRNe0WdRNVzkQOA+qA==(SB)
+	0x0012 00018 (guest.go:21)	FUNCDATA	$1, gclocals·k6pZo4oceiyC77MwHOQ/eg==(SB)
+	0x0012 00018 (guest.go:21)	FUNCDATA	$5, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.arginfo1(SB)
+	0x0012 00018 (guest.go:21)	FUNCDATA	$6, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.argliveinfo(SB)
+	0x0012 00018 (guest.go:21)	PCDATA	$3, $1
+	0x0012 00018 (guest.go:23)	MOVQ	AX, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.pause+64(SP)
+	0x0017 00023 (guest.go:23)	PCDATA	$3, $-1
+	0x0017 00023 (guest.go:22)	MOVL	$16, AX
+	0x001c 00028 (guest.go:22)	MOVQ	type:example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance@GOT(SB), BX
+	0x0023 00035 (guest.go:22)	MOVL	$1, CX
+	0x0028 00040 (guest.go:22)	PCDATA	$1, $0
+	0x0028 00040 (guest.go:22)	CALL	runtime.mallocgcSmallScanNoHeaderSC2(SB)
+	0x002d 00045 (guest.go:22)	NOP
+	0x002d 00045 (guest.go:22)	MOVQ	runtime.writeBarrier@GOT(SB), R15
+	0x0034 00052 (guest.go:22)	CMPL	(R15), $0
+	0x0038 00056 (guest.go:22)	PCDATA	$0, $-2
+	0x0038 00056 (guest.go:22)	JNE	66
+	0x003a 00058 (guest.go:22)	MOVQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.pause+64(SP), DX
+	0x003f 00063 (guest.go:22)	NOP
+	0x0040 00064 (guest.go:22)	JMP	79
+	0x0042 00066 (guest.go:22)	CALL	runtime.gcWriteBarrier1(SB)
+	0x0047 00071 (guest.go:22)	MOVQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.pause+64(SP), DX
+	0x004c 00076 (guest.go:22)	MOVQ	DX, (R11)
+	0x004f 00079 (guest.go:22)	MOVQ	AX, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.env+32(SP)
+	0x0054 00084 (guest.go:22)	MOVQ	DX, 8(AX)
+	0x0058 00088 (guest.go:23)	PCDATA	$0, $-1
+	0x0058 00088 (guest.go:23)	MOVL	$16, AX
+	0x005d 00093 (guest.go:23)	MOVQ	type:noalg.struct { F uintptr; X0 *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance }@GOT(SB), BX
+	0x0064 00100 (guest.go:23)	MOVL	$1, CX
+	0x0069 00105 (guest.go:23)	PCDATA	$1, $1
+	0x0069 00105 (guest.go:23)	CALL	runtime.mallocgcSmallScanNoHeaderSC2(SB)
+	0x006e 00110 (guest.go:23)	MOVQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func1@GOT(SB), DX
+	0x0075 00117 (guest.go:23)	MOVQ	DX, (AX)
+	0x0078 00120 (guest.go:23)	NOP
+	0x0078 00120 (guest.go:23)	MOVQ	runtime.writeBarrier@GOT(SB), R15
+	0x007f 00127 (guest.go:23)	CMPL	(R15), $0
+	0x0083 00131 (guest.go:23)	PCDATA	$0, $-2
+	0x0083 00131 (guest.go:23)	JNE	140
+	0x0085 00133 (guest.go:23)	MOVQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.env+32(SP), DX
+	0x008a 00138 (guest.go:23)	JMP	153
+	0x008c 00140 (guest.go:23)	CALL	runtime.gcWriteBarrier1(SB)
+	0x0091 00145 (guest.go:23)	MOVQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.env+32(SP), DX
+	0x0096 00150 (guest.go:23)	MOVQ	DX, (R11)
+	0x0099 00153 (guest.go:23)	MOVQ	AX, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..autotmp_7+40(SP)
+	0x009e 00158 (guest.go:23)	MOVQ	DX, 8(AX)
+	0x00a2 00162 (guest.go:23)	PCDATA	$0, $-1
+	0x00a2 00162 (guest.go:23)	MOVL	$16, AX
+	0x00a7 00167 (guest.go:23)	MOVQ	type:noalg.struct { F uintptr; X0 *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance }@GOT(SB), BX
+	0x00ae 00174 (guest.go:23)	MOVL	$1, CX
+	0x00b3 00179 (guest.go:23)	PCDATA	$1, $2
+	0x00b3 00179 (guest.go:23)	CALL	runtime.mallocgcSmallScanNoHeaderSC2(SB)
+	0x00b8 00184 (guest.go:23)	MOVQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func2@GOT(SB), DX
+	0x00bf 00191 (guest.go:23)	MOVQ	DX, (AX)
+	0x00c2 00194 (guest.go:23)	NOP
+	0x00c2 00194 (guest.go:23)	MOVQ	runtime.writeBarrier@GOT(SB), R15
+	0x00c9 00201 (guest.go:23)	CMPL	(R15), $0
+	0x00cd 00205 (guest.go:23)	PCDATA	$0, $-2
+	0x00cd 00205 (guest.go:23)	JNE	214
+	0x00cf 00207 (guest.go:23)	MOVQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.env+32(SP), CX
+	0x00d4 00212 (guest.go:23)	JMP	227
+	0x00d6 00214 (guest.go:23)	CALL	runtime.gcWriteBarrier1(SB)
+	0x00db 00219 (guest.go:23)	MOVQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.env+32(SP), CX
+	0x00e0 00224 (guest.go:23)	MOVQ	CX, (R11)
+	0x00e3 00227 (guest.go:23)	MOVQ	CX, 8(AX)
+	0x00e7 00231 (guest.go:23)	PCDATA	$0, $-1
+	0x00e7 00231 (guest.go:23)	MOVQ	AX, BX
+	0x00ea 00234 (guest.go:23)	MOVQ	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..autotmp_7+40(SP), AX
+	0x00ef 00239 (guest.go:23)	ADDQ	$48, SP
+	0x00f3 00243 (guest.go:23)	POPQ	BP
+	0x00f4 00244 (guest.go:23)	RET
+	0x00f5 00245 (guest.go:23)	NOP
+	0x00f5 00245 (guest.go:21)	PCDATA	$1, $-1
+	0x00f5 00245 (guest.go:21)	PCDATA	$0, $-2
+	0x00f5 00245 (guest.go:21)	MOVQ	AX, 8(SP)
+	0x00fa 00250 (guest.go:21)	CALL	runtime.morestack_noctxt(SB)
+	0x00ff 00255 (guest.go:21)	PCDATA	$0, $-1
+	0x00ff 00255 (guest.go:21)	MOVQ	8(SP), AX
+	0x0104 00260 (guest.go:21)	JMP	0
+	0x0000 49 3b 66 10 0f 86 eb 00 00 00 55 48 89 e5 48 83  I;f.......UH..H.
+	0x0010 ec 30 48 89 44 24 40 b8 10 00 00 00 48 8b 1d 00  .0H.D$@.....H...
+	0x0020 00 00 00 b9 01 00 00 00 e8 00 00 00 00 4c 8b 3d  .............L.=
+	0x0030 00 00 00 00 41 83 3f 00 75 08 48 8b 54 24 40 90  ....A.?.u.H.T$@.
+	0x0040 eb 0d e8 00 00 00 00 48 8b 54 24 40 49 89 13 48  .......H.T$@I..H
+	0x0050 89 44 24 20 48 89 50 08 b8 10 00 00 00 48 8b 1d  .D$ H.P......H..
+	0x0060 00 00 00 00 b9 01 00 00 00 e8 00 00 00 00 48 8b  ..............H.
+	0x0070 15 00 00 00 00 48 89 10 4c 8b 3d 00 00 00 00 41  .....H..L.=....A
+	0x0080 83 3f 00 75 07 48 8b 54 24 20 eb 0d e8 00 00 00  .?.u.H.T$ ......
+	0x0090 00 48 8b 54 24 20 49 89 13 48 89 44 24 28 48 89  .H.T$ I..H.D$(H.
+	0x00a0 50 08 b8 10 00 00 00 48 8b 1d 00 00 00 00 b9 01  P......H........
+	0x00b0 00 00 00 e8 00 00 00 00 48 8b 15 00 00 00 00 48  ........H......H
+	0x00c0 89 10 4c 8b 3d 00 00 00 00 41 83 3f 00 75 07 48  ..L.=....A.?.u.H
+	0x00d0 8b 4c 24 20 eb 0d e8 00 00 00 00 48 8b 4c 24 20  .L$ .......H.L$ 
+	0x00e0 49 89 0b 48 89 48 08 48 89 c3 48 8b 44 24 28 48  I..H.H.H..H.D$(H
+	0x00f0 83 c4 30 5d c3 48 89 44 24 08 e8 00 00 00 00 48  ..0].H.D$......H
+	0x0100 8b 44 24 08 e9 f7 fe ff ff                       .D$......
+	rel 31+4 t=R_GOTPCREL type:example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance+0
+	rel 41+4 t=R_CALL runtime.mallocgcSmallScanNoHeaderSC2+0
+	rel 48+4 t=R_GOTPCREL runtime.writeBarrier+0
+	rel 67+4 t=R_CALL runtime.gcWriteBarrier1+0
+	rel 96+4 t=R_GOTPCREL type:noalg.struct { F uintptr; X0 *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance }+0
+	rel 106+4 t=R_CALL runtime.mallocgcSmallScanNoHeaderSC2+0
+	rel 113+4 t=R_GOTPCREL example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func1+0
+	rel 123+4 t=R_GOTPCREL runtime.writeBarrier+0
+	rel 141+4 t=R_CALL runtime.gcWriteBarrier1+0
+	rel 170+4 t=R_GOTPCREL type:noalg.struct { F uintptr; X0 *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance }+0
+	rel 180+4 t=R_CALL runtime.mallocgcSmallScanNoHeaderSC2+0
+	rel 187+4 t=R_GOTPCREL example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func2+0
+	rel 197+4 t=R_GOTPCREL runtime.writeBarrier+0
+	rel 215+4 t=R_CALL runtime.gcWriteBarrier1+0
+	rel 251+4 t=R_CALL runtime.morestack_noctxt+0
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func2 STEXT size=39 align=0x0 args=0x0 locals=0x10 funcid=0x0
+	0x0000 00000 (guest.go:23)	TEXT	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func2(SB), NEEDCTXT|ABIInternal, $16-0
+	0x0000 00000 (guest.go:23)	CMPQ	SP, 16(R14)
+	0x0004 00004 (guest.go:23)	PCDATA	$0, $-2
+	0x0004 00004 (guest.go:23)	JLS	29
+	0x0006 00006 (guest.go:23)	PCDATA	$0, $-1
+	0x0006 00006 (guest.go:23)	PUSHQ	BP
+	0x0007 00007 (guest.go:23)	MOVQ	SP, BP
+	0x000a 00010 (guest.go:23)	SUBQ	$8, SP
+	0x000e 00014 (guest.go:23)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x000e 00014 (guest.go:23)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x000e 00014 (guest.go:23)	MOVQ	8(DX), AX
+	0x0012 00018 (guest.go:23)	PCDATA	$1, $0
+	0x0012 00018 (guest.go:23)	CALL	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Read(SB)
+	0x0017 00023 (guest.go:23)	ADDQ	$8, SP
+	0x001b 00027 (guest.go:23)	POPQ	BP
+	0x001c 00028 (guest.go:23)	RET
+	0x001d 00029 (guest.go:23)	NOP
+	0x001d 00029 (guest.go:23)	PCDATA	$1, $-1
+	0x001d 00029 (guest.go:23)	PCDATA	$0, $-2
+	0x001d 00029 (guest.go:23)	NOP
+	0x0020 00032 (guest.go:23)	CALL	runtime.morestack(SB)
+	0x0025 00037 (guest.go:23)	PCDATA	$0, $-1
+	0x0025 00037 (guest.go:23)	JMP	0
+	0x0000 49 3b 66 10 76 17 55 48 89 e5 48 83 ec 08 48 8b  I;f.v.UH..H...H.
+	0x0010 42 08 e8 00 00 00 00 48 83 c4 08 5d c3 0f 1f 00  B......H...]....
+	0x0020 e8 00 00 00 00 eb d9                             .......
+	rel 19+4 t=R_CALL example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Read+0
+	rel 33+4 t=R_CALL runtime.morestack+0
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func1 STEXT size=44 align=0x0 args=0x8 locals=0x18 funcid=0x0
+	0x0000 00000 (guest.go:23)	TEXT	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func1(SB), NEEDCTXT|ABIInternal, $24-8
+	0x0000 00000 (guest.go:23)	CMPQ	SP, 16(R14)
+	0x0004 00004 (guest.go:23)	PCDATA	$0, $-2
+	0x0004 00004 (guest.go:23)	JLS	29
+	0x0006 00006 (guest.go:23)	PCDATA	$0, $-1
+	0x0006 00006 (guest.go:23)	PUSHQ	BP
+	0x0007 00007 (guest.go:23)	MOVQ	SP, BP
+	0x000a 00010 (guest.go:23)	SUBQ	$16, SP
+	0x000e 00014 (guest.go:23)	FUNCDATA	$0, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x000e 00014 (guest.go:23)	FUNCDATA	$1, gclocals·g5+hNtRBP6YXNjfog7aZjQ==(SB)
+	0x000e 00014 (guest.go:23)	FUNCDATA	$5, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func1.arginfo1(SB)
+	0x000e 00014 (guest.go:23)	FUNCDATA	$6, example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func1.argliveinfo(SB)
+	0x000e 00014 (guest.go:23)	PCDATA	$3, $1
+	0x000e 00014 (guest.go:23)	MOVQ	8(DX), BX
+	0x0012 00018 (guest.go:23)	PCDATA	$1, $0
+	0x0012 00018 (guest.go:23)	CALL	example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Eval(SB)
+	0x0017 00023 (guest.go:23)	ADDQ	$16, SP
+	0x001b 00027 (guest.go:23)	POPQ	BP
+	0x001c 00028 (guest.go:23)	RET
+	0x001d 00029 (guest.go:23)	NOP
+	0x001d 00029 (guest.go:23)	PCDATA	$1, $-1
+	0x001d 00029 (guest.go:23)	PCDATA	$0, $-2
+	0x001d 00029 (guest.go:23)	MOVL	AX, 8(SP)
+	0x0021 00033 (guest.go:23)	CALL	runtime.morestack(SB)
+	0x0026 00038 (guest.go:23)	PCDATA	$0, $-1
+	0x0026 00038 (guest.go:23)	MOVL	8(SP), AX
+	0x002a 00042 (guest.go:23)	JMP	0
+	0x0000 49 3b 66 10 76 17 55 48 89 e5 48 83 ec 10 48 8b  I;f.v.UH..H...H.
+	0x0010 5a 08 e8 00 00 00 00 48 83 c4 10 5d c3 89 44 24  Z......H...]..D$
+	0x0020 08 e8 00 00 00 00 8b 44 24 08 eb d4              .......D$...
+	rel 19+4 t=R_CALL example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Eval+0
+	rel 34+4 t=R_CALL runtime.morestack+0
+go:cuinfo.producer.example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7 SDWARFCUINFO dupok size=0 align=0x0
+	0x0000 2d 73 68 61 72 65 64 20 2d 64 79 6e 6c 69 6e 6b  -shared -dynlink
+	0x0010 20 72 65 67 61 62 69                              regabi
+go:cuinfo.packagename.example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7 SDWARFCUINFO dupok size=0 align=0x0
+	0x0000 6d 61 69 6e                                      main
+go:info.example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NullTrap$abstract SDWARFABSFCN dupok size=103 align=0x0
+	0x0000 05 65 78 61 6d 70 6c 65 2e 6f 72 67 2f 77 61 73  .example.org/was
+	0x0010 6d 6a 69 74 6c 61 62 2f 6d 35 61 34 66 32 37 38  mjitlab/m5a4f278
+	0x0020 31 38 32 63 63 36 37 31 30 38 39 61 30 38 39 63  182cc671089a089c
+	0x0030 65 30 65 33 66 31 34 32 64 62 66 39 30 30 66 61  e0e3f142dbf900fa
+	0x0040 34 31 36 39 66 64 64 63 37 64 61 63 66 35 37 35  4169fddc7dacf575
+	0x0050 66 66 38 64 63 37 66 64 37 2e 4e 75 6c 6c 54 72  ff8dc7fd7.NullTr
+	0x0060 61 70 00 01 13 01 00                             ap.....
+go:info.example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Consume$abstract SDWARFABSFCN dupok size=110 align=0x0
+	0x0000 05 65 78 61 6d 70 6c 65 2e 6f 72 67 2f 77 61 73  .example.org/was
+	0x0010 6d 6a 69 74 6c 61 62 2f 6d 35 61 34 66 32 37 38  mjitlab/m5a4f278
+	0x0020 31 38 32 63 63 36 37 31 30 38 39 61 30 38 39 63  182cc671089a089c
+	0x0030 65 30 65 33 66 31 34 32 64 62 66 39 30 30 66 61  e0e3f142dbf900fa
+	0x0040 34 31 36 39 66 64 64 63 37 64 61 63 66 35 37 35  4169fddc7dacf575
+	0x0050 66 66 38 64 63 37 66 64 37 2e 43 6f 6e 73 75 6d  ff8dc7fd7.Consum
+	0x0060 65 00 01 0b 01 22 70 00 00 00 00 00 00 00        e...."p.......
+	rel 105+4 t=R_DWARFSECREF go:info.*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell+0
+runtime.memequal32·f SRODATA dupok size=8 align=0x0
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR runtime.memequal32+0
+runtime.memequal64·f SRODATA dupok size=8 align=0x0
+	0x0000 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR runtime.memequal64+0
+runtime.gcbits.0100000000000000 SRODATA dupok size=8 align=0x8
+	0x0000 01 00 00 00 00 00 00 00                          ........
+type:.namedata.*main.Cell. SRODATA dupok size=12 align=0x1
+	0x0000 01 0a 2a 6d 61 69 6e 2e 43 65 6c 6c              ..*main.Cell
+type:*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell SRODATA size=56 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 ab 73 64 c2 28 08 08 16 00 00 00 00 00 00 00 00  .sd.(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*main.Cell.+0
+	rel 48+8 t=R_ADDR type:example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell+0
+runtime.gcbits. SRODATA dupok size=0 align=0x8
+type:.namedata.Value. SRODATA dupok size=7 align=0x1
+	0x0000 01 05 56 61 6c 75 65                             ..Value
+type:.importpath.example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7. SRODATA dupok size=90 align=0x1
+	0x0000 00 58 65 78 61 6d 70 6c 65 2e 6f 72 67 2f 77 61  .Xexample.org/wa
+	0x0010 73 6d 6a 69 74 6c 61 62 2f 6d 35 61 34 66 32 37  smjitlab/m5a4f27
+	0x0020 38 31 38 32 63 63 36 37 31 30 38 39 61 30 38 39  8182cc671089a089
+	0x0030 63 65 30 65 33 66 31 34 32 64 62 66 39 30 30 66  ce0e3f142dbf900f
+	0x0040 61 34 31 36 39 66 64 64 63 37 64 61 63 66 35 37  a4169fddc7dacf57
+	0x0050 35 66 66 38 64 63 37 66 64 37                    5ff8dc7fd7
+type:example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell SRODATA size=120 align=0x8
+	0x0000 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 7f 73 7b 38 0f 04 04 19 00 00 00 00 00 00 00 00  .s{8............
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00 28 00 00 00 00 00 00 00  ........(.......
+	0x0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0070 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal32·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*main.Cell.+0
+	rel 44+4 t=R_ADDROFF type:*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell+0
+	rel 56+8 t=R_ADDR type:example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell+96
+	rel 80+4 t=R_ADDROFF type:.importpath.example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.+0
+	rel 96+8 t=R_ADDR type:.namedata.Value.+0
+	rel 104+8 t=R_ADDR type:int32+0
+type:.namedata.*main.Instance. SRODATA dupok size=16 align=0x1
+	0x0000 01 0e 2a 6d 61 69 6e 2e 49 6e 73 74 61 6e 63 65  ..*main.Instance
+type:*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance SRODATA size=56 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 81 70 66 1b 28 08 08 16 00 00 00 00 00 00 00 00  .pf.(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*main.Instance.+0
+	rel 48+8 t=R_ADDR type:example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance+0
+runtime.gcbits.0300000000000000 SRODATA dupok size=8 align=0x8
+	0x0000 03 00 00 00 00 00 00 00                          ........
+type:.namedata.*func()- SRODATA dupok size=9 align=0x1
+	0x0000 00 07 2a 66 75 6e 63 28 29                       ..*func()
+type:*func() SRODATA dupok size=56 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 75 53 d6 d8 28 08 08 16 00 00 00 00 00 00 00 00  uS..(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func()-+0
+	rel 48+8 t=R_ADDR type:func()+0
+type:func() SRODATA dupok size=56 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 fe 05 46 7f 22 08 08 13 00 00 00 00 00 00 00 00  ..F."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00                                      ....
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func()-+0
+	rel 44+4 t=RelocType(-32763) type:*func()+0
+type:.namedata.Held. SRODATA dupok size=6 align=0x1
+	0x0000 01 04 48 65 6c 64                                ..Held
+type:.namedata.Pause. SRODATA dupok size=7 align=0x1
+	0x0000 01 05 50 61 75 73 65                             ..Pause
+type:example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance SRODATA size=144 align=0x8
+	0x0000 10 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00  ................
+	0x0010 c6 ee e9 f6 07 08 08 19 00 00 00 00 00 00 00 00  ................
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 02 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00 40 00 00 00 00 00 00 00  ........@.......
+	0x0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0070 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0080 00 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.0300000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*main.Instance.+0
+	rel 44+4 t=R_ADDROFF type:*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance+0
+	rel 56+8 t=R_ADDR type:example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance+96
+	rel 80+4 t=R_ADDROFF type:.importpath.example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.+0
+	rel 96+8 t=R_ADDR type:.namedata.Held.+0
+	rel 104+8 t=R_ADDR type:*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell+0
+	rel 120+8 t=R_ADDR type:.namedata.Pause.+0
+	rel 128+8 t=R_ADDR type:func()+0
+go:string."wasm: null reference" SRODATA dupok size=20 align=0x1
+	0x0000 77 61 73 6d 3a 20 6e 75 6c 6c 20 72 65 66 65 72  wasm: null refer
+	0x0010 65 6e 63 65                                      ence
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..stmp_0 SRODATA static size=16 align=0x8
+	0x0000 00 00 00 00 00 00 00 00 14 00 00 00 00 00 00 00  ................
+	rel 0+8 t=R_ADDR go:string."wasm: null reference"+0
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..stmp_1 SRODATA static size=16 align=0x8
+	0x0000 00 00 00 00 00 00 00 00 14 00 00 00 00 00 00 00  ................
+	rel 0+8 t=R_ADDR go:string."wasm: null reference"+0
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..stmp_2 SRODATA static size=16 align=0x8
+	0x0000 00 00 00 00 00 00 00 00 14 00 00 00 00 00 00 00  ................
+	rel 0+8 t=R_ADDR go:string."wasm: null reference"+0
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7..stmp_3 SRODATA static size=16 align=0x8
+	0x0000 00 00 00 00 00 00 00 00 14 00 00 00 00 00 00 00  ................
+	rel 0+8 t=R_ADDR go:string."wasm: null reference"+0
+type:.namedata.*func() int32- SRODATA dupok size=15 align=0x1
+	0x0000 00 0d 2a 66 75 6e 63 28 29 20 69 6e 74 33 32     ..*func() int32
+type:*func() int32 SRODATA dupok size=56 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 6f fd 6d ef 28 08 08 16 00 00 00 00 00 00 00 00  o.m.(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func() int32-+0
+	rel 48+8 t=R_ADDR type:func() int32+0
+type:func() int32 SRODATA dupok size=64 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 60 04 84 aa 22 08 08 13 00 00 00 00 00 00 00 00  `..."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func() int32-+0
+	rel 44+4 t=RelocType(-32763) type:*func() int32+0
+	rel 56+8 t=R_ADDR type:int32+0
+type:.namedata.*func(int32) int32- SRODATA dupok size=20 align=0x1
+	0x0000 00 12 2a 66 75 6e 63 28 69 6e 74 33 32 29 20 69  ..*func(int32) i
+	0x0010 6e 74 33 32                                      nt32
+type:*func(int32) int32 SRODATA dupok size=56 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 ba c4 20 e7 28 08 08 16 00 00 00 00 00 00 00 00  .. .(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(int32) int32-+0
+	rel 48+8 t=R_ADDR type:func(int32) int32+0
+type:func(int32) int32 SRODATA dupok size=72 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 a6 88 92 32 22 08 08 13 00 00 00 00 00 00 00 00  ...2"...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(int32) int32-+0
+	rel 44+4 t=RelocType(-32763) type:*func(int32) int32+0
+	rel 56+8 t=R_ADDR type:int32+0
+	rel 64+8 t=R_ADDR type:int32+0
+type:.namedata.*struct { F uintptr; X0 *main.Instance }- SRODATA dupok size=42 align=0x1
+	0x0000 00 28 2a 73 74 72 75 63 74 20 7b 20 46 20 75 69  .(*struct { F ui
+	0x0010 6e 74 70 74 72 3b 20 58 30 20 2a 6d 61 69 6e 2e  ntptr; X0 *main.
+	0x0020 49 6e 73 74 61 6e 63 65 20 7d                    Instance }
+type:noalg.*struct { F uintptr; X0 *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance } SRODATA dupok size=56 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 f0 12 47 e2 20 08 08 16 00 00 00 00 00 00 00 00  ..G. ...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*struct { F uintptr; X0 *main.Instance }-+0
+	rel 48+8 t=R_ADDR type:noalg.struct { F uintptr; X0 *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance }+0
+runtime.gcbits.0200000000000000 SRODATA dupok size=8 align=0x8
+	0x0000 02 00 00 00 00 00 00 00                          ........
+type:.namedata.F. SRODATA dupok size=3 align=0x1
+	0x0000 01 01 46                                         ..F
+type:.namedata.X0. SRODATA dupok size=4 align=0x1
+	0x0000 01 02 58 30                                      ..X0
+type:noalg.struct { F uintptr; X0 *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance } SRODATA dupok size=128 align=0x8
+	0x0000 10 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00  ................
+	0x0010 19 ec ae 8d 02 08 08 19 00 00 00 00 00 00 00 00  ................
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 02 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00  ................
+	0x0050 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0070 00 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.0200000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*struct { F uintptr; X0 *main.Instance }-+0
+	rel 44+4 t=RelocType(-32763) type:noalg.*struct { F uintptr; X0 *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance }+0
+	rel 56+8 t=R_ADDR type:noalg.struct { F uintptr; X0 *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance }+80
+	rel 80+8 t=R_ADDR type:.namedata.F.+0
+	rel 88+8 t=R_ADDR type:uintptr+0
+	rel 104+8 t=R_ADDR type:.namedata.X0.+0
+	rel 112+8 t=R_ADDR type:*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance+0
+type:.namedata.Consume. SRODATA dupok size=9 align=0x1
+	0x0000 01 07 43 6f 6e 73 75 6d 65                       ..Consume
+type:.namedata.*func(*main.Cell) int32- SRODATA dupok size=25 align=0x1
+	0x0000 00 17 2a 66 75 6e 63 28 2a 6d 61 69 6e 2e 43 65  ..*func(*main.Ce
+	0x0010 6c 6c 29 20 69 6e 74 33 32                       ll) int32
+type:*func(*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell) int32 SRODATA dupok size=56 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 a3 3f 64 d4 28 08 08 16 00 00 00 00 00 00 00 00  .?d.(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*main.Cell) int32-+0
+	rel 48+8 t=R_ADDR type:func(*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell) int32+0
+type:func(*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell) int32 SRODATA dupok size=72 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 1a e4 ed df 22 08 08 13 00 00 00 00 00 00 00 00  ...."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*main.Cell) int32-+0
+	rel 44+4 t=RelocType(-32763) type:*func(*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell) int32+0
+	rel 56+8 t=R_ADDR type:*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell+0
+	rel 64+8 t=R_ADDR type:int32+0
+type:.namedata.Eval. SRODATA dupok size=6 align=0x1
+	0x0000 01 04 45 76 61 6c                                ..Eval
+type:.namedata.*func(int32, *main.Instance) int32- SRODATA dupok size=36 align=0x1
+	0x0000 00 22 2a 66 75 6e 63 28 69 6e 74 33 32 2c 20 2a  ."*func(int32, *
+	0x0010 6d 61 69 6e 2e 49 6e 73 74 61 6e 63 65 29 20 69  main.Instance) i
+	0x0020 6e 74 33 32                                      nt32
+type:*func(int32, *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance) int32 SRODATA dupok size=56 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 b9 fc 20 ba 28 08 08 16 00 00 00 00 00 00 00 00  .. .(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(int32, *main.Instance) int32-+0
+	rel 48+8 t=R_ADDR type:func(int32, *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance) int32+0
+type:func(int32, *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance) int32 SRODATA dupok size=80 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 5c 13 f3 3e 22 08 08 13 00 00 00 00 00 00 00 00  \..>"...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 02 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(int32, *main.Instance) int32-+0
+	rel 44+4 t=RelocType(-32763) type:*func(int32, *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance) int32+0
+	rel 56+8 t=R_ADDR type:int32+0
+	rel 64+8 t=R_ADDR type:*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance+0
+	rel 72+8 t=R_ADDR type:int32+0
+type:.namedata.Read. SRODATA dupok size=6 align=0x1
+	0x0000 01 04 52 65 61 64                                ..Read
+type:.namedata.*func(*main.Instance) int32- SRODATA dupok size=29 align=0x1
+	0x0000 00 1b 2a 66 75 6e 63 28 2a 6d 61 69 6e 2e 49 6e  ..*func(*main.In
+	0x0010 73 74 61 6e 63 65 29 20 69 6e 74 33 32           stance) int32
+type:*func(*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance) int32 SRODATA dupok size=56 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 36 23 d1 49 28 08 08 16 00 00 00 00 00 00 00 00  6#.I(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*main.Instance) int32-+0
+	rel 48+8 t=R_ADDR type:func(*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance) int32+0
+type:func(*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance) int32 SRODATA dupok size=72 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 c4 01 ff 9e 22 08 08 13 00 00 00 00 00 00 00 00  ...."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00                          ........
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(*main.Instance) int32-+0
+	rel 44+4 t=RelocType(-32763) type:*func(*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance) int32+0
+	rel 56+8 t=R_ADDR type:*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance+0
+	rel 64+8 t=R_ADDR type:int32+0
+type:.namedata.NullTrap. SRODATA dupok size=10 align=0x1
+	0x0000 01 08 4e 75 6c 6c 54 72 61 70                    ..NullTrap
+type:.namedata.NewGuest. SRODATA dupok size=10 align=0x1
+	0x0000 01 08 4e 65 77 47 75 65 73 74                    ..NewGuest
+type:.namedata.*func(func()) (func(int32) int32, func() int32)- SRODATA dupok size=49 align=0x1
+	0x0000 00 2f 2a 66 75 6e 63 28 66 75 6e 63 28 29 29 20  ./*func(func()) 
+	0x0010 28 66 75 6e 63 28 69 6e 74 33 32 29 20 69 6e 74  (func(int32) int
+	0x0020 33 32 2c 20 66 75 6e 63 28 29 20 69 6e 74 33 32  32, func() int32
+	0x0030 29                                               )
+type:*func(func()) (func(int32) int32, func() int32) SRODATA dupok size=56 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 86 99 98 23 28 08 08 16 00 00 00 00 00 00 00 00  ...#(...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 00 00 00 00 00 00 00 00                          ........
+	rel 24+8 t=R_ADDR runtime.memequal64·f+0
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(func()) (func(int32) int32, func() int32)-+0
+	rel 48+8 t=R_ADDR type:func(func()) (func(int32) int32, func() int32)+0
+type:func(func()) (func(int32) int32, func() int32) SRODATA dupok size=80 align=0x8
+	0x0000 08 00 00 00 00 00 00 00 08 00 00 00 00 00 00 00  ................
+	0x0010 87 2c 2c 10 22 08 08 13 00 00 00 00 00 00 00 00  .,,."...........
+	0x0020 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0030 01 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0040 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	rel 32+8 t=R_ADDR runtime.gcbits.0100000000000000+0
+	rel 40+4 t=R_ADDROFF type:.namedata.*func(func()) (func(int32) int32, func() int32)-+0
+	rel 44+4 t=RelocType(-32763) type:*func(func()) (func(int32) int32, func() int32)+0
+	rel 56+8 t=R_ADDR type:func()+0
+	rel 64+8 t=R_ADDR type:func(int32) int32+0
+	rel 72+8 t=R_ADDR type:func() int32+0
+go:plugin.tabs SRODATA size=40 align=0x0
+	0x0000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0020 00 00 00 00 00 00 00 00                          ........
+	rel 0+4 t=R_ADDROFF type:.namedata.Consume.+0
+	rel 4+4 t=R_ADDROFF type:func(*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Cell) int32+0
+	rel 8+4 t=R_ADDROFF type:.namedata.Eval.+0
+	rel 12+4 t=R_ADDROFF type:func(int32, *example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance) int32+0
+	rel 16+4 t=R_ADDROFF type:.namedata.Read.+0
+	rel 20+4 t=R_ADDROFF type:func(*example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Instance) int32+0
+	rel 24+4 t=R_ADDROFF type:.namedata.NullTrap.+0
+	rel 28+4 t=R_ADDROFF type:func()+0
+	rel 32+4 t=R_ADDROFF type:.namedata.NewGuest.+0
+	rel 36+4 t=R_ADDROFF type:func(func()) (func(int32) int32, func() int32)+0
+go:plugin.exports SRODATA size=40 align=0x0
+	0x0000 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0010 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+	0x0020 00 00 00 00 00 00 00 00                          ........
+	rel 0+8 t=R_ADDR example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Consume+0
+	rel 8+8 t=R_ADDR example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Eval+0
+	rel 16+8 t=R_ADDR example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Read+0
+	rel 24+8 t=R_ADDR example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NullTrap+0
+	rel 32+8 t=R_ADDR example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest+0
+gclocals·wvjpxkknJ4nY1JtrArJJaw== SRODATA dupok size=10 align=0x4
+	0x0000 02 00 00 00 01 00 00 00 01 00                    ..........
+gclocals·J26BEvPExEQhJvjp9E8Whg== SRODATA dupok size=8 align=0x4
+	0x0000 02 00 00 00 00 00 00 00                          ........
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Consume.arginfo1 SRODATA static dupok size=3 align=0x1
+	0x0000 00 08 ff                                         ...
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Consume.argliveinfo SRODATA static dupok size=2 align=0x1
+	0x0000 00 00                                            ..
+gclocals·Ih7UaEzxol4qYE7mnpMg6w== SRODATA dupok size=10 align=0x4
+	0x0000 02 00 00 00 02 00 00 00 02 00                    ..........
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Eval.arginfo1 SRODATA static dupok size=5 align=0x1
+	0x0000 00 04 08 08 ff                                   .....
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Eval.argliveinfo SRODATA static dupok size=2 align=0x1
+	0x0000 00 00                                            ..
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Read.arginfo1 SRODATA static dupok size=3 align=0x1
+	0x0000 00 08 ff                                         ...
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.Read.argliveinfo SRODATA static dupok size=2 align=0x1
+	0x0000 00 00                                            ..
+gclocals·g5+hNtRBP6YXNjfog7aZjQ== SRODATA dupok size=8 align=0x4
+	0x0000 01 00 00 00 00 00 00 00                          ........
+gclocals·HyXHvRNe0WdRNVzkQOA+qA== SRODATA dupok size=12 align=0x4
+	0x0000 04 00 00 00 01 00 00 00 01 00 00 00              ............
+gclocals·k6pZo4oceiyC77MwHOQ/eg== SRODATA dupok size=12 align=0x4
+	0x0000 04 00 00 00 02 00 00 00 00 01 03 00              ............
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.arginfo1 SRODATA static dupok size=3 align=0x1
+	0x0000 00 08 ff                                         ...
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.argliveinfo SRODATA static dupok size=2 align=0x1
+	0x0000 00 00                                            ..
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func1.arginfo1 SRODATA static dupok size=3 align=0x1
+	0x0000 00 04 ff                                         ...
+example.org/wasmjitlab/m5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7.NewGuest.func1.argliveinfo SRODATA static dupok size=2 align=0x1
+	0x0000 00 00                                            ..

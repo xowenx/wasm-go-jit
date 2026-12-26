@@ -1,0 +1,191 @@
+example.org/wasmbackend/guest.Burn STEXT nosplit size=21 align=0x0 args=0x10 locals=0x0 funcid=0x0
+	0x0000 00000 (guest/guest.go:17)	TEXT	example.org/wasmbackend/guest.Burn(SB), NOSPLIT|NOFRAME|ABIInternal, $0-16
+	0x0000 00000 (guest/guest.go:17)	FUNCDATA	$0, gclocals·Ih7UaEzxol4qYE7mnpMg6w==(SB)
+	0x0000 00000 (guest/guest.go:17)	FUNCDATA	$1, gclocals·J26BEvPExEQhJvjp9E8Whg==(SB)
+	0x0000 00000 (guest/guest.go:17)	FUNCDATA	$5, example.org/wasmbackend/guest.Burn.arginfo1(SB)
+	0x0000 00000 (guest/guest.go:17)	FUNCDATA	$6, example.org/wasmbackend/guest.Burn.argliveinfo(SB)
+	0x0000 00000 (guest/guest.go:17)	PCDATA	$3, $1
+	0x0000 00000 (guest/guest.go:17)	MOVL	(BX), CX
+	0x0002 00002 (guest/guest.go:17)	IMUL3L	$1664525, CX, CX
+	0x0008 00008 (guest/guest.go:17)	ADDL	$1013904223, CX
+	0x000e 00014 (guest/guest.go:17)	DECL	AX
+	0x0010 00016 (guest/guest.go:17)	JNE	2
+	0x0012 00018 (guest/guest.go:17)	MOVL	CX, (BX)
+	0x0014 00020 (guest/guest.go:17)	RET
+	0x0000 8b 0b 69 c9 0d 66 19 00 81 c1 5f f3 6e 3c ff c8  ..i..f...._.n<..
+	0x0010 75 f0 89 0b c3                                   u....
+	rel 0+0 t=R_USEIFACE type:string+0
+example.org/wasmbackend/guest.Probe STEXT size=431 align=0x0 args=0x10 locals=0x40 funcid=0x0
+	0x0000 00000 (guest/guest.go:20)	TEXT	example.org/wasmbackend/guest.Probe(SB), ABIInternal, $64-16
+	0x0000 00000 (guest/guest.go:20)	CMPQ	SP, 16(R14)
+	0x0004 00004 (guest/guest.go:20)	PCDATA	$0, $-2
+	0x0004 00004 (guest/guest.go:20)	JLS	395
+	0x000a 00010 (guest/guest.go:20)	PCDATA	$0, $-1
+	0x000a 00010 (guest/guest.go:20)	PUSHQ	BP
+	0x000b 00011 (guest/guest.go:20)	MOVQ	SP, BP
+	0x000e 00014 (guest/guest.go:20)	SUBQ	$56, SP
+	0x0012 00018 (guest/guest.go:20)	FUNCDATA	$0, gclocals·Rlm/yV44EdyC9jEdjrHgIw==(SB)
+	0x0012 00018 (guest/guest.go:20)	FUNCDATA	$1, gclocals·o0ggdLSoTLt9UZX9+dEqww==(SB)
+	0x0012 00018 (guest/guest.go:20)	FUNCDATA	$5, example.org/wasmbackend/guest.Probe.arginfo1(SB)
+	0x0012 00018 (guest/guest.go:20)	FUNCDATA	$6, example.org/wasmbackend/guest.Probe.argliveinfo(SB)
+	0x0012 00018 (guest/guest.go:20)	PCDATA	$3, $1
+	0x0012 00018 (guest/guest.go:20)	TESTL	AX, AX
+	0x0014 00020 (guest/guest.go:20)	JLE	389
+	0x001a 00026 (guest/guest.go:20)	MOVL	AX, example.org/wasmbackend/guest.n+72(SP)
+	0x001e 00030 (guest/guest.go:20)	MOVL	BX, example.org/wasmbackend/guest.trap+76(SP)
+	0x0022 00034 (guest/guest.go:20)	MOVQ	CX, example.org/wasmbackend/guest.env+80(SP)
+	0x0027 00039 (guest/guest.go:20)	PCDATA	$3, $-1
+	0x0027 00039 (guest/guest.go:20)	MOVL	$16, AX
+	0x002c 00044 (guest/guest.go:20)	MOVQ	type:example.org/wasmbackend/guest.Node@GOT(SB), BX
+	0x0033 00051 (guest/guest.go:20)	MOVL	$1, CX
+	0x0038 00056 (guest/guest.go:20)	PCDATA	$1, $0
+	0x0038 00056 (guest/guest.go:20)	CALL	runtime.mallocgcSmallScanNoHeaderSC2(SB)
+	0x003d 00061 (guest/guest.go:20)	MOVQ	AX, example.org/wasmbackend/guest..autotmp_4+48(SP)
+	0x0042 00066 (guest/guest.go:20)	MOVL	$17, (AX)
+	0x0048 00072 (guest/guest.go:20)	MOVQ	$0, 8(AX)
+	0x0050 00080 (guest/guest.go:20)	PCDATA	$1, $1
+	0x0050 00080 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.Watch(SB)
+	0x0055 00085 (guest/guest.go:20)	MOVL	$16, AX
+	0x005a 00090 (guest/guest.go:20)	MOVQ	type:example.org/wasmbackend/guest.Node@GOT(SB), BX
+	0x0061 00097 (guest/guest.go:20)	MOVL	$1, CX
+	0x0066 00102 (guest/guest.go:20)	CALL	runtime.mallocgcSmallScanNoHeaderSC2(SB)
+	0x006b 00107 (guest/guest.go:20)	MOVL	$25, (AX)
+	0x0071 00113 (guest/guest.go:20)	NOP
+	0x0071 00113 (guest/guest.go:20)	MOVQ	runtime.writeBarrier@GOT(SB), R15
+	0x0078 00120 (guest/guest.go:20)	CMPL	(R15), $0
+	0x007c 00124 (guest/guest.go:20)	PCDATA	$0, $-2
+	0x007c 00124 (guest/guest.go:20)	JNE	133
+	0x007e 00126 (guest/guest.go:20)	MOVQ	example.org/wasmbackend/guest..autotmp_4+48(SP), CX
+	0x0083 00131 (guest/guest.go:20)	JMP	146
+	0x0085 00133 (guest/guest.go:20)	CALL	runtime.gcWriteBarrier1(SB)
+	0x008a 00138 (guest/guest.go:20)	MOVQ	example.org/wasmbackend/guest..autotmp_4+48(SP), CX
+	0x008f 00143 (guest/guest.go:20)	MOVQ	CX, (R11)
+	0x0092 00146 (guest/guest.go:20)	MOVQ	AX, example.org/wasmbackend/guest..autotmp_5+40(SP)
+	0x0097 00151 (guest/guest.go:20)	MOVQ	CX, 8(AX)
+	0x009b 00155 (guest/guest.go:20)	PCDATA	$0, $-1
+	0x009b 00155 (guest/guest.go:20)	PCDATA	$1, $2
+	0x009b 00155 (guest/guest.go:20)	NOP
+	0x00a0 00160 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.Watch(SB)
+	0x00a5 00165 (guest/guest.go:20)	NOP
+	0x00a5 00165 (guest/guest.go:20)	MOVQ	runtime.writeBarrier@GOT(SB), R15
+	0x00ac 00172 (guest/guest.go:20)	CMPL	(R15), $0
+	0x00b0 00176 (guest/guest.go:20)	PCDATA	$0, $-2
+	0x00b0 00176 (guest/guest.go:20)	JNE	190
+	0x00b2 00178 (guest/guest.go:20)	MOVQ	example.org/wasmbackend/guest..autotmp_4+48(SP), CX
+	0x00b7 00183 (guest/guest.go:20)	MOVQ	example.org/wasmbackend/guest..autotmp_5+40(SP), BX
+	0x00bc 00188 (guest/guest.go:20)	JMP	216
+	0x00be 00190 (guest/guest.go:20)	MOVQ	example.org/wasmbackend/guest..autotmp_4+48(SP), CX
+	0x00c3 00195 (guest/guest.go:20)	MOVQ	8(CX), DX
+	0x00c7 00199 (guest/guest.go:20)	CALL	runtime.gcWriteBarrier2(SB)
+	0x00cc 00204 (guest/guest.go:20)	MOVQ	example.org/wasmbackend/guest..autotmp_5+40(SP), BX
+	0x00d1 00209 (guest/guest.go:20)	MOVQ	BX, (R11)
+	0x00d4 00212 (guest/guest.go:20)	MOVQ	DX, 8(R11)
+	0x00d8 00216 (guest/guest.go:20)	MOVQ	BX, 8(CX)
+	0x00dc 00220 (guest/guest.go:20)	PCDATA	$0, $-1
+	0x00dc 00220 (guest/guest.go:20)	MOVL	example.org/wasmbackend/guest.trap+76(SP), DX
+	0x00e0 00224 (guest/guest.go:20)	TESTL	DX, DX
+	0x00e2 00226 (guest/guest.go:20)	JNE	384
+	0x00e8 00232 (guest/guest.go:20)	MOVL	$1, AX
+	0x00ed 00237 (guest/guest.go:20)	PCDATA	$1, $1
+	0x00ed 00237 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.Phase(SB)
+	0x00f2 00242 (guest/guest.go:20)	MOVL	example.org/wasmbackend/guest.n+72(SP), AX
+	0x00f6 00246 (guest/guest.go:20)	MOVQ	example.org/wasmbackend/guest.env+80(SP), BX
+	0x00fb 00251 (guest/guest.go:20)	NOP
+	0x0100 00256 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.Burn(SB)
+	0x0105 00261 (guest/guest.go:20)	MOVL	$2, AX
+	0x010a 00266 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.Phase(SB)
+	0x010f 00271 (guest/guest.go:20)	MOVQ	example.org/wasmbackend/guest..autotmp_4+48(SP), CX
+	0x0114 00276 (guest/guest.go:20)	MOVQ	8(CX), CX
+	0x0118 00280 (guest/guest.go:20)	MOVQ	CX, example.org/wasmbackend/guest..autotmp_4+48(SP)
+	0x011d 00285 (guest/guest.go:20)	MOVL	$3, AX
+	0x0122 00290 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.Phase(SB)
+	0x0127 00295 (guest/guest.go:20)	MOVL	example.org/wasmbackend/guest.n+72(SP), AX
+	0x012b 00299 (guest/guest.go:20)	MOVQ	example.org/wasmbackend/guest.env+80(SP), BX
+	0x0130 00304 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.Burn(SB)
+	0x0135 00309 (guest/guest.go:20)	MOVL	$4, AX
+	0x013a 00314 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.Phase(SB)
+	0x013f 00319 (guest/guest.go:20)	MOVQ	example.org/wasmbackend/guest..autotmp_4+48(SP), CX
+	0x0144 00324 (guest/guest.go:20)	MOVL	(CX), DX
+	0x0146 00326 (guest/guest.go:20)	MOVQ	8(CX), CX
+	0x014a 00330 (guest/guest.go:20)	ADDL	(CX), DX
+	0x014c 00332 (guest/guest.go:20)	MOVL	DX, example.org/wasmbackend/guest..autotmp_6+36(SP)
+	0x0150 00336 (guest/guest.go:20)	MOVL	$5, AX
+	0x0155 00341 (guest/guest.go:20)	PCDATA	$1, $0
+	0x0155 00341 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.Phase(SB)
+	0x015a 00346 (guest/guest.go:20)	MOVL	example.org/wasmbackend/guest.n+72(SP), AX
+	0x015e 00350 (guest/guest.go:20)	MOVQ	example.org/wasmbackend/guest.env+80(SP), BX
+	0x0163 00355 (guest/guest.go:20)	PCDATA	$1, $3
+	0x0163 00355 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.Burn(SB)
+	0x0168 00360 (guest/guest.go:20)	MOVL	$6, AX
+	0x016d 00365 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.Phase(SB)
+	0x0172 00370 (guest/guest.go:20)	MOVL	example.org/wasmbackend/guest..autotmp_6+36(SP), AX
+	0x0176 00374 (guest/guest.go:20)	ADDQ	$56, SP
+	0x017a 00378 (guest/guest.go:20)	POPQ	BP
+	0x017b 00379 (guest/guest.go:20)	RET
+	0x017c 00380 (guest/guest.go:20)	NOP
+	0x0180 00384 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.WasmTrap(SB)
+	0x0185 00389 (guest/guest.go:20)	PCDATA	$3, $1
+	0x0185 00389 (guest/guest.go:20)	CALL	example.org/wasmbackend/guest.WasmTrap(SB)
+	0x018a 00394 (guest/guest.go:20)	XCHGL	AX, AX
+	0x018b 00395 (guest/guest.go:20)	NOP
+	0x018b 00395 (guest/guest.go:20)	PCDATA	$1, $-1
+	0x018b 00395 (guest/guest.go:20)	PCDATA	$0, $-2
+	0x018b 00395 (guest/guest.go:20)	MOVL	AX, 8(SP)
+	0x018f 00399 (guest/guest.go:20)	MOVL	BX, 12(SP)
+	0x0193 00403 (guest/guest.go:20)	MOVQ	CX, 16(SP)
+	0x0198 00408 (guest/guest.go:20)	CALL	runtime.morestack_noctxt(SB)
+	0x019d 00413 (guest/guest.go:20)	PCDATA	$0, $-1
+	0x019d 00413 (guest/guest.go:20)	MOVL	8(SP), AX
+	0x01a1 00417 (guest/guest.go:20)	MOVL	12(SP), BX
+	0x01a5 00421 (guest/guest.go:20)	MOVQ	16(SP), CX
+	0x01aa 00426 (guest/guest.go:20)	JMP	0
+	0x0000 49 3b 66 10 0f 86 81 01 00 00 55 48 89 e5 48 83  I;f.......UH..H.
+	0x0010 ec 38 85 c0 0f 8e 6b 01 00 00 89 44 24 48 89 5c  .8....k....D$H.\
+	0x0020 24 4c 48 89 4c 24 50 b8 10 00 00 00 48 8b 1d 00  $LH.L$P.....H...
+	0x0030 00 00 00 b9 01 00 00 00 e8 00 00 00 00 48 89 44  .............H.D
+	0x0040 24 30 c7 00 11 00 00 00 48 c7 40 08 00 00 00 00  $0......H.@.....
+	0x0050 e8 00 00 00 00 b8 10 00 00 00 48 8b 1d 00 00 00  ..........H.....
+	0x0060 00 b9 01 00 00 00 e8 00 00 00 00 c7 00 19 00 00  ................
+	0x0070 00 4c 8b 3d 00 00 00 00 41 83 3f 00 75 07 48 8b  .L.=....A.?.u.H.
+	0x0080 4c 24 30 eb 0d e8 00 00 00 00 48 8b 4c 24 30 49  L$0.......H.L$0I
+	0x0090 89 0b 48 89 44 24 28 48 89 48 08 0f 1f 44 00 00  ..H.D$(H.H...D..
+	0x00a0 e8 00 00 00 00 4c 8b 3d 00 00 00 00 41 83 3f 00  .....L.=....A.?.
+	0x00b0 75 0c 48 8b 4c 24 30 48 8b 5c 24 28 eb 1a 48 8b  u.H.L$0H.\$(..H.
+	0x00c0 4c 24 30 48 8b 51 08 e8 00 00 00 00 48 8b 5c 24  L$0H.Q......H.\$
+	0x00d0 28 49 89 1b 49 89 53 08 48 89 59 08 8b 54 24 4c  (I..I.S.H.Y..T$L
+	0x00e0 85 d2 0f 85 98 00 00 00 b8 01 00 00 00 e8 00 00  ................
+	0x00f0 00 00 8b 44 24 48 48 8b 5c 24 50 0f 1f 44 00 00  ...D$HH.\$P..D..
+	0x0100 e8 00 00 00 00 b8 02 00 00 00 e8 00 00 00 00 48  ...............H
+	0x0110 8b 4c 24 30 48 8b 49 08 48 89 4c 24 30 b8 03 00  .L$0H.I.H.L$0...
+	0x0120 00 00 e8 00 00 00 00 8b 44 24 48 48 8b 5c 24 50  ........D$HH.\$P
+	0x0130 e8 00 00 00 00 b8 04 00 00 00 e8 00 00 00 00 48  ...............H
+	0x0140 8b 4c 24 30 8b 11 48 8b 49 08 03 11 89 54 24 24  .L$0..H.I....T$$
+	0x0150 b8 05 00 00 00 e8 00 00 00 00 8b 44 24 48 48 8b  ...........D$HH.
+	0x0160 5c 24 50 e8 00 00 00 00 b8 06 00 00 00 e8 00 00  \$P.............
+	0x0170 00 00 8b 44 24 24 48 83 c4 38 5d c3 0f 1f 40 00  ...D$$H..8]...@.
+	0x0180 e8 00 00 00 00 e8 00 00 00 00 90 89 44 24 08 89  ............D$..
+	0x0190 5c 24 0c 48 89 4c 24 10 e8 00 00 00 00 8b 44 24  \$.H.L$.......D$
+	0x01a0 08 8b 5c 24 0c 48 8b 4c 24 10 e9 51 fe ff ff     ..\$.H.L$..Q...
+	rel 3+0 t=R_USEIFACE type:string+0
+	rel 47+4 t=R_GOTPCREL type:example.org/wasmbackend/guest.Node+0
+	rel 57+4 t=R_CALL runtime.mallocgcSmallScanNoHeaderSC2+0
+	rel 81+4 t=R_CALL example.org/wasmbackend/guest.Watch+0
+	rel 93+4 t=R_GOTPCREL type:example.org/wasmbackend/guest.Node+0
+	rel 103+4 t=R_CALL runtime.mallocgcSmallScanNoHeaderSC2+0
+	rel 116+4 t=R_GOTPCREL runtime.writeBarrier+0
+	rel 134+4 t=R_CALL runtime.gcWriteBarrier1+0
+	rel 161+4 t=R_CALL example.org/wasmbackend/guest.Watch+0
+	rel 168+4 t=R_GOTPCREL runtime.writeBarrier+0
+	rel 200+4 t=R_CALL runtime.gcWriteBarrier2+0
+	rel 238+4 t=R_CALL example.org/wasmbackend/guest.Phase+0
+	rel 257+4 t=R_CALL example.org/wasmbackend/guest.Burn+0
+	rel 267+4 t=R_CALL example.org/wasmbackend/guest.Phase+0
+	rel 291+4 t=R_CALL example.org/wasmbackend/guest.Phase+0
+	rel 305+4 t=R_CALL example.org/wasmbackend/guest.Burn+0
+	rel 315+4 t=R_CALL example.org/wasmbackend/guest.Phase+0
+	rel 342+4 t=R_CALL example.org/wasmbackend/guest.Phase+0
+	rel 356+4 t=R_CALL example.org/wasmbackend/guest.Burn+0
+	rel 366+4 t=R_CALL example.org/wasmbackend/guest.Phase+0
+	rel 385+4 t=R_CALL example.org/wasmbackend/guest.WasmTrap+0
+	rel 390+4 t=R_CALL example.org/wasmbackend/guest.WasmTrap+0
+	rel 409+4 t=R_CALL runtime.morestack_noctxt+0

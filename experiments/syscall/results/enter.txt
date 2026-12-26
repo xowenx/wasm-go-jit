@@ -1,0 +1,25 @@
+mode=enter Go=go1.27.5 linux/amd64 deadline-checks=false iterations=120000000
+bounce trap=ok calls=2 result=42 memory=131072
+timer p=1 round=1 first_ms=18.200 work_ms=178.974 interrupted=false closed=false
+timer p=1 round=2 first_ms=5.395 work_ms=194.315 interrupted=false closed=false
+timer p=1 round=3 first_ms=5.510 work_ms=187.603 interrupted=false closed=false
+timer p=1 round=4 first_ms=5.258 work_ms=197.007 interrupted=false closed=false
+timer p=1 round=5 first_ms=5.915 work_ms=228.555 interrupted=false closed=false
+timer p=2 round=1 first_ms=7.184 work_ms=211.908 interrupted=false closed=false
+timer p=2 round=2 first_ms=5.294 work_ms=191.298 interrupted=false closed=false
+timer p=2 round=3 first_ms=5.889 work_ms=219.169 interrupted=false closed=false
+timer p=2 round=4 first_ms=5.274 work_ms=238.530 interrupted=false closed=false
+timer p=2 round=5 first_ms=5.235 work_ms=242.803 interrupted=false closed=false
+gc p=2 round=1 first_ms=5.402 end_ms=11.106 pause_ms=0.5304 work_ms=258.498 gc_count=1
+gc p=2 round=2 first_ms=5.274 end_ms=9.912 pause_ms=0.7928 work_ms=267.506 gc_count=1
+gc p=2 round=3 first_ms=5.223 end_ms=5.649 pause_ms=0.0417 work_ms=303.984 gc_count=1
+gc p=2 round=4 first_ms=6.153 end_ms=8.197 pause_ms=0.0433 work_ms=247.457 gc_count=1
+gc p=2 round=5 first_ms=5.246 end_ms=6.884 pause_ms=0.2018 work_ms=257.975 gc_count=1
+load p=1 n=4 round=1 wall_ms=178.832 cpu_ms=703.785 cpu_wall=3.935
+load p=1 n=4 round=2 wall_ms=179.590 cpu_ms=671.387 cpu_wall=3.738
+load p=1 n=4 round=3 wall_ms=195.956 cpu_ms=758.002 cpu_wall=3.868
+short p=2 n=25000 round=1 ns=63.95
+short p=2 n=25000 round=2 ns=57.22
+short p=2 n=25000 round=3 ns=67.67
+short p=2 n=25000 round=4 ns=50.35
+short p=2 n=25000 round=5 ns=50.50

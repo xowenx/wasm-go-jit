@@ -1,0 +1,2 @@
+# command-line-arguments
+main.compileSSA·f: relocation target cmd/compile/internal/ssa.Compile not defined

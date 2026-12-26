@@ -1,0 +1,31 @@
+go1.27.5 linux amd64 GOMAXPROCS=1
+round=1 trap=clean
+round=1 root=A live=[true true] native-at-both-samples=true
+round=1 root=B live=[true true] native-at-both-samples=true
+round=1 root=none live=[false false] native-at-both-samples=true
+round=1 sum=42 hash=1588070907
+round=1 root=int-only live=[false false] native-at-both-samples=true
+round=2 trap=clean
+round=2 root=A live=[true true] native-at-both-samples=true
+round=2 root=B live=[true true] native-at-both-samples=true
+round=2 root=none live=[false false] native-at-both-samples=true
+round=2 sum=42 hash=1588070907
+round=2 root=int-only live=[false false] native-at-both-samples=true
+round=3 trap=clean
+round=3 root=A live=[true true] native-at-both-samples=true
+round=3 root=B live=[true true] native-at-both-samples=true
+round=3 root=none live=[false false] native-at-both-samples=true
+round=3 sum=42 hash=1588070907
+round=3 root=int-only live=[false false] native-at-both-samples=true
+round=4 trap=clean
+round=4 root=A live=[true true] native-at-both-samples=true
+round=4 root=B live=[true true] native-at-both-samples=true
+round=4 root=none live=[false false] native-at-both-samples=true
+round=4 sum=42 hash=1588070907
+round=4 root=int-only live=[false false] native-at-both-samples=true
+round=5 trap=clean
+round=5 root=A live=[true true] native-at-both-samples=true
+round=5 root=B live=[true true] native-at-both-samples=true
+round=5 root=none live=[false false] native-at-both-samples=true
+round=5 sum=42 hash=1588070907
+round=5 root=int-only live=[false false] native-at-both-samples=true

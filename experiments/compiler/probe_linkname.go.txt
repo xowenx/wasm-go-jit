@@ -1,0 +1,15 @@
+// Negative control. The probe only takes a function's address, never calls it.
+// There is no cmd/compile/ dependency in the program.
+package main
+
+import (
+	"fmt"
+	_ "unsafe"
+)
+
+type opaqueFunc struct{}
+
+//go:linkname compileSSA cmd/compile/internal/ssa.Compile
+func compileSSA(*opaqueFunc)
+
+func main() { fmt.Printf("%p\n", compileSSA) }

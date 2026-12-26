@@ -1,0 +1,8 @@
+Medians. Timer and timeout P=1. Pause, full work, short call P=2. CPU/wall P=1.
+mode         timer_ms  return_ms  closed   pause_ms    full_ms   short_ns  cpu/wall
+stable-off     184.95     185.03     0/5   150.6228     156.08      31.99     1.00
+enter            5.51     194.31     0/5     0.2018     258.50      57.22     3.87
+block            5.43     232.90     0/5     0.1211     234.27     700.59     3.72
+pr-off         193.52     193.53     0/5   144.9278     150.20      28.21     1.00
+pr-on            5.50      20.71     5/5     0.0334     159.16     424.42     3.82
+stable-on       20.10      20.29     5/5     0.1312    4017.78     783.86        -

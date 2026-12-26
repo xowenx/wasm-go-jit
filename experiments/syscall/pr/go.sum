@@ -1,0 +1,4 @@
+github.com/mpoindexter/wazero v0.0.0-20261022235904-bd5e8c576760 h1:Dz1TPRGzJUiIFc6x4hzQRdcF9yynZYPeM0nuHoo+CN0=
+github.com/mpoindexter/wazero v0.0.0-20261022235904-bd5e8c576760/go.mod h1:LvKtzl2RqO4gyF27BiXU+nKAjcV8f38U+kP/q2vgxh0=
+golang.org/x/sys v0.44.0 h1:ildZl3J4uzeKP07r2F++Op7E9B29JRUy+a27EibtBTQ=
+golang.org/x/sys v0.44.0/go.mod h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=

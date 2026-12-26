@@ -1,0 +1,266 @@
+// Prototype WasmGC front end for the two bodies in nodes.wasm only.
+// This function replaces stmtList(fn.Body). No generated Go statements.
+// The original Go pass builds the ABI, inserts phis, runs the SSA pipeline,
+// and produces a frame and pointer maps.
+type wgcReader struct{ b []byte }
+
+func (r *wgcReader) byte() byte {
+	if len(r.b) == 0 {
+		panic("truncated Wasm fixture")
+	}
+	x := r.b[0]
+	r.b = r.b[1:]
+	return x
+}
+func (r *wgcReader) want(x byte) {
+	if r.byte() != x {
+		panic("unexpected Wasm fixture opcode")
+	}
+}
+func (r *wgcReader) leb(signed bool) int32 {
+	var x uint32
+	for shift := uint(0); shift < 35; shift += 7 {
+		b := r.byte()
+		x |= uint32(b&127) << shift
+		if b < 128 {
+			if signed && shift < 28 && b&64 != 0 {
+				x |= ^uint32(0) << (shift + 7)
+			}
+			return int32(x)
+		}
+	}
+	panic("bad leb")
+}
+func (r *wgcReader) blob() []byte {
+	n := int(r.leb(false))
+	a := r.b[:n]
+	r.b = r.b[n:]
+	return a
+}
+func wgcBodies(path string) ([]byte, []byte) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		panic(err)
+	}
+	r := wgcReader{raw}
+	for _, b := range []byte{0, 97, 115, 109, 1, 0, 0, 0} {
+		r.want(b)
+	}
+	// Fixed module signature. The bounded instruction decoder below is a
+	// translator for this one fixture, not a Wasm validator.
+	for _, section := range []struct {
+		k    byte
+		data []byte
+	}{
+		{1, []byte{3, 0x5f, 2, 0x7f, 0, 0x63, 0, 1, 0x60, 1, 0x7f, 0, 0x60, 2, 0x7f, 0x7f, 1, 0x7f}},
+		{2, []byte("\x01\x03env\x05phase\x00\x01")},
+		{3, []byte{2, 1, 2}}, {6, []byte{1, 0x7f, 1, 0x41, 0xfb, 0x00, 0x0b}},
+		{7, []byte("\x02\x04hash\x03\x00\x05probe\x00\x02")},
+	} {
+		r.want(section.k)
+		if !bytes.Equal(r.blob(), section.data) {
+			panic("unexpected Wasm fixture section")
+		}
+	}
+	r.want(10)
+	c := wgcReader{r.blob()}
+	c.want(2)
+	burn, probe := c.blob(), c.blob()
+	if len(c.b) != 0 || len(r.b) != 0 {
+		panic("unexpected Wasm bytes")
+	}
+	return burn, probe
+}
+
+func (s *state) wasmBody(path, name string) {
+	burn, probe := wgcBodies(path)
+	ps := s.curfn.Type().Params()
+	i32 := types.Types[types.TINT32]
+	boolT := types.Types[types.TBOOL]
+	ctx := ps[len(ps)-1].Nname.(*ir.Name)
+	// Instance.Hash represents global 0. Instance.Layout [0]Node gives the
+	// compiler the Go GC descriptor of the module's recursive struct.
+	envT := ctx.Type().Elem()
+	nodeT := envT.Field(1).Type.Elem()
+	ref := types.NewPtr(nodeT)
+	if nodeT.NumFields() != 2 || !types.Identical(nodeT.Field(1).Type, ref) {
+		s.Fatalf("bad layout")
+	}
+	env := func() *ssa.Value { return s.variable(ctx, ctx.Type()) }
+	addr := func(p *ssa.Value, idx int) *ssa.Value {
+		f := p.Type.Elem().Field(idx)
+		return s.newValue1I(ssa.OpOffPtr, types.NewPtr(f.Type), f.Offset, s.nilCheck(p))
+	}
+	storeField := func(p *ssa.Value, idx int, val *ssa.Value) {
+		ft := p.Type.Elem().Field(idx).Type
+		if !types.Identical(ft, val.Type) {
+			s.Fatalf("bad field type")
+		}
+		s.store(ft, addr(p, idx), val)
+	}
+	var vars []*ir.Name
+	var vtypes []*types.Type
+	for _, p := range ps[:len(ps)-1] {
+		vars = append(vars, p.Nname.(*ir.Name))
+		vtypes = append(vtypes, p.Type)
+	}
+	body := probe
+	if name == "Burn" {
+		body = burn
+	}
+	r := wgcReader{body}
+	groups := r.leb(false)
+	for g := int32(0); g < groups; g++ {
+		num := r.leb(false)
+		typ := i32
+		switch r.byte() {
+		case 0x7f:
+		case 0x63:
+			r.want(0)
+			typ = ref
+		default:
+			s.Fatalf("unknown fixture local")
+		}
+		for j := int32(0); j < num; j++ {
+			n := ssaMarker(fmt.Sprintf("w%d", len(vars)))
+			vars = append(vars, n)
+			vtypes = append(vtypes, typ)
+			if typ == ref {
+				s.vars[n] = s.constNil(ref)
+			} else {
+				s.vars[n] = s.constInt32(i32, 0)
+			}
+		}
+	}
+	var stack []*ssa.Value
+	push := func(v *ssa.Value) { stack = append(stack, v) }
+	pop := func() *ssa.Value { i := len(stack) - 1; v := stack[i]; stack = stack[:i]; return v }
+	branch := func(c *ssa.Value, yes, no *ssa.Block) {
+		if c.Type != boolT {
+			c = s.newValue2(ssa.OpNeq32, boolT, c, s.constInt32(i32, 0))
+		}
+		b := s.endBlock()
+		b.Kind = ssa.BlockIf
+		b.SetControl(c)
+		b.AddEdgeTo(yes)
+		b.AddEdgeTo(no)
+	}
+	var loop *ssa.Block
+	insts := 0
+	for len(r.b) > 0 {
+		op := r.byte()
+		insts++
+		switch op {
+		case 0x20:
+			idx := int(r.leb(false))
+			push(s.variable(vars[idx], vtypes[idx]))
+		case 0x21, 0x22:
+			idx := int(r.leb(false))
+			v := pop()
+			if !types.Identical(v.Type, vtypes[idx]) {
+				s.Fatalf("local.set type")
+			}
+			s.vars[vars[idx]] = v
+			if op == 0x22 {
+				push(v)
+			}
+		case 0x23:
+			r.want(0)
+			push(s.load(i32, addr(env(), 0)))
+		case 0x24:
+			r.want(0)
+			storeField(env(), 0, pop())
+		case 0x41:
+			push(s.constInt32(i32, r.leb(true)))
+		case 0x6a, 0x6b, 0x6c, 0x4c:
+			b, a := pop(), pop()
+			switch op {
+			case 0x6a:
+				push(s.newValue2(ssa.OpAdd32, i32, a, b))
+			case 0x6b:
+				push(s.newValue2(ssa.OpSub32, i32, a, b))
+			case 0x6c:
+				push(s.newValue2(ssa.OpMul32, i32, a, b))
+			case 0x4c:
+				push(s.newValue2(ssa.OpLeq32, boolT, a, b))
+			}
+		case 0x03:
+			r.want(0x40)
+			loop = s.f.NewBlock(ssa.BlockPlain)
+			s.endBlock().AddEdgeTo(loop)
+			s.startBlock(loop)
+		case 0x0d:
+			r.want(0)
+			cont := s.f.NewBlock(ssa.BlockPlain)
+			branch(pop(), loop, cont)
+			s.startBlock(cont)
+		case 0x04: // only if (...) unreachable end in this fixture
+			r.want(0x40)
+			r.want(0x00)
+			r.want(0x0b)
+			bad, ok := s.f.NewBlock(ssa.BlockPlain), s.f.NewBlock(ssa.BlockPlain)
+			branch(pop(), bad, ok)
+			s.startBlock(bad)
+			s.rtcall(types.LocalPkg.Lookup("WasmTrap").Linksym(), false, nil)
+			s.startBlock(ok)
+		case 0x10:
+			callee := r.leb(false)
+			a := pop()
+			switch callee {
+			case 0:
+				s.rtcall(types.LocalPkg.Lookup("Phase").Linksym(), true, nil, a)
+			case 1:
+				s.rtcall(types.LocalPkg.Lookup("Burn").Linksym(), true, nil, a, env())
+			default:
+				s.Fatalf("unexpected call")
+			}
+		case 0xd0:
+			r.want(0x71)
+			push(s.constNil(ref))
+		case 0xfb:
+			sub := r.leb(false)
+			r.want(0)
+			switch sub {
+			case 0:
+				next, value := pop(), pop()
+				p := s.newObject(nodeT)
+				storeField(p, 0, value)
+				storeField(p, 1, next)
+				// Observation only. Watch retains weak.Pointer values, never strong roots.
+				s.rtcall(types.LocalPkg.Lookup("Watch").Linksym(), true, nil, p)
+				push(p)
+			case 2:
+				idx := int(r.leb(false))
+				p := pop()
+				push(s.load(nodeT.Field(idx).Type, addr(p, idx)))
+			case 5:
+				idx := int(r.leb(false))
+				v, p := pop(), pop()
+				storeField(p, idx, v)
+			default:
+				s.Fatalf("unsupported GC opcode")
+			}
+		case 0x0b:
+			if loop != nil {
+				loop = nil
+				continue
+			}
+			if len(r.b) != 0 {
+				s.Fatalf("unexpected end")
+			}
+			if name == "Probe" {
+				result := s.curfn.Type().Results()[0].Nname.(*ir.Name)
+				s.vars[result] = pop()
+			}
+			if len(stack) != 0 {
+				s.Fatalf("bad result")
+			}
+			fmt.Fprintf(os.Stderr, "WASMGC-SSA %s: %d body bytes -> %d instruction groups, %d basic blocks\n", name, len(body), insts, len(s.f.Blocks))
+			s.exit()
+			return
+		default:
+			s.Fatalf("unexpected fixture opcode %x", op)
+		}
+	}
+	s.Fatalf("missing end")
+}

@@ -1,0 +1,24 @@
+// The Go stub defines the ABI, Wasm object layout and instance creation.
+// Only the compiler overlay supplies the bodies of Consume, Eval and Read.
+package main
+
+type Cell struct{ Value int32 }
+type Instance struct {
+	Held  *Cell
+	Pause func()
+}
+
+func Consume(p *Cell) int32 { panic("unmodified Consume stub") }
+
+//go:noinline
+func Eval(x int32, env *Instance) int32 { panic("unmodified Eval stub") }
+
+//go:noinline
+func Read(env *Instance) int32 { panic("unmodified Read stub") }
+
+func NullTrap() { panic("wasm: null reference") }
+
+func NewGuest(pause func()) (func(int32) int32, func() int32) {
+	env := &Instance{Pause: pause}
+	return func(x int32) int32 { return Eval(x, env) }, func() int32 { return Read(env) }
+}

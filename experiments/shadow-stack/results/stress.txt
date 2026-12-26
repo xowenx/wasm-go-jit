@@ -1,0 +1,5 @@
+=== RUN   TestConcurrentMarking
+    stress_test.go:76: 5000 calls, 10000 allocations of guest nodes, 216 forced GC requests
+--- PASS: TestConcurrentMarking (0.13s)
+PASS
+ok  	example.org/shadowroots	0.137s

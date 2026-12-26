@@ -1,0 +1,39 @@
+//go:build linux && amd64
+
+package wazevo
+
+import (
+	"runtime"
+	_ "unsafe"
+)
+
+// Experiment only. The runtime does not offer these as public API.
+//
+//go:linkname beginNative runtime.entersyscall
+func beginNative()
+
+//go:linkname endNative runtime.exitsyscall
+func endNative()
+
+//go:noinline
+//go:nosplit
+//go:norace
+func invokeNative(preamble, fn *byte, ctx uintptr, mod *byte, results *uint64, top uintptr) {
+	beginNative()
+	entrypoint(preamble, fn, ctx, mod, results, top)
+	endNative()
+	runtime.KeepAlive(preamble)
+	runtime.KeepAlive(fn)
+	runtime.KeepAlive(mod)
+	runtime.KeepAlive(results)
+}
+
+//go:noinline
+//go:nosplit
+//go:norace
+func resumeNative(address *byte, ctx, sp, bp uintptr) {
+	beginNative()
+	afterGoFunctionCallEntrypoint(address, ctx, sp, bp)
+	endNative()
+	runtime.KeepAlive(address)
+}

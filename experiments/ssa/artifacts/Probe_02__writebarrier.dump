@@ -1,0 +1,115 @@
+Probe func(int32, int32, *Instance) int32
+  b1:
+    (?) v92 = Const32 <int32> [6]
+    (?) v87 = Const32 <int32> [5]
+    (20) v10 = ArgIntReg <*Instance> {env+0} [2] (env[*Instance])
+    (?) v11 = Const32 <int32> [0]
+    (?) v17 = Const32 <int32> [17]
+    (?) v1 = InitMem <mem>
+    (?) v62 = Const32 <int32> [2]
+    (?) v12 = ConstNil <*Node>
+    (20) v9 = ArgIntReg <int32> {trap+0} [1] (trap[int32])
+    (?) v74 = Const32 <int32> [4]
+    (?) v33 = Const32 <int32> [25]
+    (20) v8 = ArgIntReg <int32> {n+0} [0] (n[int32])
+    (?) v19 = Const64 <uintptr> [16]
+    (?) v54 = Const32 <int32> [1]
+    (?) v3 = SB <uintptr>
+    (?) v20 = ConstBool <bool> [true]
+    (?) v69 = Const32 <int32> [3]
+    (+20) v13 = Leq32 <bool> v8 v11
+    (20) v67 = Addr <*uint32> {runtime.writeBarrier} v3
+    (?) v47 = Const32 <uint32> [0]
+    (?) v18 = Addr <*uint8> {type:example.org/wasmbackend/guest.Node} v3
+    If v13 -> b2 b3
+  b2: <- b1
+    (20) v15 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.WasmTrap}} v1
+    Exit v15
+  b3: <- b1
+    (20) v50 = Neq32 <bool> v9 v11
+    (20) v22 = StaticCall <*Node,mem> {AuxCall{runtime.mallocgcSmallScanNoHeaderSC2}} [32] v19 v18 v20 v1
+    (20) v24 = SelectN <*Node> [0] v22
+    (20) v29 = OffPtr <**Node> [8] v24
+    (20) v26 = OffPtr <*int32> [0] v24
+    (20) v23 = SelectN <mem> [1] v22
+    (20) v27 = Store <mem> {int32} v26 v17 v23
+    (20) v30 = Store <mem> {*Node} v29 v12 v27
+    (20) v31 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.Watch}} [8] v24 v30
+    (20) v32 = SelectN <mem> [0] v31
+    (20) v35 = StaticCall <*Node,mem> {AuxCall{runtime.mallocgcSmallScanNoHeaderSC2}} [32] v19 v18 v20 v32
+    (20) v37 = SelectN <*Node> [0] v35
+    (20) v39 = OffPtr <*int32> [0] v37
+    (20) v36 = SelectN <mem> [1] v35
+    (20) v40 = Store <mem> {int32} v39 v33 v36
+    (20) v53 = Load <uint32> v67 v40
+    (20) v21 = Neq32 <bool> v53 v47
+    (20) v42 = OffPtr <**Node> [8] v37
+    If v21 -> b8 b9 (unlikely)
+  b4: <- b7
+    (20) v52 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.WasmTrap}} v48
+    Exit v52
+  b5: <- b7
+    (20) v56 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.Phase}} [8] v54 v48
+    (20) v57 = SelectN <mem> [0] v56
+    (20) v60 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.Burn}} [16] v8 v10 v57
+    (20) v61 = SelectN <mem> [0] v60
+    (20) v63 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.Phase}} [8] v62 v61
+    (20) v64 = SelectN <mem> [0] v63
+    (20) v70 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.Phase}} [8] v69 v64
+    (20) v68 = Load <*Node> v29 v64
+    (20) v71 = SelectN <mem> [0] v70
+    (20) v72 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.Burn}} [16] v8 v10 v71
+    (20) v73 = SelectN <mem> [0] v72
+    (20) v75 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.Phase}} [8] v74 v73
+    (20) v76 = SelectN <mem> [0] v75
+    (20) v80 = NilCheck <*Node> v68 v76
+    (20) v88 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.Phase}} [8] v87 v76
+    (20) v81 = OffPtr <**Node> [8] v80
+    (20) v89 = SelectN <mem> [0] v88
+    (20) v78 = OffPtr <*int32> [0] v80
+    (20) v79 = Load <int32> v78 v76
+    (20) v90 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.Burn}} [16] v8 v10 v89
+    (20) v82 = Load <*Node> v81 v76
+    (20) v83 = NilCheck <*Node> v82 v76
+    (20) v91 = SelectN <mem> [0] v90
+    (20) v84 = OffPtr <*int32> [0] v83
+    (20) v85 = Load <int32> v84 v76
+    (20) v86 = Add32 <int32> v79 v85
+    (20) v93 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.Phase}} [8] v92 v91
+    (20) v94 = SelectN <mem> [0] v93
+    (20) v95 = MakeResult <int32,mem> v86 v94
+    Ret v95
+  b6: <- b9
+    (20) v38 = Load <uintptr> v29 v45
+    (20) v28 = WB <*uintptr,mem> [2] v45
+    (20) v41 = Select0 <*uintptr> v28
+    (20) v46 = Select1 <mem> v28
+    (20) v25 = OffPtr <*uintptr> [0] v41
+    (20) v58 = Store <mem> {uintptr} v25 v37 v46
+    (20) v65 = OffPtr <*uintptr> [8] v41
+    (20) v55 = Store <mem> {uintptr} v65 v38 v58
+    Plain -> b7
+  b7: <- b9 b6
+    (-20) v59 = Phi <mem> v45 v55
+    (20) v51 = Store <mem> {*Node} v29 v37 v59
+    (-20) v48 = WBend <mem> v51
+    If v50 -> b4 b5
+  b8: <- b3
+    (20) v49 = WB <*uintptr,mem> [1] v40
+    (20) v14 = Select0 <*uintptr> v49
+    (20) v16 = Select1 <mem> v49
+    (20) v6 = OffPtr <*uintptr> [0] v14
+    (20) v5 = Store <mem> {uintptr} v6 v24 v16
+    Plain -> b9
+  b9: <- b3 b8
+    (-20) v4 = Phi <mem> v40 v5
+    (20) v2 = Store <mem> {*Node} v42 v24 v4
+    (-20) v43 = WBend <mem> v2
+    (20) v44 = StaticCall <mem> {AuxCall{example.org/wasmbackend/guest.Watch}} [8] v37 v43
+    (20) v45 = SelectN <mem> [0] v44
+    (20) v77 = Load <uint32> v67 v45
+    (20) v66 = Neq32 <bool> v77 v47
+    If v66 -> b6 b7 (unlikely)
+name n[int32]: [v8]
+name trap[int32]: [v9]
+name env[*Instance]: [v10]

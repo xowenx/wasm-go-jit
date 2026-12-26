@@ -1,0 +1,120 @@
+round id=1 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=wazero setup_ns=349768 compile_ns=610535 link_ns=0 load_call_ns=36384 total_ns=996687
+first engine=go setup_ns=16857585 compile_ns=4765802 link_ns=227198298 load_call_ns=3808544 total_ns=252630229
+warm engine=wazero steps=1 calls=1000000 total_ns=33169561 result=-1065617733
+warm engine=go steps=1 calls=1000000 total_ns=7203509 result=-1065617733
+warm engine=wazero steps=256 calls=50000 total_ns=20946399 result=-454799237
+warm engine=go steps=256 calls=50000 total_ns=23044658 result=-454799237
+warm engine=wazero steps=1000000 calls=16 total_ns=23438021 result=834495611
+warm engine=go steps=1000000 calls=16 total_ns=22139006 result=834495611
+PASS
+round id=2 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=go setup_ns=12649364 compile_ns=4977575 link_ns=203242821 load_call_ns=3942907 total_ns=224812667
+first engine=wazero setup_ns=181229 compile_ns=234908 link_ns=0 load_call_ns=48612 total_ns=464749
+warm engine=go steps=1 calls=1000000 total_ns=3006525 result=-1065617733
+warm engine=wazero steps=1 calls=1000000 total_ns=29670281 result=-1065617733
+warm engine=go steps=256 calls=50000 total_ns=18495752 result=-454799237
+warm engine=wazero steps=256 calls=50000 total_ns=18341153 result=-454799237
+warm engine=go steps=1000000 calls=16 total_ns=46628145 result=834495611
+warm engine=wazero steps=1000000 calls=16 total_ns=21594729 result=834495611
+PASS
+round id=3 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=wazero setup_ns=173718 compile_ns=344931 link_ns=0 load_call_ns=79408 total_ns=598057
+first engine=go setup_ns=26021430 compile_ns=4802626 link_ns=237020583 load_call_ns=5640684 total_ns=273485323
+warm engine=wazero steps=1 calls=1000000 total_ns=30555998 result=-1065617733
+warm engine=go steps=1 calls=1000000 total_ns=2647343 result=-1065617733
+warm engine=wazero steps=256 calls=50000 total_ns=17443368 result=-454799237
+warm engine=go steps=256 calls=50000 total_ns=17174269 result=-454799237
+warm engine=wazero steps=1000000 calls=16 total_ns=19924318 result=834495611
+warm engine=go steps=1000000 calls=16 total_ns=18869041 result=834495611
+PASS
+round id=4 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=go setup_ns=18585541 compile_ns=3400293 link_ns=172813405 load_call_ns=3820356 total_ns=198619595
+first engine=wazero setup_ns=149661 compile_ns=182821 link_ns=0 load_call_ns=61161 total_ns=393643
+warm engine=go steps=1 calls=1000000 total_ns=2629346 result=-1065617733
+warm engine=wazero steps=1 calls=1000000 total_ns=26151767 result=-1065617733
+warm engine=go steps=256 calls=50000 total_ns=15668948 result=-454799237
+warm engine=wazero steps=256 calls=50000 total_ns=16386982 result=-454799237
+warm engine=go steps=1000000 calls=16 total_ns=22253496 result=834495611
+warm engine=wazero steps=1000000 calls=16 total_ns=19905577 result=834495611
+PASS
+round id=5 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=wazero setup_ns=131054 compile_ns=207908 link_ns=0 load_call_ns=43845 total_ns=382807
+first engine=go setup_ns=14063890 compile_ns=5658516 link_ns=181680738 load_call_ns=9041929 total_ns=210445073
+warm engine=wazero steps=1 calls=1000000 total_ns=23417889 result=-1065617733
+warm engine=go steps=1 calls=1000000 total_ns=3066388 result=-1065617733
+warm engine=wazero steps=256 calls=50000 total_ns=16797471 result=-454799237
+warm engine=go steps=256 calls=50000 total_ns=17863042 result=-454799237
+warm engine=wazero steps=1000000 calls=16 total_ns=57417908 result=834495611
+warm engine=go steps=1000000 calls=16 total_ns=24551250 result=834495611
+PASS
+round id=6 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=go setup_ns=12658523 compile_ns=5671401 link_ns=205463662 load_call_ns=4902755 total_ns=228696341
+first engine=wazero setup_ns=141190 compile_ns=163302 link_ns=0 load_call_ns=67259 total_ns=371751
+warm engine=go steps=1 calls=1000000 total_ns=2911959 result=-1065617733
+warm engine=wazero steps=1 calls=1000000 total_ns=25332479 result=-1065617733
+warm engine=go steps=256 calls=50000 total_ns=21171828 result=-454799237
+warm engine=wazero steps=256 calls=50000 total_ns=22485518 result=-454799237
+warm engine=go steps=1000000 calls=16 total_ns=28342738 result=834495611
+warm engine=wazero steps=1000000 calls=16 total_ns=22318560 result=834495611
+PASS
+round id=7 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=wazero setup_ns=166237 compile_ns=298392 link_ns=0 load_call_ns=37816 total_ns=502445
+first engine=go setup_ns=15986409 compile_ns=4329841 link_ns=183808050 load_call_ns=3261537 total_ns=207385837
+warm engine=wazero steps=1 calls=1000000 total_ns=23932452 result=-1065617733
+warm engine=go steps=1 calls=1000000 total_ns=3578937 result=-1065617733
+warm engine=wazero steps=256 calls=50000 total_ns=21909843 result=-454799237
+warm engine=go steps=256 calls=50000 total_ns=16730263 result=-454799237
+warm engine=wazero steps=1000000 calls=16 total_ns=25774996 result=834495611
+warm engine=go steps=1000000 calls=16 total_ns=19122239 result=834495611
+PASS
+round id=8 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=go setup_ns=15757074 compile_ns=4822603 link_ns=181906349 load_call_ns=4250659 total_ns=206736685
+first engine=wazero setup_ns=175080 compile_ns=272654 link_ns=0 load_call_ns=43014 total_ns=490748
+warm engine=go steps=1 calls=1000000 total_ns=3096502 result=-1065617733
+warm engine=wazero steps=1 calls=1000000 total_ns=24762834 result=-1065617733
+warm engine=go steps=256 calls=50000 total_ns=15260261 result=-454799237
+warm engine=wazero steps=256 calls=50000 total_ns=27117917 result=-454799237
+warm engine=go steps=1000000 calls=16 total_ns=27502753 result=834495611
+warm engine=wazero steps=1000000 calls=16 total_ns=22369745 result=834495611
+PASS
+round id=9 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=wazero setup_ns=1456195 compile_ns=577777 link_ns=0 load_call_ns=44416 total_ns=2078388
+first engine=go setup_ns=15434841 compile_ns=5119326 link_ns=236303087 load_call_ns=4121142 total_ns=260978396
+warm engine=wazero steps=1 calls=1000000 total_ns=76288063 result=-1065617733
+warm engine=go steps=1 calls=1000000 total_ns=3339292 result=-1065617733
+warm engine=wazero steps=256 calls=50000 total_ns=21392591 result=-454799237
+warm engine=go steps=256 calls=50000 total_ns=25802682 result=-454799237
+warm engine=wazero steps=1000000 calls=16 total_ns=58080280 result=834495611
+warm engine=go steps=1000000 calls=16 total_ns=23339083 result=834495611
+PASS
+round id=10 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=go setup_ns=14401253 compile_ns=4752353 link_ns=271957014 load_call_ns=3595121 total_ns=294705741
+first engine=wazero setup_ns=120549 compile_ns=219606 link_ns=0 load_call_ns=39017 total_ns=379172
+warm engine=go steps=1 calls=1000000 total_ns=3128710 result=-1065617733
+warm engine=wazero steps=1 calls=1000000 total_ns=41949313 result=-1065617733
+warm engine=go steps=256 calls=50000 total_ns=19885036 result=-454799237
+warm engine=wazero steps=256 calls=50000 total_ns=19486219 result=-454799237
+warm engine=go steps=1000000 calls=16 total_ns=24741102 result=834495611
+warm engine=wazero steps=1000000 calls=16 total_ns=23942608 result=834495611
+PASS
+round id=11 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=wazero setup_ns=185605 compile_ns=281447 link_ns=0 load_call_ns=36885 total_ns=503937
+first engine=go setup_ns=15077711 compile_ns=3229594 link_ns=206730044 load_call_ns=4633822 total_ns=229671171
+warm engine=wazero steps=1 calls=1000000 total_ns=28729488 result=-1065617733
+warm engine=go steps=1 calls=1000000 total_ns=2733143 result=-1065617733
+warm engine=wazero steps=256 calls=50000 total_ns=18601866 result=-454799237
+warm engine=go steps=256 calls=50000 total_ns=18452286 result=-454799237
+warm engine=wazero steps=1000000 calls=16 total_ns=27435307 result=834495611
+warm engine=go steps=1000000 calls=16 total_ns=23065788 result=834495611
+PASS
+round id=12 go=go1.27.5 platform=linux/amd64 bytes=67 sha256=798afb0d98a8d91e30597abc971783fbfcc4ea2e0cf795d8c3ffb96cb173643c
+first engine=go setup_ns=20967043 compile_ns=9285722 link_ns=273871736 load_call_ns=6021267 total_ns=310145768
+first engine=wazero setup_ns=111555 compile_ns=151445 link_ns=0 load_call_ns=32949 total_ns=295949
+warm engine=go steps=1 calls=1000000 total_ns=3132995 result=-1065617733
+warm engine=wazero steps=1 calls=1000000 total_ns=34897628 result=-1065617733
+warm engine=go steps=256 calls=50000 total_ns=17898947 result=-454799237
+warm engine=wazero steps=256 calls=50000 total_ns=21079072 result=-454799237
+warm engine=go steps=1000000 calls=16 total_ns=32533213 result=834495611
+warm engine=wazero steps=1000000 calls=16 total_ns=20902991 result=834495611
+PASS

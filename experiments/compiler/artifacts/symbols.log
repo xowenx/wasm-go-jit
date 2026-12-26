@@ -1,0 +1,6 @@
+host
+(no matches)
+compiler
+  e4b9c0 T cmd/compile/internal/escape.Funcs
+ 1031e80 T cmd/compile/internal/gc.Main
+  8323c0 T cmd/compile/internal/ssa.Compile

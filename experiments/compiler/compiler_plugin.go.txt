@@ -1,0 +1,56 @@
+// This file replaces cmd/compile/main.go only in the optional compiler plugin.
+// It is serialized and restricted to these fixtures in a dedicated test host.
+// The cmd/compile internals still control process globals and can os.Exit.
+package main
+
+import (
+	"cmd/compile/internal/amd64"
+	"cmd/compile/internal/base"
+	"cmd/compile/internal/gc"
+	"cmd/compile/internal/noder"
+	"cmd/compile/internal/reflectdata"
+	"cmd/compile/internal/staticinit"
+	"cmd/compile/internal/types"
+	"cmd/internal/src"
+	"flag"
+	"maps"
+	"os"
+	"sync"
+)
+
+var (
+	compileLock     sync.Mutex
+	first           = true
+	initialFlags    = base.Flag
+	initialDebug    = base.Debug
+	initialPackages = maps.Clone(types.PkgMap())
+)
+
+// Compile calls the Go compiler directly in the caller process. No fork/exec.
+// This selective reset is sufficient only for the closed set of lab fixtures.
+func Compile(args []string, path string) {
+	compileLock.Lock()
+	defer compileLock.Unlock()
+	oldArgs, oldFlags := os.Args, flag.CommandLine
+	defer func() {
+		os.Args, flag.CommandLine = oldArgs, oldFlags
+		noder.WasmLabPath = ""
+	}()
+	os.Args = append([]string{"compile"}, args...)
+	flag.CommandLine = flag.NewFlagSet("compile", flag.ExitOnError)
+	if !first {
+		base.Flag, base.Debug = initialFlags, initialDebug
+		base.Pos = src.NoXPos
+		reflectdata.ResetForLab()
+		staticinit.ResetForLab()
+		noder.ResetForLab()
+		clear(types.PkgMap())
+		for path, pkg := range initialPackages {
+			clear(pkg.Syms)
+			types.PkgMap()[path] = pkg
+		}
+	}
+	first = false
+	noder.WasmLabPath = path
+	gc.Main(amd64.Init)
+}

@@ -1,0 +1,29 @@
+Burn func(int32, *Instance)
+  b1:
+    (-17) v7 = Arg <*Instance> {env} (env[*Instance])
+    (-17) v6 = Arg <int32> {n} (n[int32])
+    (?) v8 = Const32 <int32> [0]
+    (?) v15 = Const32 <int32> [1013904223]
+    (?) v1 = InitMem <mem>
+    (?) v13 = Const32 <int32> [1664525]
+    (17) v9 = NilCheck <*Instance> v7 v1
+    (17) v10 = OffPtr <*int32> [0] v9
+    (+17) v11 = Load <int32> v10 v1
+    Plain -> b2
+  b2: <- b1 b2
+    (17) v17 = Phi <int32> v6 v19 (n[int32])
+    (17) v12 = Phi <int32> v11 v16
+    (17) v14 = Mul32 <int32> v12 v13
+    (+17) v16 = Add32 <int32> v14 v15
+    (17) v23 = Const32 <int32> [-1]
+    (17) v19 = Add32 <int32> v23 v17
+    (17) v20 = Neq32 <bool> v19 v8
+    If v20 -> b2 b3
+  b3: <- b2
+    (17) v24 = NilCheck <*Instance> v7 v1
+    (17) v25 = OffPtr <*int32> [0] v24
+    (17) v26 = Store <mem> {int32} v25 v16 v1
+    (17) v27 = MakeResult <mem> v26
+    Ret v27
+name n[int32]: [v6 v17]
+name env[*Instance]: [v7]

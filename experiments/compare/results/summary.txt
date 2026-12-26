@@ -1,0 +1,12 @@
+12 fresh processes, alternating order. First result (ms), medians per column.
+engine      setup    compile       link  load+call      total
+wazero       0.1700     0.2538     0.0000     0.0434     0.4777
+go          15.5960     4.8126   206.0969     4.1859   229.1838
+Repeated calls (ns per call). Median [min, max] across 12 batches.
+wazero   steps=      1        29.20 [23.42, 76.29]
+go       steps=      1         3.08 [2.63, 7.20]
+wazero   steps=    256       404.33 [327.74, 542.36]
+go       steps=    256       363.51 [305.21, 516.05]
+wazero   steps=1000000   1431492.69 [1244098.56, 3630017.50]
+go       steps=1000000   1496572.91 [1179315.06, 2914259.06]
+PASS

@@ -1,0 +1,147 @@
+ready pid=35615 go=go1.27.5 platform=linux/amd64 entries=0
+inproc compiler_loaded pid=35615 open_us=11344
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210110002001100141196a0b
+WASM-IR Read 00230010010b
+load label=A module=5a4f278182cc compile_us=9204 link_us=187136 open_lookup_us=3062 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb000021012001240010002001100141196a0b
+WASM-IR Read 00230010010b
+load label=B module=b32eccc26e0e compile_us=4948 link_us=171297 open_lookup_us=2831 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210120012400100020011001411a6a0b
+WASM-IR Read 00230010010b
+load label=C module=66e5e2f03e07 compile_us=5353 link_us=177810 open_lookup_us=4920 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=35615 compiled=3 cache_hits=1 result=42 PASS
+ready pid=35777 go=go1.27.5 platform=linux/amd64 entries=0
+inproc compiler_loaded pid=35777 open_us=16264
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210110002001100141196a0b
+WASM-IR Read 00230010010b
+load label=A module=5a4f278182cc compile_us=7086 link_us=216055 open_lookup_us=3440 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb000021012001240010002001100141196a0b
+WASM-IR Read 00230010010b
+load label=B module=b32eccc26e0e compile_us=6176 link_us=182955 open_lookup_us=4108 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210120012400100020011001411a6a0b
+WASM-IR Read 00230010010b
+load label=C module=66e5e2f03e07 compile_us=5896 link_us=179617 open_lookup_us=3775 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=35777 compiled=3 cache_hits=1 result=42 PASS
+ready pid=35939 go=go1.27.5 platform=linux/amd64 entries=0
+inproc compiler_loaded pid=35939 open_us=11090
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210110002001100141196a0b
+WASM-IR Read 00230010010b
+load label=A module=5a4f278182cc compile_us=6358 link_us=163933 open_lookup_us=4021 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb000021012001240010002001100141196a0b
+WASM-IR Read 00230010010b
+load label=B module=b32eccc26e0e compile_us=5684 link_us=227412 open_lookup_us=3702 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210120012400100020011001411a6a0b
+WASM-IR Read 00230010010b
+load label=C module=66e5e2f03e07 compile_us=5118 link_us=189831 open_lookup_us=4765 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=35939 compiled=3 cache_hits=1 result=42 PASS
+ready pid=36099 go=go1.27.5 platform=linux/amd64 entries=0
+inproc compiler_loaded pid=36099 open_us=12722
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210110002001100141196a0b
+WASM-IR Read 00230010010b
+load label=A module=5a4f278182cc compile_us=12044 link_us=261785 open_lookup_us=4054 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb000021012001240010002001100141196a0b
+WASM-IR Read 00230010010b
+load label=B module=b32eccc26e0e compile_us=6815 link_us=272541 open_lookup_us=3884 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210120012400100020011001411a6a0b
+WASM-IR Read 00230010010b
+load label=C module=66e5e2f03e07 compile_us=7065 link_us=238877 open_lookup_us=4369 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=36099 compiled=3 cache_hits=1 result=42 PASS
+ready pid=36272 go=go1.27.5 platform=linux/amd64 entries=0
+inproc compiler_loaded pid=36272 open_us=11529
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210110002001100141196a0b
+WASM-IR Read 00230010010b
+load label=A module=5a4f278182cc compile_us=8060 link_us=289687 open_lookup_us=6604 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb000021012001240010002001100141196a0b
+WASM-IR Read 00230010010b
+load label=B module=b32eccc26e0e compile_us=7019 link_us=228837 open_lookup_us=3387 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210120012400100020011001411a6a0b
+WASM-IR Read 00230010010b
+load label=C module=66e5e2f03e07 compile_us=6605 link_us=171870 open_lookup_us=4557 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=36272 compiled=3 cache_hits=1 result=42 PASS
+ready pid=36437 go=go1.27.5 platform=linux/amd64 entries=0
+inproc compiler_loaded pid=36437 open_us=12390
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210110002001100141196a0b
+WASM-IR Read 00230010010b
+load label=A module=5a4f278182cc compile_us=7303 link_us=189297 open_lookup_us=3132 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb000021012001240010002001100141196a0b
+WASM-IR Read 00230010010b
+load label=B module=b32eccc26e0e compile_us=5317 link_us=206272 open_lookup_us=2854 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210120012400100020011001411a6a0b
+WASM-IR Read 00230010010b
+load label=C module=66e5e2f03e07 compile_us=4939 link_us=202525 open_lookup_us=4863 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=36437 compiled=3 cache_hits=1 result=42 PASS
+ready pid=36598 go=go1.27.5 platform=linux/amd64 entries=0
+inproc compiler_loaded pid=36598 open_us=11580
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210110002001100141196a0b
+WASM-IR Read 00230010010b
+load label=A module=5a4f278182cc compile_us=7419 link_us=188737 open_lookup_us=3262 file_bytes=1919784
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb000021012001240010002001100141196a0b
+WASM-IR Read 00230010010b
+load label=B module=b32eccc26e0e compile_us=5530 link_us=170829 open_lookup_us=3793 file_bytes=1919784
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+WASM-IR Consume 002000fb0200000b
+WASM-IR Eval 010163002000fb0000210120012400100020011001411a6a0b
+WASM-IR Read 00230010010b
+load label=C module=66e5e2f03e07 compile_us=4689 link_us=361117 open_lookup_us=4850 file_bytes=1919784
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+cache-hit label=A module=5a4f278182cc
+done pid=36598 compiled=3 cache_hits=1 result=42 PASS

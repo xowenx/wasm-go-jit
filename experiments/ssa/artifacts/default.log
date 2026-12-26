@@ -1,0 +1,24 @@
+go1.27.5 linux amd64 GOMAXPROCS=1
+runtime.FuncForPC example.org/wasmbackend/guest.Burn
+runtime.FuncForPC example.org/wasmbackend/guest.Probe
+both traps recovered, no surviving nodes
+stage=1 timer_ms=14.46 gc_end_ms=97.61 loop_ms=359.57 inside=true/true alive=true/true
+stage=2 timer_ms=22.35 gc_end_ms=103.52 loop_ms=393.38 inside=true/true alive=true/true
+stage=3 timer_ms=15.71 gc_end_ms=98.03 loop_ms=369.70 inside=true/true alive=false/false
+round=1 answer=42 hash=-1834864645
+stage=1 timer_ms=9.89 gc_end_ms=113.74 loop_ms=364.47 inside=true/true alive=true/true
+stage=2 timer_ms=14.10 gc_end_ms=94.67 loop_ms=375.25 inside=true/true alive=true/true
+stage=3 timer_ms=24.30 gc_end_ms=127.38 loop_ms=448.21 inside=true/true alive=false/false
+round=2 answer=42 hash=-1834864645
+stage=1 timer_ms=5.64 gc_end_ms=87.23 loop_ms=390.76 inside=true/true alive=true/true
+stage=2 timer_ms=22.00 gc_end_ms=125.13 loop_ms=444.88 inside=true/true alive=true/true
+stage=3 timer_ms=15.38 gc_end_ms=136.07 loop_ms=496.61 inside=true/true alive=false/false
+round=3 answer=42 hash=-1834864645
+stage=1 timer_ms=5.90 gc_end_ms=87.75 loop_ms=391.99 inside=true/true alive=true/true
+stage=2 timer_ms=22.00 gc_end_ms=103.74 loop_ms=395.18 inside=true/true alive=true/true
+stage=3 timer_ms=16.36 gc_end_ms=97.42 loop_ms=329.44 inside=true/true alive=false/false
+round=4 answer=42 hash=-1834864645
+stage=1 timer_ms=10.96 gc_end_ms=92.09 loop_ms=327.61 inside=true/true alive=true/true
+stage=2 timer_ms=7.58 gc_end_ms=108.90 loop_ms=356.64 inside=true/true alive=true/true
+stage=3 timer_ms=17.73 gc_end_ms=99.34 loop_ms=363.25 inside=true/true alive=false/false
+round=5 answer=42 hash=-1834864645

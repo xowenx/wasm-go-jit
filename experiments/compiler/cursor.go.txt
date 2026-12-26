@@ -1,0 +1,25 @@
+// Appended to cmd/compile/internal/noder/unified.go by a build overlay.
+// A tiny decoder for the bundled, fixed-layout fixtures only.
+type wasmCursor struct{ data []byte }
+
+func (c *wasmCursor) take(n int) []byte {
+	if n > len(c.data) {
+		panic("truncated fixture")
+	}
+	b := c.data[:n]
+	c.data = c.data[n:]
+	return b
+}
+func (c *wasmCursor) byte() byte { return c.take(1)[0] }
+func (c *wasmCursor) want(b ...byte) {
+	if !bytes.Equal(c.take(len(b)), b) {
+		panic("unsupported Wasm fixture")
+	}
+}
+func (c *wasmCursor) blob() []byte {
+	n := c.byte()
+	if n >= 128 {
+		panic("fixture lengths must be single-byte")
+	}
+	return c.take(int(n))
+}

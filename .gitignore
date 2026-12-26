@@ -32,3 +32,16 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Generated when replaying the experiments locally
+**/replay/
+**/rerun/
+**/__pycache__/
+*.py[cod]
+*.a
+*.o
+*.prof
+/experiments/compare/compare
+/experiments/shadow-stack/shadowroots
+/experiments/compiler/host/host
+/experiments/compiler/sweep/sweep

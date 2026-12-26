@@ -1,0 +1,15 @@
+timing.log n=21
+  compile      median=23.474 ms   range=13.336..133.592 ms
+  link         median=296.408 ms   range=189.374..586.686 ms
+  open_lookup  median=2.042 ms   range=1.117..4.007 ms
+  sum          median=345.177 ms   range=211.250..628.479 ms
+  link fraction=89.6%
+inproc.log n=21
+  compile      median=8.122 ms   range=5.617..24.889 ms
+  link         median=260.749 ms   range=210.934..450.330 ms
+  open_lookup  median=5.334 ms   range=3.932..10.370 ms
+  sum          median=274.262 ms   range=222.256..476.027 ms
+  link fraction=94.6%
+  one-time compiler plugin open median=19.813 ms
+sweep PASS signed_constants=-64..63 layouts=2 byte_identical=256 compile_median_us=10047.0
+PASS

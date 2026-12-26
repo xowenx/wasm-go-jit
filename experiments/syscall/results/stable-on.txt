@@ -1,0 +1,22 @@
+mode=stable-on Go=go1.27.5 linux/amd64 deadline-checks=true iterations=120000000
+bounce trap=ok calls=2 result=42 memory=131072
+timer p=1 round=1 first_ms=14.611 work_ms=34.871 interrupted=true closed=true
+timer p=1 round=2 first_ms=20.058 work_ms=20.076 interrupted=true closed=true
+timer p=1 round=3 first_ms=20.272 work_ms=20.293 interrupted=true closed=true
+timer p=1 round=4 first_ms=20.490 work_ms=20.511 interrupted=true closed=true
+timer p=1 round=5 first_ms=20.103 work_ms=20.123 interrupted=true closed=true
+timer p=2 round=1 first_ms=5.461 work_ms=20.723 interrupted=true closed=true
+timer p=2 round=2 first_ms=5.313 work_ms=20.613 interrupted=true closed=true
+timer p=2 round=3 first_ms=5.344 work_ms=20.590 interrupted=true closed=true
+timer p=2 round=4 first_ms=5.575 work_ms=20.839 interrupted=true closed=true
+timer p=2 round=5 first_ms=5.358 work_ms=21.964 interrupted=true closed=true
+gc p=2 round=1 first_ms=5.286 end_ms=5.856 pause_ms=0.1046 work_ms=4017.780 gc_count=1
+gc p=2 round=2 first_ms=5.382 end_ms=6.159 pause_ms=0.0957 work_ms=4031.536 gc_count=1
+gc p=2 round=3 first_ms=5.222 end_ms=5.762 pause_ms=0.1442 work_ms=3512.590 gc_count=1
+gc p=2 round=4 first_ms=5.271 end_ms=6.066 pause_ms=0.1312 work_ms=3670.540 gc_count=1
+gc p=2 round=5 first_ms=5.453 end_ms=6.492 pause_ms=0.1340 work_ms=4089.355 gc_count=1
+short p=2 n=25000 round=1 ns=754.18
+short p=2 n=25000 round=2 ns=960.74
+short p=2 n=25000 round=3 ns=783.86
+short p=2 n=25000 round=4 ns=1547.56
+short p=2 n=25000 round=5 ns=579.90

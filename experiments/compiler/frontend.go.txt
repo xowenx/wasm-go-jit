@@ -1,0 +1,140 @@
+// The WasmGC adapter for the Cell fixtures.
+func wasmIR(path string) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		panic(err)
+	}
+	m := wasmCursor{raw}
+	m.want(0, 0x61, 0x73, 0x6d, 1, 0, 0, 0)
+	// Five types, one import, three functions, one mutable global and two exports.
+	m.want(1, 0x17, 5, 0x5f, 1, 0x7f, 0, 0x60, 0, 0, 0x60, 1, 0x63, 0, 1, 0x7f,
+		0x60, 1, 0x7f, 1, 0x7f, 0x60, 0, 1, 0x7f)
+	m.want(2, 13, 1, 3, 'e', 'n', 'v', 5, 'p', 'a', 'u', 's', 'e', 0, 1)
+	m.want(3, 4, 3, 2, 3, 4, 6, 7, 1, 0x63, 0, 1, 0xd0, 0x71, 0x0b)
+	m.want(7, 15, 2, 4, 'e', 'v', 'a', 'l', 0, 2, 4, 'r', 'e', 'a', 'd', 0, 3)
+	m.want(10)
+	c := wasmCursor{m.blob()}
+	c.want(3)
+	funcs := map[string]*ir.Func{}
+	for _, fn := range typecheck.Target.Funcs {
+		funcs[ir.FuncName(fn)] = fn
+	}
+	for _, name := range []string{"Consume", "Eval", "Read"} {
+		fn := funcs[name]
+		if fn == nil {
+			panic("missing guest stub")
+		}
+		body := c.blob()
+		// Use the same synthetic body for ordinary compilation and when
+		// the inliner asks the Unified IR reader for a fresh copy.
+		pri, ok := bodyReader[fn]
+		if !ok {
+			panic("no body reader")
+		}
+		pri.synthetic = func(pos src.XPos, r *reader) {
+			r.curfn.Endlineno = pos
+			wasmFunction(name, r.curfn, pos, r.syntheticArgs(), body, funcs)
+		}
+		bodyReader[fn] = pri
+		fmt.Fprintf(os.Stderr, "WASM-IR %s %x\n", name, body)
+	}
+	if len(c.data) != 0 || len(m.data) != 0 {
+		panic("trailing Wasm bytes")
+	}
+}
+
+// Convert the expression stack to typed ir.Nodes. The temporary used for each
+// result also preserves Wasm evaluation order. No explicit GC or escape hints.
+func wasmFunction(name string, fn *ir.Func, pos src.XPos, params ir.Nodes, body []byte, funcs map[string]*ir.Func) {
+	r := wasmCursor{body}
+	cellPtr := funcs["Consume"].Type().Params()[0].Type
+	var env ir.Node
+	var locals []ir.Node
+	switch name {
+	case "Consume":
+		r.want(0)
+		locals = []ir.Node{params[0]}
+	case "Eval":
+		r.want(1, 1, 0x63, 0)
+		env = params[1]
+		locals = []ir.Node{params[0], typecheck.TempAt(pos, fn, cellPtr)}
+	case "Read":
+		r.want(0)
+		env = params[0]
+	}
+	fn.Body = nil
+	emit := func(n ir.Node) { fn.Body = append(fn.Body, typecheck.Stmt(n)) }
+	assign := func(dst, v ir.Node) { emit(ir.NewAssignStmt(pos, dst, v)) }
+	temp := func(x ir.Node) ir.Node {
+		x = typecheck.Expr(x)
+		t := typecheck.TempAt(pos, fn, x.Type())
+		assign(t, x)
+		return t
+	}
+	var stack []ir.Node
+	push := func(x ir.Node) { stack = append(stack, x) }
+	pop := func() ir.Node {
+		i := len(stack) - 1
+		x := stack[i]
+		stack = stack[:i]
+		return x
+	}
+	for {
+		switch r.byte() {
+		case 0x20: // local.get
+			push(temp(locals[r.byte()]))
+		case 0x21: // local.set
+			assign(locals[r.byte()], pop())
+		case 0x23: // global.get
+			r.want(0)
+			push(temp(typecheck.DotField(pos, env, 0)))
+		case 0x24: // global.set
+			r.want(0)
+			assign(typecheck.DotField(pos, env, 0), pop())
+		case 0x10: // call
+			switch r.byte() {
+			case 0: // imported pause
+				emit(ir.NewCallExpr(pos, ir.OCALL, typecheck.DotField(pos, env, 1), nil))
+			case 1: // direct Wasm call to Consume
+				push(temp(ir.NewCallExpr(pos, ir.OCALL, funcs["Consume"].Nname, []ir.Node{pop()})))
+			default:
+				panic("unsupported call")
+			}
+		case 0x41: // i32.const, single-byte signed LEB
+			b := r.byte()
+			if b >= 128 {
+				panic("unsupported i32.const")
+			}
+			push(typecheck.Conv(ir.NewInt(pos, int64(int8(b<<1)>>1)), types.Types[types.TINT32]))
+		case 0x6a: // i32.add
+			y, x := pop(), pop()
+			push(temp(ir.NewBinaryExpr(pos, ir.OADD, x, y)))
+		case 0xfb:
+			switch r.byte() {
+			case 0: // struct.new
+				r.want(0)
+				x := pop()
+				p := temp(ir.NewUnaryExpr(pos, ir.ONEW, ir.TypeNode(cellPtr.Elem())))
+				assign(typecheck.DotField(pos, p, 0), x)
+				push(p)
+			case 2: // struct.get on a nullable reference
+				r.want(0, 0)
+				p := pop()
+				isNil := ir.NewBinaryExpr(pos, ir.OEQ, p, typecheck.NodNil())
+				trap := ir.NewCallExpr(pos, ir.OCALL, funcs["NullTrap"].Nname, nil)
+				emit(ir.NewIfStmt(pos, isNil, []ir.Node{trap}, nil))
+				push(temp(typecheck.DotField(pos, p, 0)))
+			default:
+				panic("unsupported GC instruction")
+			}
+		case 0x0b:
+			if len(stack) != 1 || len(r.data) != 0 {
+				panic("invalid fixture result")
+			}
+			emit(ir.NewReturnStmt(pos, []ir.Node{pop()}))
+			return
+		default:
+			panic("unsupported opcode")
+		}
+	}
+}

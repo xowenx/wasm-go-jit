@@ -1,0 +1,8 @@
+*.wasm binary
+*.go.txt linguist-language=Go
+**/artifacts/** linguist-generated=true
+**/results/** linguist-generated=true
+# Preserve padded ASCII byte columns in compiler logs and generated tool output.
+**/artifacts/*.log whitespace=-blank-at-eol
+**/artifacts/noinline/*.log whitespace=-blank-at-eol
+**/artifacts/*.html whitespace=-blank-at-eol,-space-before-tab
