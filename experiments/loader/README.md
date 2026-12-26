@@ -2,7 +2,7 @@
 
 **P0–P7 已完成固定样例验证。P6 的安全卸载仍未解决。** Linux/amd64、Go 1.27.5 下，关闭 CGO 的候选宿主可以在进程内编译、链接并执行 WasmGC 样例 A/B/C。[发布脚本验证](REPORT.md#发布脚本验证)中，已初始化宿主加载未缓存模块的就绪中位数分别为 5.88、5.78、5.73 ms。目标仅适用于这三个受信任的输入。原型保留已注册的模块，达到映射预算后拒绝新版本。
 
-[实测报告与社区对照](REPORT.md) · [按阶段查证据](artifacts/README.md) · [复跑方法](repro/README.md) · [Sonic 与 Hotgraft 源码调研](sonic-hotgraft.md)
+[实测报告与社区对照](REPORT.md) · [评审与 P8–P14 实验建议](REVIEW.md) · [按阶段查证据](artifacts/README.md) · [复跑方法](repro/README.md) · [Sonic 与 Hotgraft 源码调研](sonic-hotgraft.md)
 
 ```sh
 make loader-check   # 离线核对固定样例、错误记录、驻留、三轮计时和发布验证
