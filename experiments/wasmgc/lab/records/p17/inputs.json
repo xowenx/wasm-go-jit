@@ -1,0 +1,238 @@
+{
+  "abstract-heap": {
+    "class": "unsupported",
+    "hex": "0061736d01000000010401600000030201000a07010500d06e1a0b"
+  },
+  "array-i64": {
+    "class": "unsupported",
+    "hex": "0061736d010000000104015e7e01"
+  },
+  "bad-custom-name": {
+    "class": "malformed",
+    "hex": "0061736d01000000000201ff"
+  },
+  "bad-field": {
+    "class": "invalid",
+    "hex": "0061736d010000000109025f017f006000017f030201010a0a010800d000fb0200010b"
+  },
+  "bad-heap": {
+    "class": "malformed",
+    "hex": "0061736d01000000010401600000030201000a07010500d07f1a0b"
+  },
+  "bad-opcode": {
+    "class": "malformed",
+    "hex": "0061736d010000000105016000017f030201000a05010300ff0b"
+  },
+  "branch-arity": {
+    "class": "invalid",
+    "hex": "0061736d010000000105016000017f030201000a09010700027f0c000b0b"
+  },
+  "branch-depth": {
+    "class": "invalid",
+    "hex": "0061736d010000000105016000017f030201000a060104000c090b"
+  },
+  "branch-type": {
+    "class": "invalid",
+    "hex": "0061736d010000000105016000017f030201000a0b010900027f42010c000b0b"
+  },
+  "branch-value": {
+    "class": "ok",
+    "hex": "0061736d010000000105016000017f030201000a0b010900027f41010c000b0b"
+  },
+  "count-mismatch": {
+    "class": "malformed",
+    "hex": "0061736d010000000105016000017f03020100"
+  },
+  "custom": {
+    "class": "ok",
+    "hex": "0061736d0100000000030178000105016000017f000100"
+  },
+  "data": {
+    "class": "unsupported",
+    "hex": "0061736d010000000c01010b03010100"
+  },
+  "data-count-order": {
+    "class": "malformed",
+    "hex": "0061736d010000000a01000c0100"
+  },
+  "distinct-mutable": {
+    "class": "invalid",
+    "hex": "0061736d01000000010d035f017f005f017f016000017f030201020a0d010b004103fb0000fb0201000b"
+  },
+  "duplicate": {
+    "class": "malformed",
+    "hex": "0061736d01000000010100010100"
+  },
+  "empty": {
+    "class": "ok",
+    "hex": "0061736d01000000"
+  },
+  "empty-locals": {
+    "class": "ok",
+    "hex": "0061736d01000000010401600000030201000a05010300010b"
+  },
+  "empty-sections": {
+    "class": "ok",
+    "hex": "0061736d010000000101000201000301000401000501000601000701000901000c01000a01000b0100"
+  },
+  "equiv-arr": {
+    "class": "ok",
+    "hex": "0061736d01000000010b035e7f015e7f016000017f030201020a10010e0041034101fb06004100fb0b010b"
+  },
+  "equiv-object": {
+    "class": "ok",
+    "hex": "0061736d01000000010d035f017f005f017f006000017f030201020a0d010b004103fb0000fb0201000b"
+  },
+  "equiv-rec": {
+    "class": "ok",
+    "hex": "0061736d010000000110035f016300004e015f01630100600000030201020a0e010c00d000fb0000fb0201001a0b"
+  },
+  "equiv-ref": {
+    "class": "ok",
+    "hex": "0061736d010000000105025f005f00060701630100d0000b"
+  },
+  "export-index": {
+    "class": "invalid",
+    "hex": "0061736d01000000070601026e6f0001"
+  },
+  "export-ref": {
+    "class": "unsupported",
+    "hex": "0061736d01000000010a025f017f006000016300030201010707010372656600000a06010400d0000b"
+  },
+  "f32": {
+    "class": "unsupported",
+    "hex": "0061736d0100000001050160017d00"
+  },
+  "fake-handle": {
+    "class": "invalid",
+    "hex": "0061736d010000000109025f017f006000017f030201010a0a0108004101fb0200000b"
+  },
+  "forward-ref": {
+    "class": "invalid",
+    "hex": "0061736d010000000108025f016301005f00"
+  },
+  "function-index": {
+    "class": "invalid",
+    "hex": "0061736d010000000105016000017f030201000a0601040010020b"
+  },
+  "global-index": {
+    "class": "invalid",
+    "hex": "0061736d010000000105016000017f030201000a0601040023010b"
+  },
+  "i8-parameter": {
+    "class": "malformed",
+    "hex": "0061736d0100000001050160017800"
+  },
+  "immutable": {
+    "class": "invalid",
+    "hex": "0061736d010000000108025f017f00600000030201010a0c010a00d0004101fb0500000b"
+  },
+  "local-index": {
+    "class": "invalid",
+    "hex": "0061736d010000000105016000017f030201000a0601040020010b"
+  },
+  "max-i32": {
+    "class": "ok",
+    "hex": "0061736d010000000105016000017f030201000a0a01080041ffffffff070b"
+  },
+  "max-i64": {
+    "class": "ok",
+    "hex": "0061736d010000000105016000017e030201000a0f010d0042ffffffffffffffffff000b"
+  },
+  "min-i32": {
+    "class": "ok",
+    "hex": "0061736d010000000105016000017f030201000a0a0108004180808080780b"
+  },
+  "min-i64": {
+    "class": "ok",
+    "hex": "0061736d010000000105016000017e030201000a0f010d00428080808080808080807f0b"
+  },
+  "missing-memory": {
+    "class": "invalid",
+    "hex": "0061736d010000000105016000017f030201000a0901070041002802000b"
+  },
+  "multi-memory-encoding": {
+    "class": "unsupported",
+    "hex": "0061736d010000000105016000017f0302010005030100010a0a0108004100284200000b"
+  },
+  "multi-rec": {
+    "class": "unsupported",
+    "hex": "0061736d010000000107014e025f005f00"
+  },
+  "multi-result": {
+    "class": "unsupported",
+    "hex": "0061736d010000000106016000027f7f"
+  },
+  "namespace": {
+    "class": "unsupported",
+    "hex": "0061736d01000000010401600000021101085f5f67635f6c616204636f70790000"
+  },
+  "no-else": {
+    "class": "invalid",
+    "hex": "0061736d010000000105016000017f030201000a0b0109004101047f41010b0b"
+  },
+  "nonminimal": {
+    "class": "ok",
+    "hex": "0061736d010000000105016000017f030201000a0a01080041ffffffff7f0b"
+  },
+  "overlong": {
+    "class": "malformed",
+    "hex": "0061736d010000000106808080808000"
+  },
+  "pad-block": {
+    "class": "malformed",
+    "hex": "0061736d010000000105016000017f030201000a0a01080002ff7f41000b0b"
+  },
+  "pad-i64-block": {
+    "class": "malformed",
+    "hex": "0061736d010000000105016000017e030201000a0a01080002fe7f42000b0b"
+  },
+  "padded-count": {
+    "class": "ok",
+    "hex": "0061736d0100000001058080808000"
+  },
+  "padded-index": {
+    "class": "ok",
+    "hex": "0061736d01000000010401600000030201000a080106000280000b0b"
+  },
+  "section-length": {
+    "class": "malformed",
+    "hex": "0061736d01000000010400"
+  },
+  "section-order": {
+    "class": "malformed",
+    "hex": "0061736d01000000030100010100"
+  },
+  "signed-overflow": {
+    "class": "malformed",
+    "hex": "0061736d010000000105016000017f030201000a0a0108004180808080080b"
+  },
+  "signed-underflow": {
+    "class": "malformed",
+    "hex": "0061736d010000000105016000017f030201000a0a01080041ffffffff770b"
+  },
+  "too-short": {
+    "class": "malformed",
+    "hex": "0061736d010000"
+  },
+  "truncated-code": {
+    "class": "malformed",
+    "hex": "0061736d010000000105016000017f030201000a060104004101"
+  },
+  "type-index": {
+    "class": "invalid",
+    "hex": "0061736d01000000010401600000030201010a040102000b"
+  },
+  "unsigned-overflow": {
+    "class": "malformed",
+    "hex": "0061736d01000000018080808010"
+  },
+  "user-import": {
+    "class": "unsupported",
+    "hex": "0061736d01000000010401600000020e010865787465726e616c01780000"
+  },
+  "wrong-start": {
+    "class": "invalid",
+    "hex": "0061736d010000000105016000017f030201000801000a0601040041010b"
+  }
+}

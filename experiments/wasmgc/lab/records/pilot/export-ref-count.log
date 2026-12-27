@@ -1,0 +1,1 @@
+{"file":"export-ref-count.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): value type opcode @+20"}

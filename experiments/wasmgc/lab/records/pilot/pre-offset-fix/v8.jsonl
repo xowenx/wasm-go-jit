@@ -1,0 +1,60 @@
+{"file":"original.wasm","ok":true,"error":""}
+{"file":"trap.wasm","ok":true,"error":""}
+{"file":"nodes.wasm","ok":true,"error":""}
+{"file":"explicit.wasm","ok":true,"error":""}
+{"file":"dense.wasm","ok":true,"error":""}
+{"file":"handoff.wasm","ok":true,"error":""}
+{"file":"spin.wasm","ok":true,"error":""}
+{"file":"numeric.wasm","ok":true,"error":""}
+{"file":"ping.wasm","ok":true,"error":""}
+{"file":"objects.wasm","ok":true,"error":""}
+{"file":"small.wasm","ok":true,"error":""}
+{"file":"cold.wasm","ok":true,"error":""}
+{"file":"startfail.wasm","ok":true,"error":""}
+{"file":"array-i64.wasm","ok":true,"error":""}
+{"file":"bad-custom-name.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): section name: no valid UTF-8 string @+11"}
+{"file":"bad-field.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: invalid field index: 1 @+33"}
+{"file":"bad-opcode.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: Invalid opcode 0xff @+24"}
+{"file":"branch-arity.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: expected 1 elements on the stack for branch, found 0 @+26"}
+{"file":"branch-depth.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: invalid branch depth: 9 @+25"}
+{"file":"branch-type.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: type error in branch[0] (expected i32, got i64) @+28"}
+{"file":"branch-value.wasm","ok":true,"error":""}
+{"file":"count-mismatch.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): function count is 1, but code section is absent @+19"}
+{"file":"custom.wasm","ok":true,"error":""}
+{"file":"data.wasm","ok":true,"error":""}
+{"file":"data-count-order.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): The DataCount section must appear before the Code section @+13"}
+{"file":"duplicate.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): unexpected section <Type> @+13"}
+{"file":"empty.wasm","ok":true,"error":""}
+{"file":"empty-locals.wasm","ok":true,"error":""}
+{"file":"empty-sections.wasm","ok":true,"error":""}
+{"file":"export-index.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): function index 1 out of bounds (0 entries) @+15"}
+{"file":"export-ref.wasm","ok":true,"error":""}
+{"file":"f32.wasm","ok":true,"error":""}
+{"file":"fake-handle.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: struct.get[0] expected type (ref null 0), found i32.const of type i32 @+28"}
+{"file":"forward-ref.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Type index 1 is out of bounds @+13"}
+{"file":"function-index.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: function index #2 is out of bounds @+25"}
+{"file":"global-index.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: Invalid global index: 1 @+25"}
+{"file":"immutable.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: struct.set: Field 0 of type 0 is immutable. @+31"}
+{"file":"local-index.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: invalid local index: 1 @+25"}
+{"file":"max-i32.wasm","ok":true,"error":""}
+{"file":"max-i64.wasm","ok":true,"error":""}
+{"file":"min-i32.wasm","ok":true,"error":""}
+{"file":"min-i64.wasm","ok":true,"error":""}
+{"file":"missing-memory.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: memory index 0 exceeds number of declared memories (0) @+27"}
+{"file":"multi-rec.wasm","ok":true,"error":""}
+{"file":"multi-result.wasm","ok":true,"error":""}
+{"file":"namespace.wasm","ok":true,"error":""}
+{"file":"no-else.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: start-arity and end-arity of one-armed if must match @+26"}
+{"file":"nonminimal.wasm","ok":true,"error":""}
+{"file":"overlong.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): length overflow while decoding types count @+14"}
+{"file":"padded-count.wasm","ok":true,"error":""}
+{"file":"section-length.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): section (code 1, \"Type\") extends past end of the module (length 4, remaining bytes 1) @+8"}
+{"file":"section-order.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): unexpected section <Type> @+13"}
+{"file":"signed-overflow.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: extra bits in varint @+29"}
+{"file":"signed-underflow.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): Compiling function #0 failed: extra bits in varint @+29"}
+{"file":"too-short.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): expected 4 bytes, fell off end @+4"}
+{"file":"truncated-code.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): section (code 10, \"Code\") extends past end of the module (length 6, remaining bytes 5) @+19"}
+{"file":"type-index.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): no signature at index 1 (1 types) @+17"}
+{"file":"unsigned-overflow.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): extra bits in varint @+13"}
+{"file":"user-import.wasm","ok":true,"error":""}
+{"file":"wrong-start.wasm","ok":false,"error":"CompileError: WebAssembly.Module(): invalid start function: non-zero parameter or return count @+21"}
