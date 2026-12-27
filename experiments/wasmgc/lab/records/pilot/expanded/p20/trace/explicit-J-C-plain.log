@@ -1,0 +1,9 @@
+52096 execve("/workspace/scratch/wasmgc/try6/bin/j", ["/workspace/scratch/wasmgc/try6/b"..., "J-C", "compare", "explicit.wasm", "explicit.plan"], 0x7ffd7395ef10 /* 4 vars */) = 0
+52096 clone(child_stack=0x167b5c2d0000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x167b5c2ee090) = 52097
+52096 clone(child_stack=0x167b5c30a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x167b5c2ee890) = 52098
+52096 clone(child_stack=0x167b5c306000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x167b5c2ef090) = 52099
+52098 clone(child_stack=0x167b5c398000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x167b5c380090) = 52100
+52096 clone(child_stack=0x167b5c394000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x167b5c2ef890) = 52101
+52097 tgkill(52096, 52096, SIGURG)      = 0
+52096 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52096, si_uid=1000} ---
+52096 exit_group(0)                     = ?

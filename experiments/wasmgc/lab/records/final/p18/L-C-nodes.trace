@@ -1,0 +1,9 @@
+54298 execve("/workspace/scratch/wasmgc/try7/bin/w", ["/workspace/scratch/wasmgc/try7/b"..., "L-C", "contracts", "nodes.wasm", "phase"], 0x7fff0c908b80 /* 6 vars */) = 0
+54298 clone(child_stack=0xa8cd1dac000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xa8cd1dca090) = 54299
+54298 clone(child_stack=0xa8cd1de6000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xa8cd1dca890) = 54300
+54298 clone(child_stack=0xa8cd1de2000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+54300 clone(child_stack=0xa8cd1e18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xa8cd1e00090) = 54301
+54298 <... clone resumed>, tls=0xa8cd1dcb090) = 54302
+54299 tgkill(54298, 54298, SIGURG)      = 0
+54298 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=54298, si_uid=1000} ---
+54298 exit_group(0)                     = ?

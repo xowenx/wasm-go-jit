@@ -27,24 +27,26 @@ type guest struct {
 	payload any
 }
 type session struct {
-	ctx          context.Context
-	mode         string
-	runtime      wasm.Runtime
-	mod          wasm.CompiledModule
-	raw          []byte
-	row          fields
-	input        string
-	phase        func(context.Context, api.Module, uint32)
-	install      func(*session, []byte) []byte
-	prepare      func(string) (context.Context, func(*guest, error))
-	hosts        any
-	audit        func()
-	testBindings bool
-	callbacks    int
-	probe        any
-	stats        func() fields
-	begin        time.Time
-	diagnostic   bool
+	wire          []byte
+	compiledCache wasm.CompilationCache
+	ctx           context.Context
+	mode          string
+	runtime       wasm.Runtime
+	mod           wasm.CompiledModule
+	raw           []byte
+	row           fields
+	input         string
+	phase         func(context.Context, api.Module, uint32)
+	install       func(*session, []byte) []byte
+	prepare       func(string) (context.Context, func(*guest, error))
+	hosts         any
+	audit         func()
+	testBindings  bool
+	callbacks     int
+	probe         any
+	stats         func() fields
+	begin         time.Time
+	diagnostic    bool
 }
 
 var stage string
@@ -74,6 +76,9 @@ func (s *session) load(closeOn bool) {
 		ctx = listener(ctx, s)
 	}
 	s.ctx = ctx
+	if s.compiledCache != nil {
+		cfg = cfg.WithCompilationCache(s.compiledCache)
+	}
 	s.runtime = wasm.NewRuntimeWithConfig(ctx, cfg.WithCloseOnContextDone(closeOn))
 	s.begin = time.Now()
 	s.row["runtime_ns"] = s.begin.Sub(t).Nanoseconds()
@@ -95,6 +100,7 @@ func (s *session) load(closeOn bool) {
 		check(err)
 		s.row["host_ns"] = elapsed(now)
 	}
+	s.wire = raw
 	stage = "compile"
 	start := time.Now()
 	var err error
@@ -103,7 +109,9 @@ func (s *session) load(closeOn bool) {
 	check(err)
 	if s.audit != nil {
 		stage = "compiled imports"
+		t := time.Now()
 		s.audit()
+		s.row["audit_ns"] = elapsed(t)
 	}
 }
 func (s *session) instantiate(name string) *guest {
@@ -174,9 +182,13 @@ func (s *session) terminate() {
 	}
 	if s.runtime != nil {
 		check(s.runtime.Close(s.ctx))
+		if s.compiledCache != nil {
+			check(s.compiledCache.Close(s.ctx))
+		}
 	}
 }
 func main() {
+	entry := time.Now()
 	a := os.Args[1:]
 	mode, action := a[0], a[1]
 	row := fields{"mode": mode, "action": action, "status": "PASS", "P": runtime.GOMAXPROCS(0)}
@@ -202,6 +214,8 @@ func main() {
 	check(e)
 	s = &session{row: row, mode: mode, raw: input, input: a[2], diagnostic: os.Getenv("LAB_DIAGNOSTIC") == "1"}
 	s.row["bytes"] = len(input)
+	row["entry_wall"] = entry.UnixNano()
+	row["read_setup_ns"] = elapsed(entry)
 	run, ok := commands[action]
 	require(ok, "unknown action %s", action)
 	run(s, a[3:])

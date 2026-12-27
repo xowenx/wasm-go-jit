@@ -1,0 +1,242 @@
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"fmt"
+	"strings"
+	"time"
+
+	wasm "lab.local/backend"
+	"lab.local/backend/api"
+)
+
+func init() {
+	commands["timed"] = series
+	commands["warm"] = hot
+	commands["cache"] = cacheTrial
+	commands["batch"] = batch
+	commands["precancel"] = precancel
+}
+
+// All guest results are i32. Only the low 32 bits of a result slot are defined.
+type functions struct{ reserve, used, work api.Function }
+
+func (g *guest) exports() functions {
+	return functions{g.function("reserve"), g.function("used"), g.function("work")}
+}
+func (s *session) evidence(fns map[string]api.Function) {
+	if s.diagnostic {
+		types := map[string]string{}
+		for name, f := range fns {
+			types[name] = fmt.Sprintf("%T", f)
+		}
+		s.row["function_types"] = types
+	}
+}
+func (s *session) business(f functions) {
+	s.evidence(map[string]api.Function{"reserve": f.reserve, "used": f.used, "work": f.work})
+}
+
+func value(g *guest, f api.Function, args ...uint64) int32 {
+	v, err := g.call(g.ctx, f, args...)
+	check(err)
+	if len(v) != 1 {
+		panic("result arity")
+	}
+	return int32(v[0])
+}
+func short(g *guest, f functions, n int) (b int64) {
+	for j := range n {
+		k := uint64(j % 32)
+		b += int64(value(g, f.reserve, k, 1, 1000))
+		b += int64(value(g, f.used, k))
+	}
+	return
+}
+func compute(g *guest, f functions, n int) (v int64) {
+	for j := range n {
+		v += int64(value(g, f.work, 4096, uint64(57+j)))
+	}
+	return
+}
+func checkWork(s *session, n, tasks, initial int, balance, sum int64) {
+	var want int64
+	for j := range tasks {
+		want += int64(int32(expectWork(4096, uint32(57+j))))
+	}
+	require(n%32 == 0 && balance == int64(n*(1+n/32+2*initial)) && sum == want, "balance=%d checksum=%d", balance, sum)
+	s.row["pairs"], s.row["tasks"], s.row["balance"], s.row["checksum"] = n, tasks, balance, sum
+}
+
+func series(s *session, args []string) {
+	n, tasks := number(args[0]), number(args[1])
+	s.load(false)
+	g := s.instantiate("case0")
+	a := time.Now()
+	f := g.exports()
+	b := time.Now()
+	first := value(g, f.used, 0)
+	c := time.Now()
+	balance := short(g, f, n)
+	d := time.Now()
+	sum := compute(g, f, tasks)
+	end := time.Now()
+	// No tracing, optional diagnostic checks, formatting or output in the timed loop.
+	require(first == 0, "nonempty book")
+	r := s.row
+	r["export_ns"] = b.Sub(a).Nanoseconds()
+	r["first_call_ns"] = c.Sub(b).Nanoseconds()
+	r["first_ns"] = c.Sub(s.begin).Nanoseconds()
+	r["first_wall"] = c.UnixNano()
+	r["total_ns"] = end.Sub(s.begin).Nanoseconds()
+	r["short_ns"] = d.Sub(c).Nanoseconds()
+	r["work_ns"] = end.Sub(d).Nanoseconds()
+	checkWork(s, n, tasks, 0, balance, sum)
+	s.business(f)
+	g.clear()
+}
+
+func hot(s *session, _ []string) {
+	s.load(false)
+	g := s.instantiate("warm")
+	f := g.exports()
+	require(value(g, f.used, 0) == 0, "nonempty")
+	checkWork(s, 32, 64, 0, short(g, f, 32), compute(g, f, 64))
+	t := time.Now()
+	balance := short(g, f, 1024)
+	t1 := time.Now()
+	sum := compute(g, f, 64)
+	t2 := time.Now()
+	checkWork(s, 1024, 64, 1, balance, sum)
+	s.row["hot_short_ns"] = t1.Sub(t).Nanoseconds()
+	s.row["hot_work_ns"] = t2.Sub(t1).Nanoseconds()
+	s.business(f)
+	g.clear()
+}
+
+type productKey struct {
+	Source           [32]byte
+	Binding, Product string
+}
+
+func cacheTrial(s *session, _ []string) {
+	s.compiledCache = wasm.NewCompilationCache()
+	s.load(false)
+	first := s.instantiate("initial")
+	f := first.exports()
+	require(value(first, f.used, 0) == 0, "first")
+	// Explicit application cache, scoped to this runtime and ABI. The
+	// binding hash includes the version. No backend cache claim from timing.
+	binding, _ := s.row["binding_sha256"].(string)
+	output, _ := s.row["output_sha256"].(string)
+	key := func() productKey { return productKey{sha256.Sum256(s.raw), binding, output} }
+	modules := map[productKey]wasm.CompiledModule{key(): s.mod}
+	t := time.Now()
+	cm, ok := modules[key()]
+	require(ok && cm != nil, "application cache miss")
+	s.mod = cm
+	hit := s.instantiate("from_cache")
+	start := value(hit, hit.function("used"), 0)
+	stop := time.Now()
+	require(start == 0, "cached module state")
+	// Repeat CompileModule with the explicit engine cache still alive and
+	// the same wire bytes. Runtime-specific internal work can remain.
+	t1 := time.Now()
+	again, e := s.runtime.CompileModule(s.ctx, s.wire)
+	t2 := time.Now()
+	check(e)
+	s.row["app_hit_first_ns"] = stop.Sub(t).Nanoseconds()
+	s.row["engine_repeat_ns"] = t2.Sub(t1).Nanoseconds()
+	s.row["app_hit"] = ok
+	s.business(f)
+	hit.clear()
+	first.clear()
+	check(again.Close(s.ctx))
+}
+
+func batch(s *session, args []string) {
+	kind, n := args[0], number(args[1])
+	s.row["kind"], s.row["n"] = kind, n
+	var seen int
+	if kind == "ping" || kind == "trap" {
+		s.phase = func(context.Context, api.Module, uint32) {}
+		if s.diagnostic {
+			s.phase = func(context.Context, api.Module, uint32) { seen++ }
+		}
+	}
+	s.load(false)
+	g := s.instantiate("trial")
+	var dur int64
+	switch kind {
+	case "dense":
+		f := g.function("churn")
+		t := time.Now()
+		v := value(g, f, uint64(n), 57)
+		dur = elapsed(t)
+		count := g.one("allocs")
+		peek := g.one("peek")
+		require(count == int32(2*n) && v == int32(n*(114+n)) && peek == int32(2*(57+n)-1), "allocation mismatch")
+		_, err := g.call(g.ctx, g.function("release"))
+		check(err)
+		require(g.one("peek") == -1, "final root")
+		s.row["allocations"], s.row["checksum"], s.row["last"] = count, v, peek
+		s.evidence(map[string]api.Function{"churn": f})
+	case "ping":
+		f := g.function("ping")
+		t := time.Now()
+		v := value(g, f, uint64(n))
+		dur = elapsed(t)
+		require(v == 0 && (!s.diagnostic || seen == n), "empty callback count %d", seen)
+		s.row["checksum"] = v
+		s.evidence(map[string]api.Function{"ping": f})
+	case "trap":
+		f := g.function("probe")
+		h := g.m.ExportedGlobal("hash")
+		require(value(g, f, 4096, 0) == 42 && int32(h.Get()) == 1295462523, "initial probe")
+		errs := make([]error, n)
+		t := time.Now()
+		for i := range n {
+			_, errs[i] = g.call(g.ctx, f, 5, 1)
+		}
+		dur = elapsed(t)
+		for i, e := range errs {
+			require(e != nil && strings.Contains(e.Error(), "unreachable"), "trap %d: %v", i, e)
+		}
+		require(int32(h.Get()) == 1295462523 && value(g, f, 4096, 0) == 42 && int32(h.Get()) == -1100062597, "trap recovery")
+		require(!s.diagnostic || seen == 12, "phase count")
+		s.row["checksum"], s.row["traps"] = int32(h.Get()), n
+		s.evidence(map[string]api.Function{"probe": f})
+	default:
+		panic("unknown workload")
+	}
+	s.row["batch_ns"] = dur
+	if s.diagnostic {
+		s.row["seen"] = seen
+	}
+	g.clear()
+}
+
+// Separate short-work control. A completed call with a pre-cancelled context
+// is recorded as a failure of this condition, even when the value is correct.
+func precancel(s *session, args []string) {
+	n := number(args[0])
+	s.load(true)
+	g := s.instantiate("test")
+	ctx, cancel := context.WithCancel(g.ctx)
+	cancel()
+	v, e := g.call(ctx, g.function("work"), uint64(n), 57)
+	s.row["value"] = v
+	s.row["context_done"] = ctx.Err() != nil
+	s.row["closed"] = g.m.IsClosed()
+	s.row["returned_error"] = fmt.Sprint(e)
+	if e == nil {
+		require(len(v) == 1 && uint32(v[0]) == expectWork(uint32(n), 57), "incorrect result")
+	}
+	g.clear()
+	rebuilt := s.instantiate("test")
+	require(rebuilt.one("used", 0) == 0, "rebuild")
+	rebuilt.clear()
+	s.row["rebuilt"] = true
+	require(e != nil && strings.Contains(e.Error(), "cancel") && s.row["closed"] == true, "pre-canceled call completed")
+}

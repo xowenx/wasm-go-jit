@@ -222,6 +222,7 @@ func (r *cursor) val(max int) Val {
 	case 0x63, 0x64:
 		i := r.leb(33, true)
 		if i < 0 {
+			checkHeapCode(i, at+1)
 			unsupported(at, "abstract reference type %d", i)
 		}
 		if int(i) >= max {
@@ -363,6 +364,9 @@ func (r *cursor) exports(m *Module) {
 		switch e.Kind {
 		case 0:
 			sig := m.sig(e.Index, e.Offset)
+			if e.Index < len(m.Imports) {
+				unsupported(e.Offset, "direct re-export of environment import")
+			}
 			if hasRefs(sig.Params) || hasRefs(sig.Results) {
 				unsupported(e.Offset, "reference export")
 			}
@@ -388,7 +392,12 @@ func (r *cursor) exports(m *Module) {
 func (r *cursor) globals(m *Module) {
 	for range r.count() {
 		offset := r.pos
-		g := Global{Offset: offset, Field: r.field(len(m.Types))}
+		typ := r.val(len(m.Types))
+		mut := r.octet()
+		if mut > 1 {
+			malformed(r.pos-1, "global mutability %d", mut)
+		}
+		g := Global{Offset: offset, Field: Field{typ, mut == 1}}
 		m.internal(g.T, g.Offset)
 		initAt := r.pos
 		g.Init = Op{Offset: initAt, Code: uint16(r.octet())}

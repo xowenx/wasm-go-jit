@@ -37,6 +37,10 @@ def cases():
             "empty-locals": fn("01", void),
         },
         "malformed": {
+            "ref-unknown":magic+sec(1,sig((h('63 7f'),),())),
+            "global-packed":magic+sec(6,h('78 00 41 01 0b')),
+            "block-packed":fn('02 78 0b 41 00'),
+            "bad-heap-minus":fn('d0 40 1a 41 00'),
             "pad-block": fn("02 ff 7f 41 00 0b"),
             "pad-i64-block": fn("02 fe 7f 42 00 0b", sig(b"", h("7e"))),
             "bad-heap": fn("d0 7f 1a", void),
@@ -94,6 +98,7 @@ def cases():
             + sec(3, u(0))
             + sec(5, h("00 01"))
             + sec(10, body(h("41 00 28 42 00 00"))),
+            "reexport-env": magic+sec(1,sig(h("7f"),b""))+sec(2,blob(b"env")+blob(b"phase")+h("00 00"))+sec(7,export("test",0)),
             "namespace": imported(b"__gc_lab", b"copy"),
             "user-import": imported(b"external", b"x"),
             "f32": magic + sec(1, sig(h("7d"), b"")),

@@ -1,0 +1,10 @@
+{
+  "binary": "i",
+  "bytes": 8990432,
+  "sha256": "aa088e0493bb2dec519dc6d0e9c952e3dc401d8c470d7cf848fe3f188bc3b048",
+  "dependencies": 154,
+  "pins": {
+    "github.com/achille-roussel/wazero": "v0.0.0-20260609123901-d50c79c09032"
+  },
+  "diagnostic": false
+}

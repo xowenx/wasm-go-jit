@@ -1,0 +1,13 @@
+51230 execve("/workspace/scratch/wasmgc/try6/bin/w", ["/workspace/scratch/wasmgc/try6/b"..., "L-C", "contracts", "nodes.wasm", "phase"], 0x7ffd13dcf4f0 /* 6 vars */) = 0
+51230 clone(child_stack=0x1302f8dd4000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1302f8df2090) = 51231
+51230 clone(child_stack=0x1302f8e10000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+51231 tgkill(51230, 51230, SIGURG <unfinished ...>
+51230 <... clone resumed>, tls=0x1302f8df2890) = 51232
+51231 <... tgkill resumed>)             = 0
+51230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51230, si_uid=1000} ---
+51231 tgkill(51230, 51230, SIGURG)      = 0
+51230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51230, si_uid=1000} ---
+51230 clone(child_stack=0x1302f8e0c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1302f8df3090) = 51233
+51232 clone(child_stack=0x1302f8e30000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1302f8e18090) = 51234
+51232 clone(child_stack=0x1302f8e2c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1302f8e18890) = 51235
+51230 exit_group(0)                     = ?

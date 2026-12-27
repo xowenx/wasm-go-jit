@@ -1,0 +1,54 @@
+[
+  {
+    "difference": {
+      "actual": "section type: unknown type index 0 in field[1]",
+      "expected": "accepted source",
+      "instance": null,
+      "ordinal": 0
+    },
+    "error": "section type: unknown type index 0 in field[1]",
+    "key": "nodes-I-plain",
+    "sha": "5fd12ef16ba1f58ec2498ddd6934e4e7c036c71a4ab4cfbbf7b3efdbf9c0e7fa",
+    "stage": "compile",
+    "status": "REJECT"
+  },
+  {
+    "difference": {
+      "actual": "section type: unknown type index 0 in field[0]",
+      "expected": "accepted source",
+      "instance": null,
+      "ordinal": 0
+    },
+    "error": "section type: unknown type index 0 in field[0]",
+    "key": "objects-I-plain",
+    "sha": "61553d65dc4bcb175e57b04ccdbc113506f6fd297cf82ccded32a74081d627da",
+    "stage": "compile",
+    "status": "REJECT"
+  },
+  {
+    "difference": {
+      "actual": "section type: unknown type index 0 in field[1]",
+      "expected": "accepted source",
+      "instance": null,
+      "ordinal": 0
+    },
+    "error": "section type: unknown type index 0 in field[1]",
+    "key": "nodes-I-diag",
+    "sha": "5fd12ef16ba1f58ec2498ddd6934e4e7c036c71a4ab4cfbbf7b3efdbf9c0e7fa",
+    "stage": "compile",
+    "status": "REJECT"
+  },
+  {
+    "difference": {
+      "actual": "section type: unknown type index 0 in field[0]",
+      "expected": "accepted source",
+      "instance": null,
+      "ordinal": 0
+    },
+    "error": "section type: unknown type index 0 in field[0]",
+    "key": "objects-I-diag",
+    "sha": "61553d65dc4bcb175e57b04ccdbc113506f6fd297cf82ccded32a74081d627da",
+    "stage": "compile",
+    "status": "REJECT"
+  }
+]

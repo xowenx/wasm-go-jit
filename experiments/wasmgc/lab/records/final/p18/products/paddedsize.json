@@ -1,0 +1,41 @@
+{
+  "InputSHA": "d9c225f89b302f009bcdd249712d10b38ae6b89a10bdff3dafe3b52ef7c0c952",
+  "OutputSHA": "d0e0f56e1dd7d6b33e60c8e05ba0ceaa90882f9d12b623f9833bbfabe440332c",
+  "ManifestSHA": "33e02e42780c04a81ca72e05c8db6d290141efd4deecf4f38306d5f2ac24d6e2",
+  "Manifest": {
+    "Canonical": [
+      0
+    ],
+    "Version": "wasmgc-lab/1",
+    "Imports": null,
+    "Types": [
+      {
+        "Kind": 96,
+        "Fields": null
+      }
+    ],
+    "Globals": null
+  },
+  "Types": [
+    0
+  ],
+  "Functions": [
+    0
+  ],
+  "Positions": [
+    {
+      "Source": 39,
+      "End": 42,
+      "StartPC": 39,
+      "EndPC": 41,
+      "Function": 0
+    },
+    {
+      "Source": 42,
+      "End": 43,
+      "StartPC": 41,
+      "EndPC": 42,
+      "Function": 0
+    }
+  ]
+}

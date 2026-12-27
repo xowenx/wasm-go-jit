@@ -1,0 +1,84 @@
+52000 execve("/workspace/scratch/wasmgc/try6/bin/w", ["/workspace/scratch/wasmgc/try6/b"..., "L-C", "compare", "original.wasm", "original.plan"], 0x7ffed19e0d50 /* 5 vars */) = 0
+52000 clone(child_stack=0x133bba01a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x133bba038090) = 52001
+52000 clone(child_stack=0x133bba054000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x133bba038890) = 52002
+52000 clone(child_stack=0x133bba050000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x133bba039090) = 52003
+52002 clone(child_stack=0x133bba098000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x133bba080090) = 52004
+52001 tgkill(52000, 52003, SIGURG)      = 0
+52003 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52001 tgkill(52000, 52000, SIGURG)      = 0
+52000 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52004 tgkill(52000, 52000, SIGURG)      = 0
+52000 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52004 tgkill(52000, 52000, SIGURG)      = 0
+52000 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52004 tgkill(52000, 52000, SIGURG)      = 0
+52000 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52004 tgkill(52000, 52000, SIGURG)      = 0
+52000 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52000 tgkill(52000, 52002, SIGURG)      = 0
+52002 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52000 tgkill(52000, 52002, SIGURG)      = 0
+52002 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52000 tgkill(52000, 52002, SIGURG)      = 0
+52002 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52002 tgkill(52000, 52000, SIGURG)      = 0
+52000 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52000 tgkill(52000, 52003, SIGURG)      = 0
+52003 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52000 tgkill(52000, 52003, SIGURG)      = 0
+52003 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52000 tgkill(52000, 52003, SIGURG)      = 0
+52003 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52000 tgkill(52000, 52003, SIGURG)      = 0
+52003 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52002 tgkill(52000, 52003, SIGURG <unfinished ...>
+52003 tgkill(52000, 52004, SIGURG <unfinished ...>
+52002 <... tgkill resumed>)             = 0
+52003 <... tgkill resumed>)             = 0
+52003 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52004 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52003 tgkill(52000, 52004, SIGURG)      = 0
+52004 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52003 tgkill(52000, 52000, SIGURG)      = 0
+52000 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52003 tgkill(52000, 52002, SIGURG)      = 0
+52002 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52003 tgkill(52000, 52004, SIGURG <unfinished ...>
+52004 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52003 <... tgkill resumed>)             = 0
+52002 clone(child_stack=0x133bba094000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+52003 tgkill(52000, 52004, SIGURG)      = 0
+52002 <... clone resumed>, tls=0x133bba039890) = 52005
+52004 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52003 tgkill(52000, 52004, SIGURG)      = 0
+52004 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52003 tgkill(52000, 52004, SIGURG)      = 0
+52004 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52003 tgkill(52000, 52004, SIGURG)      = 0
+52004 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52002 tgkill(52000, 52004, SIGURG)      = 0
+52004 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52004 tgkill(52000, 52005, SIGURG)      = 0
+52005 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52002 tgkill(52000, 52005, SIGURG <unfinished ...>
+52005 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52002 <... tgkill resumed>)             = 0
+52002 tgkill(52000, 52003, SIGURG)      = 0
+52003 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52002 tgkill(52000, 52005, SIGURG)      = 0
+52005 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52004 tgkill(52000, 52002, SIGURG)      = 0
+52002 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52004 tgkill(52000, 52002, SIGURG)      = 0
+52002 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52004 tgkill(52000, 52002, SIGURG)      = 0
+52002 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52004 tgkill(52000, 52005, SIGURG)      = 0
+52005 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52004 tgkill(52000, 52000, SIGURG)      = 0
+52000 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52003 tgkill(52000, 52004, SIGURG)      = 0
+52004 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52000 tgkill(52000, 52004, SIGURG)      = 0
+52004 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52000, si_uid=1000} ---
+52005 exit_group(0)                     = ?

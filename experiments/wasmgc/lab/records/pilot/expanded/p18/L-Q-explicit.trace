@@ -1,0 +1,35 @@
+51265 execve("/workspace/scratch/wasmgc/try6/bin/q", ["/workspace/scratch/wasmgc/try6/b"..., "L-Q", "contracts", "explicit.wasm", "phase"], 0x7ffebd3c8c20 /* 6 vars */) = 0
+51265 clone(child_stack=0x131b6ff8c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x131b6ffaa090) = 51266
+51265 clone(child_stack=0x131b6ffc6000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x131b6ffaa890) = 51267
+51266 tgkill(51265, 51265, SIGURG <unfinished ...>
+51265 clone(child_stack=0x131b6ffc2000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+51266 <... tgkill resumed>)             = 0
+51265 <... clone resumed>, tls=0x131b6ffab090) = 51268
+51265 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51267 clone(child_stack=0x131b70018000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x131b70000090) = 51269
+51266 tgkill(51265, 51265, SIGURG)      = 0
+51265 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51266 tgkill(51265, 51265, SIGURG <unfinished ...>
+51265 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51266 <... tgkill resumed>)             = 0
+51268 clone(child_stack=0x131b70028000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x131b70000890) = 51270
+51270 tgkill(51265, 51265, SIGURG)      = 0
+51265 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51270 tgkill(51265, 51265, SIGURG)      = 0
+51265 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51270 tgkill(51265, 51265, SIGURG <unfinished ...>
+51265 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51270 <... tgkill resumed>)             = 0
+51270 tgkill(51265, 51265, SIGURG)      = 0
+51265 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51270 tgkill(51265, 51267, SIGURG)      = 0
+51267 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51270 tgkill(51265, 51267, SIGURG)      = 0
+51267 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51265 tgkill(51265, 51267, SIGURG)      = 0
+51267 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51265 tgkill(51265, 51268, SIGURG)      = 0
+51268 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51265 tgkill(51265, 51267, SIGURG)      = 0
+51267 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51265, si_uid=1000} ---
+51268 exit_group(0)                     = ?

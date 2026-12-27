@@ -9,13 +9,17 @@ type label struct {
 	dead, otherwise bool
 }
 
+func checkHeapCode(v int64, at int) {
+	if v < 0 && (v < -23 || v > -12) {
+		malformed(at, "unknown heap type %d", v)
+	}
+}
+
 func (m *Module) null(ty int64, at int) Val {
 	if ty == int64(None) {
 		return None
 	}
-	if ty >= -10 && ty < 0 {
-		malformed(at, "unknown heap type %d", ty)
-	}
+	checkHeapCode(ty, at+1)
 	if ty < 0 {
 		unsupported(at, "abstract heap type %d", ty)
 	}
@@ -98,6 +102,8 @@ func (r *cursor) validate(m *Module, b *Body) {
 			var in, out []Val
 			switch Val(o.A) {
 			case Void:
+			case -8, -9:
+				malformed(begin, "packed block result type")
 			case I32, I64:
 				out = []Val{Val(o.A)}
 			default:

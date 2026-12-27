@@ -1,0 +1,25 @@
+55050 execve("/workspace/scratch/wasmgc/try7/bin/w", ["/workspace/scratch/wasmgc/try7/b"..., "L-I", "compare", "original.wasm", "original.plan"], 0x7ffe6c93b000 /* 5 vars */) = 0
+55050 clone(child_stack=0x33e2ac19e000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x33e2ac1bc090) = 55051
+55050 clone(child_stack=0x33e2ac1d8000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x33e2ac1bc890) = 55052
+55050 clone(child_stack=0x33e2ac1d4000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+55051 tgkill(55050, 55050, SIGURG <unfinished ...>
+55050 <... clone resumed>, tls=0x33e2ac1bd090) = 55053
+55051 <... tgkill resumed>)             = 0
+55050 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=55050, si_uid=1000} ---
+55052 clone(child_stack=0x33e2ac218000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x33e2ac200090) = 55054
+55054 clone(child_stack=0x33e2ac214000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x33e2ac280090) = 55055
+55051 tgkill(55050, 55050, SIGURG <unfinished ...>
+55050 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=55050, si_uid=1000} ---
+55051 <... tgkill resumed>)             = 0
+55051 tgkill(55050, 55050, SIGURG)      = 0
+55050 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=55050, si_uid=1000} ---
+55051 tgkill(55050, 55050, SIGURG <unfinished ...>
+55050 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=55050, si_uid=1000} ---
+55051 <... tgkill resumed>)             = 0
+55054 tgkill(55050, 55050, SIGURG)      = 0
+55050 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=55050, si_uid=1000} ---
+55054 tgkill(55050, 55050, SIGURG)      = 0
+55050 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=55050, si_uid=1000} ---
+55054 tgkill(55050, 55050, SIGURG)      = 0
+55050 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=55050, si_uid=1000} ---
+55050 exit_group(0)                     = ?

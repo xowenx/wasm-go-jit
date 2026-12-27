@@ -1,0 +1,6 @@
+51147 execve("/workspace/scratch/wasmgc/try6/bin/w", ["/workspace/scratch/wasmgc/try6/b"..., "L-I", "numeric", "numeric.wasm"], 0x7fff69af5618 /* 6 vars */) = 0
+51147 clone(child_stack=0x28dae345c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x28dae347a090) = 51148
+51147 clone(child_stack=0x28dae3498000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x28dae347a890) = 51149
+51147 clone(child_stack=0x28dae3494000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x28dae347b090) = 51150
+51149 clone(child_stack=0x28dae3518000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x28dae3500090) = 51151
+51147 exit_group(0)                     = ?

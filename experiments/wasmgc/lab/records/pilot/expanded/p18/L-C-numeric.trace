@@ -1,0 +1,10 @@
+51155 execve("/workspace/scratch/wasmgc/try6/bin/w", ["/workspace/scratch/wasmgc/try6/b"..., "L-C", "numeric", "numeric.wasm"], 0x7ffd48ba4b38 /* 6 vars */) = 0
+51155 clone(child_stack=0x814e3bbe000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x814e3bdc090) = 51156
+51156 tgkill(51155, 51155, SIGURG)      = 0
+51155 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51155, si_uid=1000} ---
+51156 tgkill(51155, 51155, SIGURG)      = 0
+51155 clone(child_stack=0x814e3bf8000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x814e3bdc890) = 51157
+51155 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51155, si_uid=1000} ---
+51155 clone(child_stack=0x814e3bf4000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x814e3bdd090) = 51158
+51157 clone(child_stack=0x814e3c18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x814e3c00090) = 51159
+51155 exit_group(0)                     = ?

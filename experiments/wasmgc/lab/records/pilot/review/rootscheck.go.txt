@@ -1,0 +1,45 @@
+package main
+import (
+ "context"
+ "fmt"
+ "runtime"
+ "weak"
+ "github.com/tetratelabs/wazero/api"
+ "lab.local/wasmgc/roots"
+)
+func count(w []weak.Pointer[roots.Object])int {
+ n:=0
+ for i:=range w {if w[i].Value()!=nil{n++}}
+ return n
+}
+func init(){commands["own"]=func(s *session,a []string){
+ var ws []weak.Pointer[roots.Object]
+ var active *activation
+ var cancel context.CancelFunc
+ window:=func()fields{
+  v:=[]int{count(ws)}
+  for range 2{runtime.GC();v=append(v,count(ws))}
+  return fields{"frame":active.frame.Count(),"globals":active.inst.data.Count(),"live":v,"adapterClosed":active.inst.closed}
+ }
+ s.probe=&monitor{observe:func(x *roots.Object){ws=append(ws,weak.Make(x))},finish:func(c *activation,err error){active=c;if err!=nil{s.row["exit"]=window()}}}
+ s.phase=func(ctx context.Context,m api.Module,n uint32){
+  active=ctx.Value(activationKey{}).(*activation)
+  s.row[fmt.Sprintf("phase%d",n)]=window()
+  if n==1&&cancel!=nil{cancel()}
+ }
+ s.load(true)
+ g,e:=s.tryInstance("a");if e!=nil{s.row["error"]=e.Error();s.row["failure"]=window();return}
+ s.row["afterStart"]=window()
+ ctx:=g.ctx
+ if a[0]=="pre"||a[0]=="during"{
+  ctx,cancel=context.WithCancel(ctx)
+  if a[0]=="pre"{cancel()}
+ }
+ val,e:=g.call(ctx,g.function("test"))
+ if e!=nil{s.row["error"]=e.Error()}
+ s.row["val"]=val
+ s.row["runtimeClosed"]=g.m.IsClosed()
+ s.row["afterCall"]=window()
+ g.clear()
+ s.row["afterClear"]=window()
+}}

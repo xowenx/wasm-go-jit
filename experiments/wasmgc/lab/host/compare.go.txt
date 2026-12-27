@@ -41,7 +41,7 @@ func classify(err error) string {
 		return "unreachable"
 	case strings.Contains(s, "out of bounds"):
 		return "bounds"
-	case strings.Contains(s, "null reference"), strings.Contains(s, "null ref"), strings.Contains(s, "null dereference"):
+	case strings.Contains(s, "dereferencing a null pointer"), strings.Contains(s, "null reference"), strings.Contains(s, "null ref"), strings.Contains(s, "null dereference"):
 		return "null"
 	}
 	return "other"

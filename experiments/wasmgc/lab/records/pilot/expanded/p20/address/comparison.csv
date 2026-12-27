@@ -1,0 +1,5 @@
+cap_gib,trace,status,completed,attempted,instance,error,reservations,enomem
+24,0,FAIL,1674,1675,0,cannot allocate memory,,
+32,0,PASS,1742,1742,1,,,
+24,1,FAIL,1674,1675,0,cannot allocate memory,3,1
+32,1,PASS,1742,1742,1,,3,0

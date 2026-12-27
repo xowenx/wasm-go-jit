@@ -2,6 +2,7 @@
 
 import csv
 import hashlib
+from functools import partial
 import importlib.util
 import json
 import os
@@ -70,10 +71,10 @@ def fixtures(work):
     return out
 
 
-def limits():
-    # Separate hard virtual-address limit. QBE may reserve a 4 GiB address
+def limits(as_gib):
+    # Separate hard virtual-address limit. QBE may reserve 8 GiB + one page of address
     # range for each Wasm memory. The RSS ceiling is checked by the parent.
-    resource.setrlimit(resource.RLIMIT_AS, (24 << 30, 24 << 30))
+    resource.setrlimit(resource.RLIMIT_AS, (as_gib << 30, as_gib << 30))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
 
@@ -89,6 +90,8 @@ def run(
     timeout=12,
     bench=False,
     mem_mb=512,
+    as_gib=24,
+    memory_trace=False,
 ):
     binary = MODE[mode]
     if diagnostic and binary == "j":
@@ -107,7 +110,7 @@ def run(
             "-f",
             "-qq",
             "-e",
-            "trace=%process",
+            "trace=%process,mmap,munmap" if memory_trace else "trace=%process",
             "-o",
             str(trace),
             *command,
@@ -121,6 +124,9 @@ def run(
         "P": procs,
         "input_sha256": sha(guest.read_bytes()),
         "diagnostic": diagnostic,
+        "address_gib": None if bench else as_gib,
+        "rss_mib": None if bench or trace else mem_mb,
+        "timeout_s": timeout,
     }
     start = time.monotonic()
     wall = time.time_ns()
@@ -130,7 +136,7 @@ def run(
         env=env,
         stdout=sp.PIPE,
         stderr=sp.PIPE,
-        preexec_fn=None if bench else limits,
+        preexec_fn=None if bench else partial(limits,as_gib),
         start_new_session=True,
     )
     stop = None

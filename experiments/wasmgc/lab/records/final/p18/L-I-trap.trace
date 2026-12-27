@@ -1,0 +1,6 @@
+54264 execve("/workspace/scratch/wasmgc/try7/bin/w", ["/workspace/scratch/wasmgc/try7/b"..., "L-I", "contracts", "trap.wasm", "start"], 0x7ffe731ae1a0 /* 6 vars */) = 0
+54264 clone(child_stack=0x38ae33110000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x38ae3312e090) = 54265
+54264 clone(child_stack=0x38ae3314a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x38ae3312e890) = 54266
+54264 clone(child_stack=0x38ae33146000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x38ae3312f090) = 54267
+54266 clone(child_stack=0x38ae33198000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x38ae33180090) = 54268
+54264 exit_group(0)                     = ?

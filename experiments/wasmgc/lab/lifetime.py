@@ -3,7 +3,7 @@
 from control import append, read, run, write_rows
 from products import LOWER, shared, facts
 
-def plan():
+def plan(extended=True):
     for mode, size in zip(LOWER, (1_600_000, 5_000_000, 80_000_000),strict=True):
         for name in ("nodes","explicit"):
             yield mode,"lifetime",name,["normal"]
@@ -15,9 +15,21 @@ def plan():
         yield mode,"cancelroot","nodes",[]
         for _ in range(3):
             yield mode,"drop","spin",[size]
+        if extended:
+            for name,kind in (("dirty","dirty"),("owned","global"),("owned","pre"),("slot","sole"),
+                              ("branch","sole"),("paddedsize","memory"),("paddedgrow","memory"),("startphase","startup")):
+                yield mode,"edge",name,[kind]
+            for name in ("startphase","nodes"):
+                yield mode,"absent",name,[]
 
 def validate(r):
     g=r["raw"]
+    if r["action"]=="absent":
+        assert g["rejection"]=="missing env.phase receiver" and g["callbacks_before_start"]==0
+        return "", "rejected before registration"
+    if r["action"]=="edge" and r["args"]==["memory"]:
+        assert g["value"]==1
+        return "", "memory index zero recoded"
     totals=g["root_summary"]["counts"]
     assert totals["After"]==0 and totals["Closed"]>=1
     action=r["action"]
@@ -76,19 +88,38 @@ def validate(r):
         assert min(g["active"])==1
         obs.extend([w["alive_at_3"],w["weak"][-1],g["after"][-1]])
         if not w["inside"]:flag="no in-call GC window"
+    elif action=="edge":
+        kind=r["args"][0]
+        if kind=="dirty":
+            assert g["at_error"]=={"roots":1,"globals":1} and "unreachable" in g["start_error"]
+        elif kind=="pre":
+            assert g["closed_on_return"] and g["globals_on_return"]==0 and "cancel" in g["error_on_cancel"]
+        elif kind=="sole":
+            assert [(q["id"],q["roots"],q["globals"]) for q in g["events"]]==[(1,1,0),(2,0,0)]
+            assert min(g["events"][0]["weak"])==1
+            obs.append(g["events"][1]["weak"][-1])
+        elif kind=="global":
+            assert g["while_open"][-1]>=1
+            obs.append(g["while_open"][-1]-1)
+        elif kind=="startup":
+            assert g["events"][0]["id"]==1
+        else: raise ValueError(kind)
+        obs.append(g["after"][-1])
     else: raise ValueError(action)
     evidence=("unconfirmed" if any(obs) or flag=="no in-call GC window" else "observed") if obs else ""
     return evidence,flag
 
-def summarize(out, products):
+def summarize(out, products, extended=True):
     results=[]
-    for item,r in zip(plan(),read(out / "events.jsonl"),strict=True):
+    for item,r in zip(plan(extended),read(out / "events.jsonl"),strict=True):
         mode,action,name,args=item
         assert (r["mode"],r["action"],r["case"],r["args"])==item
         g=r["raw"]
         evidence,flag="",""
         if g["status"]=="PASS":
-            shared(r,products)
+            if r["action"]=="absent":
+                assert g["output_sha256"]==products[name]["OutputSHA"] and g["shared"]
+            else: shared(r,products)
             evidence,flag=validate(r)
         counts=g.get("root_summary",{}).get("counts",{})
         results.append(dict(mode=mode, action=action, source=name, arg=args[0] if args else "",status=g["status"],

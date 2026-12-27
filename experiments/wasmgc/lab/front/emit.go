@@ -167,6 +167,10 @@ func (e *encoder) body(b *Body) (buffer, []Span) {
 				w.b(byte(op.Code))
 				w.s(int64(e.Types[k]))
 			}
+		case 0x3f, 0x40:
+			// One supported memory. Emit the MVP reserved zero byte even
+			// for legal, non-minimal LEB spellings of memory index zero.
+			w.imm(byte(op.Code), 0)
 		case 0x10:
 			w.imm(0x10, e.Functions[k])
 		case 0x0f:

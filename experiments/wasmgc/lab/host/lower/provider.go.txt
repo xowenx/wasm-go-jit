@@ -50,6 +50,12 @@ func (i *instance) activation() *activation {
 
 func init() { register = provide }
 func provide(s *session, p *front.Product, bs []front.Binding) {
+	for _, b := range bs {
+		if b.Module == "env" && s.phase == nil {
+			s.row["callbacks_before_start"] = s.callbacks
+			panic("missing env.phase receiver")
+		}
+	}
 	mon, _ := s.probe.(*monitor)
 	if mon == nil {
 		mon = &monitor{}
@@ -62,6 +68,7 @@ func provide(s *session, p *front.Product, bs []front.Binding) {
 	s.prepare = func(name string) (context.Context, func(*guest, error)) {
 		inst := &instance{data: roots.New(&p.Manifest), name: name}
 		outer := inst.activation()
+		var dispose func()
 		open := func(a *activation) func(error) {
 			if a.active || a.frame.Count() != 0 || inst.closed {
 				panic("frame is not idle")
@@ -99,6 +106,11 @@ func provide(s *session, p *front.Product, bs []front.Binding) {
 				}
 				a.active = false
 				inst.depth--
+				if inst.depth == 0 && inst.owner != nil && inst.owner.IsClosed() {
+					// A canceled call can close the guest before explicit
+					// Close removes the name from the backend registry.
+					dispose()
+				}
 				if err == nil && before != 0 {
 					panic("unreleased handle on normal return")
 				}
@@ -106,7 +118,7 @@ func provide(s *session, p *front.Product, bs []front.Binding) {
 		}
 		ctx := context.WithValue(s.ctx, activationKey{}, outer)
 		done := open(outer) // active before the Wasm start function
-		dispose := func() {
+		dispose = func() {
 			if inst.depth != 0 {
 				panic("close with active frames")
 			}

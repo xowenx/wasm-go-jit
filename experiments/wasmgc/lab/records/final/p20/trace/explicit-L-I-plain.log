@@ -1,0 +1,14 @@
+55165 execve("/workspace/scratch/wasmgc/try7/bin/w", ["/workspace/scratch/wasmgc/try7/b"..., "L-I", "compare", "explicit.wasm", "explicit.plan"], 0x7ffed3cdc810 /* 5 vars */) = 0
+55165 clone(child_stack=0x320f20f36000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x320f20f54090) = 55166
+55165 clone(child_stack=0x320f20f70000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+55166 tgkill(55165, 55165, SIGURG)      = 0
+55165 <... clone resumed>, tls=0x320f20f54890) = 55167
+55165 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=55165, si_uid=1000} ---
+55167 clone(child_stack=0x320f20f6c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+55165 clone(child_stack=0x320f20f80000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+55167 <... clone resumed>, tls=0x320f20f80090) = 55168
+55165 <... clone resumed>, tls=0x320f20f55090) = 55169
+55166 tgkill(55165, 55165, SIGURG <unfinished ...>
+55165 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=55165, si_uid=1000} ---
+55166 <... tgkill resumed>)             = 0
+55165 exit_group(0)                     = ?

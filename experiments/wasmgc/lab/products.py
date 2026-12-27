@@ -6,9 +6,10 @@ import subprocess as sp
 from pathlib import Path
 
 from control import GC, ROOT, append, read, run, sha, trace_check, write_rows
-from parse import CORE
+from parse import CORE, EDGES
 
 CASES = [*CORE, "constant", "length", "renumber"]
+EMITTED = CASES + EDGES
 LOWER = GC[3:]
 
 
@@ -18,9 +19,9 @@ def emit(work, out):
     binary.parent.mkdir(parents=True, exist_ok=True)
     sp.run(["go", "build", "-trimpath", "-o", binary, "./cmd/products"], cwd=ROOT, check=True)
     with (out / "emit.log").open("wb") as f:
-        sp.run([binary, work / "inputs", work / "products", *CASES], stdout=f, stderr=sp.STDOUT, check=True)
+        sp.run([binary, work / "inputs", work / "products", *EMITTED], stdout=f, stderr=sp.STDOUT, check=True)
     shutil.copytree(work / "products", out / "products")
-    data = [out / "products" / (k+".wasm") for k in CASES]
+    data = [out / "products" / (k+".wasm") for k in EMITTED]
     with (out / "v8.jsonl").open("wb") as f:
         sp.run(["node", ROOT / "fixtures/validate.mjs", *data], stdout=f, check=True, timeout=20)
 
@@ -28,14 +29,14 @@ def emit(work, out):
 def facts(out):
     v8 = list(read(out / "v8.jsonl"))
     products = {}
-    for k, row in zip(CASES, v8, strict=True):
+    for k, row in zip(EMITTED, v8, strict=True):
         f = out / "products" / (k + ".wasm")
         info = json.loads(f.with_suffix(".json").read_bytes())
         assert row["file"]==f.name and row["ok"] and not row["error"], row
         assert sha(f.read_bytes()) == info["OutputSHA"]
         assert info["Manifest"]["Version"] == "wasmgc-lab/1"
         assert sha(json.dumps(info["Manifest"],separators=(",",":")).encode()) == info["ManifestSHA"]
-        if k not in CORE:
+        if k not in CORE + EDGES:
             assert sha(f.with_suffix(".source").read_bytes()) == info["InputSHA"]
         assert all(0<=i['StartPC']<i['EndPC']<=f.stat().st_size and i["Source"]<i["End"] for i in info["Positions"])
         products[k]=info
@@ -53,7 +54,7 @@ def shared(rec, products, semantic=True):
 def plan():
     for mode in LOWER:
         yield mode,"numeric","numeric",[]
-    for name in CASES:
+    for name in EMITTED:
         args = []
         if name in ("original","trap","length","constant","renumber"):
             args=["start"]

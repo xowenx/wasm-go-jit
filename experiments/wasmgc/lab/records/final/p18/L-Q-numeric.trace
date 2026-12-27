@@ -1,0 +1,17 @@
+54229 execve("/workspace/scratch/wasmgc/try7/bin/q", ["/workspace/scratch/wasmgc/try7/b"..., "L-Q", "numeric", "numeric.wasm"], 0x7ffd18f70768 /* 6 vars */) = 0
+54229 clone(child_stack=0x2e6702940000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2e670295e090) = 54230
+54229 clone(child_stack=0x2e670297a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2e670295e890) = 54231
+54230 tgkill(54229, 54229, SIGURG)      = 0
+54229 clone(child_stack=0x2e6702976000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2e670295f090) = 54232
+54229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=54229, si_uid=1000} ---
+54231 clone(child_stack=0x2e67029a0000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2e6702988090) = 54233
+54231 clone(child_stack=0x2e670299c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2e670295f890) = 54234
+54230 tgkill(54229, 54229, SIGURG)      = 0
+54229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=54229, si_uid=1000} ---
+54230 tgkill(54229, 54229, SIGURG <unfinished ...>
+54229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=54229, si_uid=1000} ---
+54230 <... tgkill resumed>)             = 0
+54230 tgkill(54229, 54229, SIGURG)      = 0
+54229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=54229, si_uid=1000} ---
+54229 --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_ACCERR, si_addr=0x7fd6c29c0000} ---
+54229 exit_group(0)                     = ?
