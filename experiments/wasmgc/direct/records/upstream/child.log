@@ -1,0 +1,3 @@
+=== RUN   TestJITReferencesUnderCollection
+--- PASS: TestJITReferencesUnderCollection (0.28s)
+PASS

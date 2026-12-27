@@ -1,0 +1,88 @@
+package engine
+
+import (
+	"maps"
+	"sync"
+
+	wjit "github.com/go-quickjs/go-quickjs/wasm/internal/jit"
+)
+
+// P15Count is keyed by the function index dispatched from Go. A nested
+// native-to-native call in a level is not a second Go dispatch.
+type P15Count struct {
+	Dispatch, Interpreter, Native, OSR, DroppedBefore, Resumed int
+	OptNative, OptResumed                                      int
+	Return, Trap, Poll, TierUp, Alloc, Op, Instr, Other        int
+}
+
+var p15Mu sync.Mutex
+var p15Counts = map[uint32]P15Count{}
+
+func P15Trace() map[uint32]P15Count {
+	p15Mu.Lock()
+	defer p15Mu.Unlock()
+	return maps.Clone(p15Counts)
+}
+
+func p15Dispatch(id uint32) {
+	p15Mu.Lock()
+	n := p15Counts[id]
+	n.Dispatch++
+	p15Counts[id] = n
+	p15Mu.Unlock()
+}
+
+func p15Interpret(id uint32) {
+	p15Mu.Lock()
+	n := p15Counts[id]
+	n.Interpreter++
+	p15Counts[id] = n
+	p15Mu.Unlock()
+}
+
+func p15Lost(id uint32) {
+	p15Mu.Lock()
+	n := p15Counts[id]
+	n.DroppedBefore++
+	p15Counts[id] = n
+	p15Mu.Unlock()
+}
+
+func p15Hit(id uint32, first, osr, opt bool, ctx *wjit.Ctx) {
+	p15Mu.Lock()
+	n := p15Counts[id]
+	switch {
+	case !first:
+		n.Resumed++
+		if opt {
+			n.OptResumed++
+		}
+	case osr:
+		n.OSR++
+	default:
+		n.Native++
+		if opt {
+			n.OptNative++
+		}
+	}
+	switch ctx.Exit {
+	case wjit.ExitReturn:
+		n.Return++
+	case wjit.ExitTrap:
+		n.Trap++
+	case wjit.ExitPoll:
+		n.Poll++
+	case wjit.ExitTierUp:
+		n.TierUp++
+	case wjit.ExitAlloc:
+		n.Alloc++
+	case wjit.ExitOp:
+		n.Op++
+	case wjit.ExitInstr:
+		n.Instr++
+	default:
+		n.Other++
+	}
+	p15Counts[id] = n
+	p15Mu.Unlock()
+}

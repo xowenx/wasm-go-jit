@@ -1,0 +1,146 @@
+41227 execve("/workspace/scratch/wasmgc/jit/tmp/p15-j-9qtp6ugq/diagnostic", ["/workspace/scratch/wasmgc/jit/tmp/p15-j-9qtp6ugq/diagnostic", "-mode", "J-C", "-suite", "nodes", "-wasm", "/workspace/wasmgc/experiments/shadow-stack/nodes.wasm"], 0x7ffd711fe4a0 /* 2 vars */) = 0
+41227 clone(child_stack=0x216ce45c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x216ce478090) = 41228
+41227 clone(child_stack=0x216ce498000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x216ce478890) = 41229
+41227 clone(child_stack=0x216ce494000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x216ce479090) = 41230
+41229 clone(child_stack=0x216ce4b8000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x216ce4a0090) = 41231
+41230 tgkill(41227, 41227, SIGURG <unfinished ...>
+41227 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 <... tgkill resumed>)             = 0
+41229 tgkill(41227, 41231, SIGURG)      = 0
+41231 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41231 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41231 tgkill(41227, 41230, SIGURG)      = 0
+41231 tgkill(41227, 41227, SIGURG)      = 0
+41227 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 tgkill(41227, 41227, SIGURG)      = 0
+41227 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41231 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41231 clone(child_stack=0x216ce5d2000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x216ce4a1090) = 41232
+41231 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41232 tgkill(41227, 41231, SIGURG)      = 0
+41231 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41228 tgkill(41227, 41229, SIGURG <unfinished ...>
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41228 <... tgkill resumed>)             = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 tgkill(41227, 41232, SIGURG)      = 0
+41232 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41228 tgkill(41227, 41229, SIGURG <unfinished ...>
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41228 <... tgkill resumed>)             = 0
+41228 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41228 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41232 tgkill(41227, 41227, SIGURG)      = 0
+41227 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41227 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41227 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41227 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41227 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41227, SIGURG)      = 0
+41227 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41232 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 tgkill(41227, 41232, SIGURG)      = 0
+41232 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 tgkill(41227, 41227, SIGURG)      = 0
+41227 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41230 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41232 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41227 tgkill(41227, 41229, SIGURG)      = 0
+41229 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41227, SIGURG)      = 0
+41227 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41230, SIGURG)      = 0
+41230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41232 tgkill(41227, 41227, SIGURG)      = 0
+41227 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41229 tgkill(41227, 41227, SIGURG)      = 0
+41227 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=41227, si_uid=1000} ---
+41232 exit_group(0)                     = ?

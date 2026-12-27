@@ -1,0 +1,43 @@
+package wasm
+
+import (
+	"github.com/go-quickjs/go-quickjs/wasm/api"
+	"github.com/go-quickjs/go-quickjs/wasm/internal/engine"
+)
+
+func P15Inspect(m api.Module) engine.P15Graph {
+	return engine.P15Globals(m.(*moduleInstance).inst)
+}
+
+type P15Meter struct {
+	Last        engine.P15Charge
+	Used        int64
+	Counts      uint64
+	Limit, Held int64
+	JIT         engine.JITMemory
+	Native      []uint32
+}
+
+func P15Budget(m api.Module) P15Meter {
+	mi := m.(*moduleInstance)
+	ret := P15Meter{Last: engine.P15LastCharge()}
+	ret.Used, ret.Counts = engine.P15Meter(mi.r.budget)
+	if b := mi.r.jitBudget; b != nil {
+		ret.Limit, ret.Held = b.Limit(), b.Held()
+		ret.JIT = mi.inst.Code.JITMemory()
+		ret.Native = engine.P15Resident(mi.inst.Code)
+	}
+	return ret
+}
+
+// Body offsets include the locals vector. A wrong model expectation has
+// no faulting opcode in the engine and must not be labelled with one.
+func P15Bodies(mod CompiledModule) map[uint32]uint32 {
+	r := map[uint32]uint32{}
+	for i, fn := range mod.(*compiledModule).code.m.Functions {
+		if !fn.Imported {
+			r[uint32(i)] = fn.Code.Offset
+		}
+	}
+	return r
+}

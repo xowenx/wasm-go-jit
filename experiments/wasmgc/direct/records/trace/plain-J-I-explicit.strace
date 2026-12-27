@@ -1,0 +1,14 @@
+40567 execve("/workspace/scratch/wasmgc/jit/tmp/p15-j-9qtp6ugq/plain", ["/workspace/scratch/wasmgc/jit/tmp/p15-j-9qtp6ugq/plain", "-mode", "J-I", "-suite", "nodes", "-wasm", "/workspace/scratch/wasmgc/jit/tmp/p15-j-9qtp6ugq/explicit-rec.wasm"], 0x7fffcf63c110 /* 2 vars */) = 0
+40567 clone(child_stack=0x7b040d9e000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x7b040dba090) = 40568
+40567 clone(child_stack=0x7b040dd6000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x7b040dba890) = 40569
+40567 clone(child_stack=0x7b040dd2000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x7b040dbb090) = 40570
+40569 clone(child_stack=0x7b040e18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x7b040e00090) = 40571
+40567 clone(child_stack=0x7b040e14000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x7b040dbb890) = 40572
+40568 tgkill(40567, 40567, SIGURG <unfinished ...>
+40567 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=40567, si_uid=1000} ---
+40568 <... tgkill resumed>)             = 0
+40568 tgkill(40567, 40567, SIGURG)      = 0
+40567 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=40567, si_uid=1000} ---
+40568 tgkill(40567, 40567, SIGURG)      = 0
+40567 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=40567, si_uid=1000} ---
+40567 exit_group(0)                     = ?

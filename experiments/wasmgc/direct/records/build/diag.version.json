@@ -1,0 +1,73 @@
+{
+	"GoVersion": "go1.27.5",
+	"Path": "github.com/go-quickjs/go-quickjs/wasm/p15probe",
+	"Main": {
+		"Path": "github.com/go-quickjs/go-quickjs/wasm/p15probe",
+		"Version": "(devel)"
+	},
+	"Deps": [
+		{
+			"Path": "github.com/go-quickjs/go-quickjs",
+			"Version": "v0.49.4-0.20261226130247-2bbdfa8fe13f",
+			"Replace": {
+				"Path": "/workspace/scratch/wasmgc/jit/tmp/p15-j-9qtp6ugq/diag/quick",
+				"Version": "(devel)"
+			}
+		},
+		{
+			"Path": "golang.org/x/sys",
+			"Version": "v0.41.0",
+			"Sum": "h1:Ivj+2Cp/ylzLiEU89QhWblYnOE9zerudt9Ftecq2C6k="
+		}
+	],
+	"Settings": [
+		{
+			"Key": "-buildmode",
+			"Value": "exe"
+		},
+		{
+			"Key": "-compiler",
+			"Value": "gc"
+		},
+		{
+			"Key": "-tags",
+			"Value": "quickjs_jit,p15trace"
+		},
+		{
+			"Key": "-trimpath",
+			"Value": "true"
+		},
+		{
+			"Key": "CGO_ENABLED",
+			"Value": "0"
+		},
+		{
+			"Key": "GOARCH",
+			"Value": "amd64"
+		},
+		{
+			"Key": "GOOS",
+			"Value": "linux"
+		},
+		{
+			"Key": "GOAMD64",
+			"Value": "v1"
+		},
+		{
+			"Key": "vcs",
+			"Value": "git"
+		},
+		{
+			"Key": "vcs.revision",
+			"Value": "c6b37f2f522b80229c794a0179078caa207d3ad0dc48ba39d78d381af9c43f6f"
+		},
+		{
+			"Key": "vcs.time",
+			"Value": "2026-12-27T07:24:21Z"
+		},
+		{
+			"Key": "vcs.modified",
+			"Value": "true"
+		}
+	]
+}
