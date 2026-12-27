@@ -1,57 +1,99 @@
-# WasmGC 需要把 Go 编译器嵌入宿主吗？
+# P15–P21 · WasmGC 引用管理与执行后端的对照实验
 
-**运行 WasmGC 可以独立于动态 Go 代码加载。** 本轮用 Go 构建一次宿主，运行时由指定的解释器直接处理 MoonBit 生成的 WasmGC 字节。两个模块各通过 1,602 次调用。环形引用试验还暴露了一个解码缺口和一处 trap 后的延迟清理。建议先验证复用现有 Wasm 后端的成本，把原生 Go 栈作为独立研究方向。
+**先用现有的 322 B 普通 Wasm 模块接通三个后端，再实现共享的 WasmGC lowering。** 本轮要回答两个问题。Go 显式保存引用时，能否正确管理对象和失败路径？在同一份降级产物上，Wazevo 或 QBE 的执行收益能否覆盖首次编译、跨边界调用与代码常驻成本？
 
-[复跑与原始输出](interpreter/README.md) · [Agent 任务书](AGENT_PROMPT.md) · [P8–P14 证据](../loader/next/README.md) · [早期 shadow stack](../shadow-stack/README.md)
+[可直接交给 agent 的任务书](AGENT_PROMPT.md) · [P15-I 复跑与输出](interpreter/README.md) · [P14 真实输入](../loader/next/README.md) · [原生 Go 加载实验](../loader/REPORT.md)
 
-## 把三个问题分开
+截至 2026-12-27 UTC，P15-I 已运行。P16–P21 是后续计划。下文关于 modernc 的判断来自固定版本源码，尚未在本仓库运行 L-Q。
 
-1. **WasmGC 要求什么？** 模块能观察到类型、引用身份、别名、可空性、字段读写和 trap 等语义。[Core 规范的 Store](https://github.com/WebAssembly/spec/blob/7296ef2a49f97948933a429d754ef3beb4a132ac/document/core/exec/runtime.rst#L82-L109) 把不可观察的回收策略留给实现。可使用宿主 GC，也可单独维护 guest heap。若有环，单纯引用计数还需另行处理环。
-2. **Go GC 怎样看见对象？** 对象之间用 Go 指针连接，活的 guest 引用必须经 Go 能扫描的根保活。Go GC 不会追踪普通整数中的地址。解释器可用带类型的槽或根表，JIT 可用显式根帧，引用写入可通过普通 Go helper 获得写屏障。生命周期、异常清理和调度仍由引擎负责。
-3. **为什么还研究 Go 编译器？** 若目标包括真实 Go 栈帧、Go ABI、栈图、逃逸分析和 Go 自身的抢占路径，复用工具链有独立价值。它也带来版本绑定、代码注册、常驻元数据和发布同步问题。[P8–P13](../loader/next/README.md) 测到的局部收益不能推导出真实 MoonBit 模块的端到端收益。
+## 对照组与证据边界
 
-这里的“无 Go 编译器”限定在 **宿主执行 guest 时不调用或内嵌 `cmd/compile`**。构建 Go 宿主仍使用 `go build`。解释器的 `CompileModule` 可以校验和准备内部指令。换用已有 Wasm JIT 后，同样可在运行时生成机器码。
-
-| 路线 | 参考与现状 | 仍需承担的工作 |
+| 组别 | 引擎实际接收的输入 | 作用 |
 | --- | --- | --- |
-| I · Go 解释器与 Go 堆 | [P15-I 已运行](interpreter/README.md)。[该 fork 的 struct 和 array](https://github.com/achille-roussel/wazero/blob/d50c79c09032f4d1f456ec8f70eba652c115a17e/internal/wasm/gc_heap.go#L5-L85) 使用 Go 对象和 `[]any` | 维护活根、处理 trap 和类型系统，测解释分派成本 |
-| L · WasmGC 降级为普通 Wasm 与 Go helper | [早期实现](../shadow-stack/lower.py) 只支持某个二节点样例。下一步让同一份降级产物交给 wazero interpreter 和 Wazevo | 有类型的前端、引用槽、索引重写、helper 调用次数以及清理路径 |
-| J · 直接支持 WasmGC 的 JIT | [go-quickjs 引用槽和写屏障](https://github.com/go-quickjs/go-quickjs/blob/2bbdfa8fe13f3dbfcb69ee0fd525e337501bf454/wasm/internal/jit/refs.go#L10-L19) 与 [GC helper](https://github.com/go-quickjs/go-quickjs/blob/2bbdfa8fe13f3dbfcb69ee0fd525e337501bf454/wasm/internal/engine/jit_gc.go#L14-L35) 提供现成对照，P14 已实测 | 机器码的根发布、屏障、抢占与平台支持。优先复用现有实现 |
-| G · 生成原生 Go 帧 | [P7](../loader/REPORT.md) 验证了 A/B/C 的进程内编译加载。[P14](../loader/next/artifacts/p14/frontend.log) 中现有前端拒绝真实模块 | 同一语义前端、版本专用的编译加载、注册预算、并发安全 |
-| 独立 guest heap 或现成外部引擎 | 自建 tracing collector 可让 guest 使用独立对象图。V8 可作跨实现语义对照 | 宿主跨堆持有、循环、回收时机和资源上限。V8 对照不构成纯 Go 部署证据 |
+| I | 原始 WasmGC → [P15-I 解释器](interpreter/go.mod) | 直接消费 WasmGC 的功能和端到端成本基线 |
+| L-I | 普通 Wasm → wazero interpreter | 在降级路径中保留解释执行 |
+| L-C | 与 L-I 逐字节相同 → Wazevo | 与 L-I 比较同一 wazero 版本下的执行模式 |
+| L-Q | 与 L-I 逐字节相同 → `modernc.org/jit/wasm` → QBE | 与 L-C 比较两套现成 runtime 的编译、调度及代码驻留 |
+| G | 原始 WasmGC → Go 编译器 IR → `cmd/compile` → 内存加载 | 独立研究动态 Go 帧直接持有指针、逃逸分析与无轮询抢占 |
 
-**建议先做 I 与 L 的对照。** I 直接消费原件。L 在有类型的前端验证后，保留普通 Wasm 的整数、控制流与内存操作，仅把引用操作改写为槽操作和 host calls，复用现有后端。L-I 与 L-C 分别显式选择解释器和 Wazevo，使用同一份降级产物。这样能分别回答“这段代码需要 JIT 吗”和“为引用操作跨边界付出了多少”。[该 GC fork 的优化编译器](https://github.com/achille-roussel/wazero/blob/d50c79c09032f4d1f456ec8f70eba652c115a17e/internal/engine/wazevo/engine.go#L145-L156) 会拒绝含 struct 或 array 的原始模块。L-C 通过也不能宣称 Wazevo 已原生实现 WasmGC。
+三个 L 组共用一份前端、helper ABI、Go 对象实现和用例。JIT 只处理数值和受检句柄。Go 端用有类型的根槽与指针字段保活对象，由普通 Go 赋值触发所需写屏障。`go build` 构建宿主，I 和 L 运行 guest 时不内嵌或调用 `cmd/compile`，不用 CGO、Go plugin 或外部编译链接进程。
 
-## P15–P21 实验和验收
+[Wasm 规范](https://github.com/WebAssembly/spec/blob/7296ef2a49f97948933a429d754ef3beb4a132ac/document/core/exec/runtime.rst#L82-L109) 允许实现自行选择回收策略。L 的成功标准是引用语义、可达性和异常清理。它无法替代 [P3](../loader/REPORT.md) 的动态栈帧唯一强根或 [P8](../loader/next/README.md) 的无轮询抢占证据。I 与 L-I 的差值还包含引擎版本、对象表示等因素。L-C 与 L-Q 的差值也包含 runtime 和 host bridge 的成本。单独测量 lowering 和 helper 调用，避免将总差值归给单个环节。
 
-以下为研究顺序。只有 P15-I 的结果已计入本轮。每项分别记录已通过、明确拒绝、失败或未测，保留最小复现。
+### 为什么先接现成的 QBE runtime
 
-| 编号 | 要回答的问题 | 交付与验收 |
-| --- | --- | --- |
-| P15-I | 不在运行时使用 Go 编译器，能否直接执行真实输入？ | 已交付[可执行基线](interpreter/)。包括按实例观测、活环与无根环、异常路径和进程追踪。隐式递归类型仍被此版本拒绝 |
-| P16 | 跨引擎比较时哪些状态属于实例？ | 固定输入、调用、trap 分类和快照格式。区分 runtime、compiled module、instance 与 call。两个实例共享只读代码，状态、预算和根帧分别持有。测试 start 期间调用、初始化失败、关闭重建和跨实例误用 |
-| P17 | 能否从真实二进制得到有类型的模块？ | 复用合适的解码校验器，输出带原始偏移的类型、索引和控制栈。覆盖 P14 两个模块与 nodes 的两种编码。用自引用、非法前向引用、截断、错误段序和分支类型不匹配区分合法与非法输入 |
-| P18 | 能否让现有后端继续处理整数和控制流？ | 保留类型化 loop、block 参数、分支栈、i32 环绕和 start。重写导入造成的函数索引变化，覆盖 call、export、start 等实际位置。生成普通 Wasm 后再校验。先以独立的数值样例运行两后端，完整 P14 需等 P19 |
-| P19 | Go GC 能否在无动态 Go 栈图时精确保活并释放？ | Go 堆上构造 struct、array 及真实指针边。Wasm 只持有受检的槽编号，0 代表 null。对 locals、操作数、globals、跨调用临时根和失败清理写出所有权规则。用循环、别名、失效槽和强制 GC 验证 |
-| P20 | 两种执行路径的可观察行为是否相同？ | 从原始输入开始，L-I、L-C 与独立模型、V8 交叉比对。逐条报告首个差异、状态、trap 类别、源偏移与后续可用性。原始 nodes 编码在 I 上的拒绝保留为兼容性差异 |
-| P21 | 何时值得启用编译或原生 Go 帧？ | 语义通过后再做分段和端到端计时。对照 I、L-I、L-C 与可复现的 J。G 仅在同一前端与同一输入通过后加入。交付原始 CSV、分析脚本、环境与建议，支持保留解释器的结论 |
+| 一手证据 | 对实验的影响 |
+| --- | --- |
+| [jit/wasm 解码器](https://gitlab.com/cznic/jit/-/blob/ba35f51739f5b12e462ed8e5950e118d1fa30435/wasm/internal/module/decode.go#L208-222) 只接受 `0x60` 函数类型。两份 P14 模块的首个类型是 `0x5e` 数组 | 原件直送作为诊断对照。L-Q 跑普通 Wasm，单独记录原件的拒绝。暂不写 QBE IR 生成器 |
+| [jit/qbe 的 ABI0 契约](https://gitlab.com/cznic/jit/-/blob/da6d29e9650fbd3ea67deb444059d5118811a8bc/qbe/api.go#L132-166) 限制普通参数和结果中的 Go 指针。[底层 loader](https://gitlab.com/cznic/jit/-/blob/da6d29e9650fbd3ea67deb444059d5118811a8bc/qbe/internal/loader/stackmap.go#L14-25) 可以接收显式位图，[默认前端](https://gitlab.com/cznic/jit/-/blob/da6d29e9650fbd3ea67deb444059d5118811a8bc/qbe/internal/frontend/frontend.go#L141-159) 为 TLS 提供参数位图 | `NO_LOCAL_POINTERS` 描述默认局部槽。把对象指针留在 Go 端，避免依赖后端自动推导 guest 指针活跃区间 |
+| [注册代码标记为汇编](https://gitlab.com/cznic/jit/-/blob/da6d29e9650fbd3ea67deb444059d5118811a8bc/qbe/RUNTIME_CONTRACT.md#L178-208)，jit/wasm 在循环里插入 poll | 测量计算循环中的 GC、调度和取消，保留 poll 配置。进入 goroutine 栈不能单独证明异步抢占 |
+| [链接与卸载约束](https://gitlab.com/cznic/jit/-/blob/da6d29e9650fbd3ea67deb444059d5118811a8bc/qbe/DESIGN.md#L157-210) 和 [jit/wasm 的代码保留说明](https://gitlab.com/cznic/jit/-/blob/ba35f51739f5b12e462ed8e5950e118d1fa30435/wasm/README.md#L147-171) 明确已注册代码常驻进程 | 分开核算实例对象、编译工作区、机器码和注册元数据。`Close`、`Trim`、缓存淘汰均不能作为已卸载的证据 |
 
-### P16–P19 的易错点
+## P15-I · 保留现有基线
 
-- 基于 [442 B 和 472 B 原件及摘要](../loader/next/artifacts/p14/inputs.sha256)。原始模块类型段有 7 个条目，规范化 WAT 不能还原所有索引与控制流编码。处理 `data_count` 在 code 前的合法次序、空段、custom section、LEB 边界及索引越界。按二进制校验，不能按摘要、长度或导出名派发业务实现。
-- 先列出实际类型和操作码覆盖表。P14 的 start 创建 32 个 i32 元素的数组并放入结构体，由可变全局引用持有。`work` 是整数循环，跑通它不能验证别名和引用写入。`nodes` 在同一调用中改写引用并构造环，补足这个空白。
-- helper 必须能在 start 执行期间找到正确的实例。根表不能按一个全局的“当前实例”路由。若槽可复用，给出防过期和跨实例访问的机制。guest 可见的普通内存不能任意伪造或覆盖私有引用。对超出已验证子集的输入显式拒绝。
-- 逐个标注临时根的最后使用点。保存返回引用后再释放被调用者的根。无论正常返回、trap、取消或初始化失败均清理对应帧，同时保留仍可达的 globals。不能只在实例关闭时清一张永久持有所有对象的表。
-- 通过弱引用对照存活、脱根和回收。区分根表条目数、可达对象、Go heap 和 RSS。分别验证长循环中的调度与取消，host callback 中触发 GC 不能作为机器码循环内发生抢占的证明。
+[已有结果](interpreter/README.md) 覆盖两个 MoonBit 输入各 1,602 次双实例调用、两次 bounds trap 和关闭重建。该版本拒绝 `nodes.wasm` 的隐式单成员递归。显式 rec 版本的连续 512 次 trap 中，第 511 次根表有 1,022 项，第 512 次降至 2 项，随后一次正常返回后为 0。这是延迟保留的观察。根数无法给出字节上限。保留拒绝与延迟清理记录，新实现独立记分。
 
-### P20–P21 的对照口径
+## P16 · 先隔离后端与生命周期问题
 
-- 每个输入用两个独立实例重放 [P14 生成器](../loader/next/p14/cases.py) 的 1,602 条调用。147 次额度不足与 258 次参数错误是普通返回。另在派生模块用 32 和 −1 验证两次 bounds trap，检查后续读写、关闭重建和另一实例的 32 个槽。
-- 两种 nodes 编码均保留，核对六个 phase、返回 42、hash 和 trap 后恢复。再做 512 次连续 trap，报告逐次根数、峰值、是否在下一次分配或正常调用前释放，以及结束后的弱引用状态。L 应在每次失败出栈后回到调用前的根基线。增加改变常数、数组边界或类型编号的合法变体，按变体语义重算期望值。
-- 固定后端版本，可从 [P14 使用的 wazero](https://github.com/wazero/wazero/tree/2ab480b55fa408d6b35df97fe32a60d08bd6e201) 起步。两个模式记录实际执行路径和相同产物的摘要，禁止静默切换。不要混用不同 fork 的依赖图。将宿主构建、guest 解码校验、lowering、后端准备、实例化与 start、首次调用、热调用和缓存命中分开。
-- 复用 [14 个负载点和 30 轮交错次序](../loader/next/p14/series.py#L24-L39)。一次短操作为一对 reserve 和 used，一次计算为 `work(4096, seed)`。每个候选对照都报告配对差、胜次、先后次序、p50/p95 和真实执行计数。另测引用分配密集和连续 trap。分别记录 helper 次数、分配量、残留根和常驻内存。不要把 `work` 的速度直接外推到引用密集程序。
-- 推荐依据是目标负载的端到端耗时、内存和部署限制。若 L-C 只在长整数循环获益，保留 I 并写出适用条件。若瓶颈在跨边界调用，再对照 J 的直接实现。若目标明确要求 Go 原生帧，再投入 G。性能胜出不抵消错误语义或无法界定的根增长。
+**第一份交付物是三后端冒烟结果和可复跑驱动。此时无需实现 WasmGC 前端。**
 
-## 原生 Go 栈支线
+1. 首轮固定 Linux/amd64、Go 1.27.5、`CGO_ENABLED=0`。L-I 和 L-C 使用 [P14 的上游 wazero 2ab480b](https://github.com/wazero/wazero/tree/2ab480b55fa408d6b35df97fe32a60d08bd6e201)，显式选择 interpreter 或 compiler。旧 [shadow-stack/go.mod](../shadow-stack/go.mod) 引用了另一个 fork，只复用样例和语义。L-Q 锁定 [jit/wasm v0.6.0](https://gitlab.com/cznic/jit/-/blob/ba35f51739f5b12e462ed8e5950e118d1fa30435/wasm/go.mod)、`modernc.org/jit/qbe v0.7.0` 和 `modernc.org/qbe v0.20.5`，记录实际依赖图。各引擎用隔离构建入口，I 保持原有依赖。以消费方模块解析的版本为准，不依赖上游开发目录中的本地 replace。
+2. 三组直接读取 [lowered.wasm](../shadow-stack/lowered.wasm)，322 B，SHA-256 为 `bcb7ade29260de9b3b72438a9bf5c8bcd08faea76c901d8b4b9304ed1cbcccb9`。按 [导入签名](../shadow-stack/lowered.wat) 绑定 `env.phase` 和 `heap.{new,link,value,next,put}`。共用 [Go 对象和槽语义](../shadow-stack/heap.go)，重置每次调用的帧与计数。该夹具的固定槽布局只用于冒烟。
+3. 对照 [V8 驱动](interpreter/reference.mjs)。同一实例从 hash 123 开始，`probe(4096,0)` 返回 42，依次观察 phase 1–6，hash 为 1295462523。连续 512 次 `probe(5,1)` 必须触发 `unreachable`，不进入 phase，hash 不变，每次返回宿主后调用帧无残留根。再次正常调用，返回 42，按有符号 i32 读到 −1100062597。用独立递推计算期望值，保留一次故意错误的反例。
+4. 用构建信息、显式配置和可检查的执行证据确认引擎。[jit/wasm 的 Interpreter 配置也会返回 compiler](https://gitlab.com/cznic/jit/-/blob/ba35f51739f5b12e462ed8e5950e118d1fa30435/wasm/config.go#L59-70)。记录 API 路径、实际执行的后端、输入摘要、失败阶段与原始错误。另将两个 P14 原件直接交给 L-Q 的底层 runtime 做拒绝对照，不允许失败后偷偷改走 I。
+5. 分清 runtime、已编译模块、实例、调用帧。共享只读代码，两实例交错执行，关闭一个并重建，核对另一实例的 hash 与根。测 host 注册一次再复用和重复注册两种情况。[该版本创建 host module 也调用编译器](https://gitlab.com/cznic/jit/-/blob/ba35f51739f5b12e462ed8e5950e118d1fa30435/wasm/host.go#L273-321)。避免为每个实例重新编译同一套 helper。
 
-保留 **P15-G** 的编译器复用与加载整合、**P16-G** 的进程级注册与预算实验，独立于 L 进行。把 P9 异常结算、P10 宿主、P12 优化开关与 P13 批量注册放入同一固定版本构建，复跑 A/B/C 和 P8 活引用对照。多 Engine 共享进程时，按原始字节、features、ABI、工具链与构建选项区分产物，实测额度、重复发布、失败与并发读取。未证明安全卸载前按常驻计算。G 复用 P17 的有类型表示后，才可参加同一组 P20 和 P21。上面的 P15-I 结果无法替代这些证据。
+若某后端失败，保留最小复现、版本及拒绝阶段。继续验证其他候选，失败组合不参与性能排名。P16 通过只说明普通 Wasm 与 host ABI 能配合运行。交付时用一行对应一个输入和后端，列出版本、摘要、模式、执行结果、trap、峰值根数、退出后根数及证据路径。
+
+## P17–P19 · 实现一份共享的 lowering 和 Go 对象层
+
+### P17 · 从原始字节建立类型与控制流
+
+输入包括 [original.wasm](../loader/next/artifacts/p14/original.wasm)（442 B）、[trap.wasm](../loader/next/artifacts/p14/trap.wasm)（472 B）、[nodes.wasm](../shadow-stack/nodes.wasm)（247 B）及 [P15 生成的显式 rec 变体](interpreter/run.py)（249 B）。保留原始摘要、类型索引、指令偏移、栈类型和分支签名。优先复用可验证的解析器，列明版本、许可证和覆盖缺口。
+
+- 直接解码原始二进制。P14 有 7 个类型条目，规范化 WAT 会改变布局。覆盖合法空段、custom 段、`data_count` 在 code 之前、LEB 边界、带参数的 loop 以及[两种合法的单成员递归编码](https://github.com/WebAssembly/spec/blob/7296ef2a49f97948933a429d754ef3beb4a132ac/document/core/binary/types.rst#L127-L133)。
+- 给出已支持的类型、指令和导入表。用截断、非法前向引用、错误段序、索引越界与分支类型不匹配验证拒绝路径。区分格式错误、验证失败、合法但未支持三类输入。在调用后端或发布状态之前拒绝。
+
+### P18 · 保持普通 Wasm 的执行语义
+
+保留数值运算、i32 环绕、普通内存和结构化控制流。将已验证的引用操作改写为受控的 helper 调用，维护类型和函数索引映射，检查新增导入对 call、export、start 等位置的影响。隔离内部导入命名空间，拒绝与私有 helper 冲突的输入。输出版本化 ABI、源偏移映射、普通 Wasm 字节和摘要，重新验证输出。先用独立数值与分支样例验证各后端。
+
+**语义试验**每个源输入只生成一份产物，分发给三个 L 组并核对哈希。**端到端计时**让每组从相同原件独立执行相同的 lowering，检查输出摘要一致。不能提前为某一组免除前端成本。
+
+### P19 · 明确谁持有每个引用
+
+- 槽 0 表示 null。Go 堆保存 struct、array 和对象间指针。locals、操作数、跨调用参数与返回值、globals 分别定义根的建立、转移与释放规则。相等性按对象身份判断，两个槽可指向同一对象。先保住返回引用再释放 callee 帧，验证覆盖写、别名、嵌套调用、临时根最后使用点和环。
+- 在 start 首次调用 helper 时即可定位实例，支持重入，隔离不同实例和调用。检验空槽、越界、过期槽、跨实例访问和名称复用。禁止把 Go 指针编码成整数交给 guest，禁止从 guest 可写内存伪造私有引用，禁止用全局“当前实例”路由。
+- 正常返回、trap、取消和 start 失败都释放对应临时根。trap 前已提交的可见写入遵循 Wasm 语义。失败初始化清理未发布的实例状态。取消若按 runtime 契约关闭实例，单列关闭行为和重建验证。
+- 用 `weak.Pointer`、活跃对照和主动漏清一槽的负对照验证探针。以 phase 1–4 检查环的存活，phase 5–6 观测局部根已清空后的可达性。记录调用帧的即时根数与后续弱引用变化。弱引用在观察窗内未失效记为回收未证实。不要用固定 GC 次数推导泄漏，也不要以 RSS 下降代替根检查。
+
+## P20 · 语义、异常和调度分别验收
+
+| 项目 | 可核对的通过条件 |
+| --- | --- |
+| MoonBit 原件与派生件 | 每个 L 组对每个输入从原始字节开始，双实例交错执行 [1,602 条调用](../loader/next/p14/cases.py)。逐条核对模型，147 次额度不足与 258 次参数错误分别返回 −1、−2。派生件另测 `trap_access(32)` 和 `trap_access(-1)` 的数组越界、随后读写、关闭重建及另一实例全部 32 个单元 |
+| 递归与回收 | 两种原始 nodes 编码均经过 P17–P19 后执行 P16 相同的 514 次调用序列。与 V8 比对 phase、返回、hash 和恢复。逐次记录临时根、峰值和清理时点。两个局部根释放后可单独观测环，512 次 trap 均应在返回宿主时恢复临时根基线 |
+| 变体与反例 | 改变运算常数、数组长度、类型编号等并重算预期。加入引用别名、空解引用和 start 失败的用例。原模型与 [V8 对照](../loader/next/p14/v8.mjs) 分开执行。针对错误结果、遗漏释放、过期句柄各保留能检出错误的测试 |
+| 调度与取消 | 隔离进程设外部超时，分别在 `GOMAXPROCS=1` 和多 P 下测长整数循环与 helper 密集循环。记录其他 goroutine 进展、GC 请求/完成相对调用的时间、取消延迟和实例状态，区分显式轮询、回调、退出后恢复及可证实的异步抢占。单独记录取消开关与对应开销 |
+
+先保存首个分歧的输入、调用号、实例、期望、实得、trap 类型、原始错误和可定位的源偏移。回调中主动 GC 无法证明纯机器码循环可被抢占。仅将语义和根检查通过的输入与模式送入 P21 的速度对照。调度或取消失败单独影响相应部署场景的推荐。
+
+## P21 · 比较端到端收益和进程成本
+
+### 先把常驻与并发成本测清楚
+
+- 在有界的新进程内分别测同一 compiled module 多实例、相同输入的顺序与并发冷 miss、共享缓存与各自缓存、不同字节的多模块序列。用同步起跑的同键请求检查是否产生重复编译或链接。先记录原始行为，再测可选的请求合并。[缓存二次检查](https://gitlab.com/cznic/jit/-/blob/ba35f51739f5b12e462ed8e5950e118d1fa30435/wasm/runtime.go#L126-165) 发生在 [Link](https://gitlab.com/cznic/jit/-/blob/ba35f51739f5b12e462ed8e5950e118d1fa30435/wasm/internal/compiler/compiler.go#L262-276) 之后，重复发布是待验证假设。
+- 分开记录 host 与 guest 的编译次数、Link 或可核对的注册计数、可执行映射、Go heap、RSS、峰值与关闭后留存。按加载数列曲线并给出每次新增量。记录内存限额、截止条件及停止原因。无法直接观测的列标明缺失或代理指标。代码无界增长的路径只考虑有界模块集合或可轮换的工作进程。
+- [编译工作区](https://gitlab.com/cznic/jit/-/blob/da6d29e9650fbd3ea67deb444059d5118811a8bc/qbe/COMPILER_MEMORY.md#L3-29) 同时用 Go 堆和堆外存储。分别测默认单 worker、可配置的多 worker 与多请求并发。记录实际 translation unit 数量，只有一个单元时无法说明模块内并行加速。按同工具链、同构建参数和等价最小宿主报告二进制增量。没有同口径 G 数据就不估算相对 G 的体积比例。
+
+### 再比较每个工作负载
+
+使用 [P14 的 14 个负载点](../loader/next/p14/series.py#L24-L39) 与 [实际调用顺序](../loader/next/p14/series.go.txt)。每两组在每个负载点运行 30 对，先后顺序各 15 对。主对照为 I 与 L-I、L-I 与 L-C、L-C 与 L-Q。缺失某组时补充仍有效的组合，并注明原因。
+
+- 分别测进程启动到首次结果，以及 runtime 已初始化时从收到原件到首次 `used(0)` 和整段负载完成。分列 host 初始化与 helper 注册、解码校验、lowering、后端编译与链接、实例化及 start、首次调用、热调用和缓存命中。无法拆分的阶段合并标注。冷样本使用独立进程，缓存试验另列。
+- 每对的短操作次数和计算次数相同。一次短操作依次调用 `reserve` 和 `used`，一次计算调用 `work(4096, 57+i)`。核对 balance、checksum 与后端实际模式。另测引用分配密集、连续 trap 和匹配的空 helper 调用。计数探针、强制 GC、进程跟踪与日志移出计时路径。交付逐次 CSV、环境和可重复汇总，报告 p50/p95、配对差、胜次与顺序分组，保留失败和超时。
+- `work` 的整数循环只能代表该负载。若 L-Q 的热执行更快，仍须列出包含编译和常驻成本的适用范围。只有相同负载在两种执行顺序下都有可复现收益，且资源约束可满足，才推荐切换。若成本集中在 helper，优先用 [P14 的 go-quickjs](../loader/next/README.md) 做直接 WasmGC JIT 对照。若负载没有明确收益，可保留 I。单次交叉点不作为自动切换阈值。
+
+## G 支线的重启条件
+
+只有明确需要动态帧直接持有唯一 Go 指针、Go 逃逸分析或无轮询抢占时，再独立推进 P15-G/P16-G。保留 P8 活根、P9 失败结算、P10 宿主、P12 优化开关和 P13 注册预算回归。G 通过同一真实输入的语义验收后方可参加速度对照。本轮不改 wazero、GoEngine 或现有 loader，不预设上游集成结论。
