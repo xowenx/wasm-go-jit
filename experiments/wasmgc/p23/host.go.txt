@@ -1,0 +1,184 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"math"
+	"os"
+	"runtime"
+	"strings"
+	"time"
+)
+
+func init() { commands["p23"] = program23 }
+
+// The runner receives stimuli only. A separate process checks outcomes.
+func program23(s *session, args []string) {
+	task, kind, n := args[0], args[1], number(args[2])
+	var cases []string
+	if kind == "rules" {
+		data, e := os.ReadFile(args[3])
+		check(e)
+		check(json.Unmarshal(data, &cases))
+		require(len(cases) > 0, "no documents")
+	}
+	pre, live := task == "pre", task == "during"
+	profile := task == "profile"
+	r := s.row
+	r["task"], r["kind"], r["repeat"], r["diag"] = task, kind, n, s.diagnostic
+	r["source_sha256"] = digest(s.raw)
+	if profile {
+		runtime.GC()
+		r["before"] = heap23()
+	}
+	s.load(pre || live)
+	if kind == "fft" {
+		stage = "math imports"
+		t := time.Now()
+		b := s.runtime.NewHostModuleBuilder("math")
+		b.NewFunctionBuilder().WithFunc(math.Sin).Export("sin")
+		b.NewFunctionBuilder().WithFunc(math.Cos).Export("cos")
+		_, err := b.Instantiate(s.ctx)
+		check(err)
+		r["math_ns"] = elapsed(t)
+	}
+	g := s.instantiate("program")
+	if profile {
+		r["loaded"] = heap23()
+	}
+	var invoke func(context.Context) ([]int32, error)
+	if kind == "rules" {
+		reset, push, eval := g.function("reset"), g.function("push"), g.function("evaluate")
+		feed := func(doc string) {
+			vals, err := g.call(g.ctx, reset)
+			check(err)
+			require(len(vals) == 0, "reset result")
+			for _, c := range doc {
+				vals, err = g.call(g.ctx, push, uint64(c))
+				check(err)
+				require(len(vals) == 0, "push result")
+			}
+		}
+		r["callee"] = fmt.Sprintf("%T", eval)
+		if pre || live {
+			feed(cases[0])
+		}
+		invoke = func(ctx context.Context) ([]int32, error) {
+			var out []int32
+			for _, doc := range cases {
+				count := uint64(1)
+				if !pre && !live {
+					feed(doc)
+				}
+				if live {
+					count = 1000000
+				}
+				vals, err := g.call(ctx, eval, count)
+				if err != nil {
+					return nil, err
+				}
+				require(len(vals) == 1, "evaluation arity")
+				out = append(out, int32(vals[0]))
+				if pre || live {
+					break
+				}
+			}
+			return out, nil
+		}
+	} else {
+		f := g.function("run")
+		r["callee"] = fmt.Sprintf("%T", f)
+		invoke = func(ctx context.Context) ([]int32, error) {
+			vs, err := g.call(ctx, f)
+			if err != nil {
+				return nil, err
+			}
+			require(len(vs) == 0, "run must return Unit")
+			return []int32{}, nil
+		}
+	}
+	if pre || live {
+		ctx, cancel := context.WithCancel(g.ctx)
+		defer cancel()
+		done := make(chan time.Time, 1)
+		if pre {
+			cancel()
+			done <- time.Now()
+		} else {
+			go func() { time.Sleep(20 * time.Millisecond); at := time.Now(); cancel(); done <- at }()
+		}
+		t := time.Now()
+		vals, err := invoke(ctx)
+		end := time.Now()
+		at := <-done
+		r["requested_ns"], r["returned_ns"] = at.Sub(t).Nanoseconds(), end.Sub(t).Nanoseconds()
+		r["closed"] = g.m.IsClosed()
+		r["interrupted"] = err != nil
+		if err != nil {
+			r["message"] = err.Error()
+			r["cancel_error"] = strings.Contains(strings.ToLower(err.Error()), "cancel")
+		} else {
+			r["results"] = vals
+		}
+		g.clear()
+		stage = "rebuild"
+		next := s.instantiate("program")
+		r["rebuilt"] = true
+		if kind == "rules" {
+			_, e := next.call(next.ctx, next.function("reset"))
+			check(e)
+			for _, c := range cases[0] {
+				_, e = next.call(next.ctx, next.function("push"), uint64(c))
+				check(e)
+			}
+			r["recovered"] = next.one("evaluate", 1)
+		}
+		next.clear()
+		return
+	}
+	t := time.Now()
+	vals, err := invoke(g.ctx)
+	end := time.Now()
+	check(err)
+	r["results"] = vals
+	r["first_ns"], r["call_ns"] = end.Sub(s.begin).Nanoseconds(), end.Sub(t).Nanoseconds()
+	if n > 0 {
+		t = time.Now()
+		for i := range n {
+			v, e := invoke(g.ctx)
+			check(e)
+			require(len(v) == len(vals), "arity at %d", i)
+			for j := range v {
+				require(v[j] == vals[j], "changed result at %d/%d", i, j)
+			}
+		}
+		r["repeat_ns"] = elapsed(t)
+	}
+	if profile {
+		r["active"] = heap23()
+	}
+	if g.roots != nil {
+		r["roots_end"] = g.roots()
+	}
+	g.clear()
+	if profile {
+		s.terminate()
+		s.mod = nil
+		s.runtime = nil
+		runtime.GC()
+		runtime.GC()
+		r["post"] = heap23()
+	}
+}
+
+func heap23() fields {
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+	page, e := os.ReadFile("/proc/self/statm")
+	check(e)
+	var virt, res uint64
+	_, e = fmt.Sscan(string(page), &virt, &res)
+	check(e)
+	return fields{"heap": m.HeapAlloc, "total": m.TotalAlloc, "gc": m.NumGC, "pause_ns": m.PauseTotalNs, "rss": res * uint64(os.Getpagesize())}
+}

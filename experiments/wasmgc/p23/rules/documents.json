@@ -1,0 +1,20 @@
+[
+  "{\"rule\":{\"all\":[{\"field\":\"region\",\"eq\":\"上海\"},{\"field\":\"amount\",\"gte\":100.5},{\"not\":{\"field\":\"blocked\",\"eq\":true}}]},\"events\":[{\"region\":\"上海\",\"amount\":100.5},{\"region\":\"上海\",\"amount\":101,\"blocked\":true},{\"region\":\"北京\",\"amount\":1000},{\"region\":\"上海\",\"amount\":100.49},{\"region\":\"上海\",\"amount\":102,\"blocked\":false}]}",
+  "{\"rule\":{\"any\":[{\"field\":\"tier\",\"eq\":\"gold\"},{\"all\":[{\"field\":\"risk\",\"gte\":0.8},{\"not\":{\"field\":\"k\",\"eq\":null}}]}]},\"events\":[{\"tier\":\"gold\"},{\"risk\":0.8},{\"risk\":1,\"k\":null},{\"risk\":\"1\"},{},{\"risk\":1,\"k\":0}]}",
+  "{\"rule\":{\"field\":\"token\",\"eq\":\"程序🍀\"},\"events\":[{\"token\":\"程序🍀\"},{\"token\":\"程序\"},{\"token\":\"A\"}]}",
+  "{\"rule\":{\"field\":\"tags\",\"eq\":[1,2,\"x\"]},\"events\":[{\"tags\":[1,2,\"x\"]},{\"tags\":[2,1,\"x\"]}]}",
+  "{\"rule\":{\"field\":\"nullish\",\"eq\":null},\"events\":[{},{\"nullish\":null},{\"nullish\":false}]}",
+  "{\"rule\":{\"all\":[]},\"events\":[{},{\"x\":true}]}",
+  "{\"rule\":{\"any\":[]},\"events\":[{}]}",
+  "{\"rule\":{\"field\":\"score\",\"gte\":-1.25},\"events\":[{\"score\":-1.25},{\"score\":-2},{\"score\":100},{\"score\":true}]}",
+  "{\"rule\":{\"not\":{\"not\":{\"field\":\"title\",\"eq\":\"a\\n\\\"b\"}}},\"events\":[{\"title\":\"a\\n\\\"b\"},{\"title\":\"b\"}]}",
+  "{\"rule\":{\"field\":\"meta\",\"eq\":{\"nested\":[1,true]}},\"events\":[{\"meta\":{\"nested\":[1,true]}},{\"meta\":{\"nested\":[1,false]}}]}",
+  "{broken",
+  "{\"rule\":{\"all\":[]},\"events\":[],\"events\":[{}]}",
+  "{}",
+  "{\"rule\":{\"not\":{\"unknown\":0}},\"events\":[{}]}",
+  "{\"rule\":{\"field\":\"id\",\"gte\":0},\"events\":[{\"id\":0},{\"id\":1},{\"id\":2},{\"id\":3},{\"id\":4},{\"id\":5},{\"id\":6},{\"id\":7},{\"id\":8},{\"id\":9},{\"id\":10},{\"id\":11},{\"id\":12},{\"id\":13},{\"id\":14},{\"id\":15},{\"id\":16},{\"id\":17},{\"id\":18},{\"id\":19},{\"id\":20},{\"id\":21},{\"id\":22},{\"id\":23},{\"id\":24},{\"id\":25},{\"id\":26},{\"id\":27},{\"id\":28},{\"id\":29},{\"id\":30}]}",
+  "{\"rule\":{\"field\":\"id\",\"gte\":0},\"events\":[0]}",
+  "{\"rule\":{\"not\":{\"not\":{\"not\":{\"not\":{\"not\":{\"not\":{\"not\":{\"not\":{\"not\":{\"not\":{\"not\":{\"not\":{\"field\":\"id\",\"gte\":15}}}}}}}}}}}}},\"events\":[{\"id\":0},{\"id\":1},{\"id\":2},{\"id\":3},{\"id\":4},{\"id\":5},{\"id\":6},{\"id\":7},{\"id\":8},{\"id\":9},{\"id\":10},{\"id\":11},{\"id\":12},{\"id\":13},{\"id\":14},{\"id\":15},{\"id\":16},{\"id\":17},{\"id\":18},{\"id\":19},{\"id\":20},{\"id\":21},{\"id\":22},{\"id\":23},{\"id\":24},{\"id\":25},{\"id\":26},{\"id\":27},{\"id\":28},{\"id\":29}]}",
+  "{\"rule\":{\"all\":[{\"field\":\"region\",\"eq\":\"上海\"},{\"field\":\"amount\",\"gte\":100.5},{\"not\":{\"field\":\"blocked\",\"eq\":true}}]},\"events\":[{\"region\":\"上海\",\"amount\":100.5},{\"region\":\"上海\",\"amount\":101,\"blocked\":true},{\"region\":\"北京\",\"amount\":1000},{\"region\":\"上海\",\"amount\":100.49},{\"region\":\"上海\",\"amount\":102,\"blocked\":false}]}"
+]

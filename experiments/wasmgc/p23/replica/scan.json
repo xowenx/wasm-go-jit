@@ -1,0 +1,80 @@
+{
+  "limits": {
+    "sha256": "62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a",
+    "size": 442,
+    "global_prefix": {
+      "i32_array": 6
+    },
+    "typed_offsets": [
+      173,
+      190,
+      219,
+      258,
+      295,
+      312
+    ],
+    "local_i32_array": 0
+  },
+  "fft": {
+    "sha256": "d9d0076763a3417eba75f449283bc12afea99ebf8f10d2116b6d04e57d5b1ac9",
+    "size": 3409,
+    "global_prefix": {},
+    "typed_offsets": [],
+    "local_i32_array": 0
+  },
+  "fib": {
+    "sha256": "603e0cddddc16a62a064e9e279de606633d309d98e3f9aca657727ba261ce352",
+    "size": 235,
+    "global_prefix": {},
+    "typed_offsets": [],
+    "local_i32_array": 0
+  },
+  "loop": {
+    "sha256": "396e9987ba07bcd6410efc25555672ddf89ec7966dc48635c112e8c7297e43ae",
+    "size": 196,
+    "global_prefix": {},
+    "typed_offsets": [],
+    "local_i32_array": 0
+  },
+  "quicksort": {
+    "sha256": "c4724280b2ca044dceb6111486d96e7cb3a1786103d18e0185c911d8da004f4f",
+    "size": 2064,
+    "global_prefix": {},
+    "typed_offsets": [],
+    "local_i32_array": 33
+  },
+  "soli": {
+    "sha256": "68e2f034943b7af7e3e4495cfb57a890b5161106b29a674864e873334eb49f33",
+    "size": 1730,
+    "global_prefix": {
+      "i32": 12,
+      "ref_array": 12
+    },
+    "typed_offsets": [],
+    "local_i32_array": 10
+  },
+  "takc": {
+    "sha256": "2c0b2a659983d547b036d860ed81ee0520d8ca173887357181db595d92c4503f",
+    "size": 325,
+    "global_prefix": {},
+    "typed_offsets": [],
+    "local_i32_array": 0
+  },
+  "taku": {
+    "sha256": "f61f5a94e4fb5e9a6ece0714fac1b2b23ecbded2264575331353ba02813070be",
+    "size": 393,
+    "global_prefix": {},
+    "typed_offsets": [],
+    "local_i32_array": 0
+  },
+  "rules": {
+    "sha256": "4275ed7d1e8bd591ee117c7286eed517032503f94e356a21e992eb11275ffb18",
+    "size": 67128,
+    "exports": {
+      "evaluate": 3,
+      "push": 4,
+      "reset": 6
+    },
+    "start": 181
+  }
+}

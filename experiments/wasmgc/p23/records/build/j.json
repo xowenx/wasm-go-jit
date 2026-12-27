@@ -1,0 +1,10 @@
+{
+  "binary": "j",
+  "bytes": 10057136,
+  "sha256": "5ae25a430d30d5fe53359f6ec0877bee73bc949fffc4d0b9b93d54cf190767e5",
+  "dependencies": 143,
+  "pins": {
+    "github.com/go-quickjs/go-quickjs": "v0.49.4-0.20261226130247-2bbdfa8fe13f"
+  },
+  "diagnostic": false
+}

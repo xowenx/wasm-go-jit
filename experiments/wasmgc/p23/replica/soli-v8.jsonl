@@ -1,0 +1,2 @@
+{"target":"wasm-gc","sha256":"68e2f034943b7af7e3e4495cfb57a890b5161106b29a674864e873334eb49f33","events":[{"instance":0,"call":0,"result":"complete"},{"instance":0,"call":1,"result":"RuntimeError: unreachable"},{"instance":1,"call":0,"result":"complete"}]}
+{"target":"wasm","sha256":"ea67dccb7f298600d6be98cf2aaba98bd7b2d87992ce2ebd78179b0a33bf62de","events":[{"instance":0,"call":0,"result":"complete"},{"instance":0,"call":1,"result":"RuntimeError: unreachable"},{"instance":1,"call":0,"result":"complete"}]}

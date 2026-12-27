@@ -1,0 +1,176 @@
+$ go version
+go version go1.27.5 linux/amd64
+$ go mod verify
+all modules verified
+$ go list -mod=readonly -m all
+github.com/go-quickjs/go-quickjs/wasm/wasmgcstudy
+github.com/go-quickjs/go-intl v0.11.0
+github.com/go-quickjs/go-quickjs v0.49.4-0.20261226130247-2bbdfa8fe13f
+github.com/klauspost/compress v1.20.5
+golang.org/x/sys v0.41.0
+golang.org/x/term v0.40.0
+$ go list -mod=readonly -m -f {{.Dir}} github.com/go-quickjs/go-quickjs
+$GOMODCACHE/github.com/go-quickjs/go-quickjs@v0.49.4-0.20261226130247-2bbdfa8fe13f
+$ $PYTHON -B $WORK/sources/direct/instrument.py $GOMODCACHE/github.com/go-quickjs/go-quickjs@v0.49.4-0.20261226130247-2bbdfa8fe13f $WORK/dispatch --modfile $WORK/src/jd/go.mod
+$ go list -mod=readonly -trimpath -tags=quickjs_jit,p15trace -overlay=$WORK/dispatch/overlay.json -modfile=$WORK/dispatch/diag.mod -deps .
+internal/goarch
+unsafe
+internal/abi
+internal/unsafeheader
+internal/cpu
+internal/bytealg
+internal/byteorder
+internal/chacha8rand
+internal/coverage/rtcov
+internal/godebugs
+internal/goexperiment
+internal/goos
+internal/profilerecord
+internal/runtime/atomic
+internal/runtime/syscall/linux
+math/bits
+internal/strconv
+internal/runtime/cgroup
+internal/runtime/exithook
+internal/runtime/gc
+internal/runtime/sys
+internal/runtime/gc/scan
+internal/asan
+internal/msan
+internal/race
+internal/runtime/math
+internal/runtime/maps
+internal/runtime/pprof/label
+internal/stringslite
+internal/trace/tracev2
+runtime
+internal/reflectlite
+errors
+sync/atomic
+internal/sync
+internal/synctest
+sync
+internal/oserror
+cmp
+iter
+slices
+syscall
+time
+context
+io
+hash
+unicode/utf8
+strconv
+crypto
+unicode
+bytes
+internal/bisect
+internal/godebug
+crypto/internal/fips140deps/godebug
+strings
+crypto/internal/fips140
+crypto/internal/fips140/alias
+crypto/internal/fips140deps/byteorder
+crypto/internal/fips140deps/cpu
+crypto/internal/impl
+crypto/internal/fips140/sha256
+crypto/internal/constanttime
+crypto/internal/fips140/subtle
+crypto/internal/fips140/sha3
+crypto/internal/fips140/sha512
+crypto/internal/fips140/hmac
+crypto/internal/fips140/check
+crypto/internal/fips140/aes
+crypto/internal/fips140deps/time
+crypto/internal/entropy/v1.0.0
+internal/syscall/unix
+math
+path
+io/fs
+internal/filepathlite
+internal/poll
+internal/syscall/execenv
+internal/testlog
+os
+crypto/internal/sysrand
+crypto/internal/fips140/drbg
+crypto/internal/fips140/aes/gcm
+crypto/fips140
+crypto/internal/fips140only
+crypto/subtle
+crypto/cipher
+crypto/internal/boring/sig
+crypto/internal/boring
+crypto/sha256
+encoding
+encoding/json/internal
+encoding/json/internal/jsonflags
+encoding/json/internal/jsonopts
+unicode/utf16
+encoding/json/internal/jsonwire
+encoding/json/jsontext
+encoding/base32
+encoding/base64
+reflect
+encoding/binary
+internal/fmtsort
+fmt
+encoding/hex
+encoding/json/v2
+encoding/json
+github.com/go-quickjs/go-quickjs/wasm/internal/internalapi
+github.com/go-quickjs/go-quickjs/wasm/api
+github.com/go-quickjs/go-quickjs/wasm/internal/module
+github.com/go-quickjs/go-quickjs/wasm/internal/opcode
+sort
+github.com/go-quickjs/go-quickjs/wasm/internal/decoder
+hash/maphash
+github.com/go-quickjs/go-quickjs/internal/atomicwait
+golang.org/x/sys/cpu
+github.com/go-quickjs/go-quickjs/internal/jit/abi
+github.com/go-quickjs/go-quickjs/internal/arena
+golang.org/x/sys/unix
+github.com/go-quickjs/go-quickjs/internal/jit/zone
+github.com/go-quickjs/go-quickjs/internal/jit/asm/amd64
+github.com/go-quickjs/go-quickjs/internal/jit/asm/arm64
+runtime/debug
+github.com/go-quickjs/go-quickjs/internal/jit/crash
+github.com/go-quickjs/go-quickjs/internal/jit/ir
+github.com/go-quickjs/go-quickjs/internal/jit/ssa
+github.com/go-quickjs/go-quickjs/internal/jit/stringunit
+github.com/go-quickjs/go-quickjs/internal/jit/mir
+weak
+github.com/go-quickjs/go-quickjs/internal/jit
+github.com/go-quickjs/go-quickjs/wasm/internal/engine/internal/regdef
+github.com/go-quickjs/go-quickjs/wasm/internal/jit
+container/heap
+github.com/go-quickjs/go-quickjs/internal/jit/lsra
+github.com/go-quickjs/go-quickjs/wasm/internal/jit/opt
+maps
+github.com/go-quickjs/go-quickjs/wasm/internal/engine
+github.com/go-quickjs/go-quickjs/wasm/internal/names
+path/filepath
+github.com/go-quickjs/go-quickjs/wasm/internal/sysfs
+github.com/go-quickjs/go-quickjs/wasm/sys
+math/rand/v2
+github.com/go-quickjs/go-quickjs/wasm/internal/sysctx
+github.com/go-quickjs/go-quickjs/wasm
+github.com/go-quickjs/go-quickjs/wasm/wasmgcstudy
+$ go vet -mod=readonly -trimpath -tags=quickjs_jit,p15trace -overlay=$WORK/dispatch/overlay.json -modfile=$WORK/dispatch/diag.mod ./...
+$ go build -mod=readonly -trimpath -tags=quickjs_jit,p15trace -overlay=$WORK/dispatch/overlay.json -modfile=$WORK/dispatch/diag.mod -o $WORK/bin/jd .
+$ go version -m $WORK/bin/jd
+$WORK/bin/jd: go1.27.5
+	path	github.com/go-quickjs/go-quickjs/wasm/wasmgcstudy
+	mod	github.com/go-quickjs/go-quickjs/wasm/wasmgcstudy	(devel)
+	dep	github.com/go-quickjs/go-quickjs	v0.49.4-0.20261226130247-2bbdfa8fe13f
+	=>	$WORK/dispatch/quick	(devel)
+
+	dep	golang.org/x/sys	v0.41.0	h1:Ivj+2Cp/ylzLiEU89QhWblYnOE9zerudt9Ftecq2C6k=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-tags=quickjs_jit,p15trace
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
