@@ -1,6 +1,6 @@
 # wasm-go-jit
 
-[中文说明](README.zh-CN.md) · [Compiler design](docs/design.md) · [Same-input comparison](experiments/compare/results/summary.txt) · [Go loader results (中文)](experiments/loader/REPORT.md)
+[中文说明](README.zh-CN.md) · [Compiler design](docs/design.md) · [Same-input comparison](experiments/compare/results/summary.txt) · [Go loader results (中文)](experiments/loader/REPORT.md) · [WasmGC without a runtime Go compiler (中文)](experiments/wasmgc/README.md)
 
 Can a running Go program compile WebAssembly into functions that Go can schedule and garbage-collect like ordinary Go code?
 
