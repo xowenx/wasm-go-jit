@@ -289,7 +289,9 @@ def proof_table(d, e, write=False):
     return data, ok
 
 
-def jobs(ok):
+def jobs(ok, subset=None):
+    if subset is not None:
+        return [item for item in subset if all((m, *item[:3]) in ok for m in item[3:])]
     active = []
     for job, workloads in POINT.items():
         for n, tasks in workloads:
@@ -305,8 +307,8 @@ def jobs(ok):
     return active
 
 
-def order(ok):
-    trials = jobs(ok)
+def order(ok, subset=None):
+    trials = jobs(ok, subset)
     for b in range(REPEATS):
         shift = (b * 7) % len(trials) if trials else 0
         for k in range(len(trials)):
@@ -317,9 +319,9 @@ def order(ok):
                 yield (b, k, job, n, tasks, left, right, pos, m)
 
 
-def measure(work, d, e, ok):
+def measure(work, d, e, ok, subset=None):
     with gzip.open(d / "processes.jsonl.gz", "xt", compresslevel=3) as f:
-        for spec in order(ok):
+        for spec in order(ok, subset):
             b, k, job, n, tasks, left, right, pos, mode = spec
             if k == 0 and pos == 0:
                 print("P21 block", b + 1, "of", REPEATS, flush=True)
@@ -328,14 +330,14 @@ def measure(work, d, e, ok):
             f.write(json.dumps([spec, raw], separators=(",", ":")) + "\n")
             if pos == 1:
                 f.flush()
-    return report(d, e, ok, True)
+    return report(d, e, ok, True, subset)
 
 
-def sample_rows(d, e, ok):
+def sample_rows(d, e, ok, subset=None):
     # The order generator is part of the audit. Deleting, duplicating or
     # permuting a process must not silently change the denominator.
     with gzip.open(d / "processes.jsonl.gz", "rt") as f:
-        for spec, line in zip(order(ok), f, strict=True):
+        for spec, line in zip(order(ok, subset), f, strict=True):
             b, k, job, n, tasks, left, right, pos, mode = spec
             seq, r = json.loads(line)
             assert tuple(seq) == spec
@@ -448,9 +450,9 @@ def aggregate(samples):
         yield row
 
 
-def report(d, e, ok, save):
-    records = list(sample_rows(d, e, ok))
-    assert len(records) == len(jobs(ok)) * REPEATS * 2
+def report(d, e, ok, save, subset=None):
+    records = list(sample_rows(d, e, ok, subset))
+    assert len(records) == len(jobs(ok, subset)) * REPEATS * 2
     summary = list(aggregate(records))
     failures = [
         {

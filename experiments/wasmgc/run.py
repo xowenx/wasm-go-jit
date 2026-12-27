@@ -41,6 +41,11 @@ def offline():
         call("go", "test", "-count=1", "./...", cwd=LAB)
         py("lab/fixtures/build.py")
         py("lab/recheck.py")
+        py("lab/verify_replication.py")
+        py("lab/recount.py")
+        py("lab/recount.py", LAB / "records/replication/p21")
+        py("lab/scale.py")
+        py("lab/series.py", "--check")
 
 
 def replay(mode, out):
