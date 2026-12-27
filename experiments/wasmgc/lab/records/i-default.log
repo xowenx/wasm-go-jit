@@ -1,0 +1,8 @@
+go version go1.27.5 linux/amd64
+go: downloading github.com/achille-roussel/wazero v0.0.0-20260609123901-d50c79c09032
+go: downloading golang.org/x/sys v0.44.0
+PASS build CGO_ENABLED=0 deps_without=plugin,runtime/cgo,cmd/compile
+PASS engine=interpreter bytes=442 cases=1602 bounds_traps=0 reinstantiate=true isolated_cells=32 weak_retired=2/2 weak_live=2/2
+PASS engine=interpreter bytes=472 cases=1602 bounds_traps=2 reinstantiate=true isolated_cells=32 weak_retired=2/2 weak_live=2/2
+KNOWN-REJECT nodes=implicit-rec stage=decode error="section type: unknown type index 0 in field[1]"
+PASS nodes=explicit-rec phase5_roots=2 normal_return_roots=0 weak_cleared=2/2 traps=512 first_roots=2 peak_roots=1022 peak_at=511 last_roots=2 recovery_roots=0

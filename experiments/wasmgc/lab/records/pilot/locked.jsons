@@ -1,0 +1,50 @@
+{
+	"Path": "github.com/go-quickjs/go-quickjs",
+	"Version": "v0.49.4-0.20261226130247-2bbdfa8fe13f",
+	"Query": "2bbdfa8fe13f3dbfcb69ee0fd525e337501bf454",
+	"Info": "$GOMODCACHE/cache/download/github.com/go-quickjs/go-quickjs/@v/v0.49.4-0.20261226130247-2bbdfa8fe13f.info",
+	"GoMod": "$GOMODCACHE/cache/download/github.com/go-quickjs/go-quickjs/@v/v0.49.4-0.20261226130247-2bbdfa8fe13f.mod",
+	"Zip": "$GOMODCACHE/cache/download/github.com/go-quickjs/go-quickjs/@v/v0.49.4-0.20261226130247-2bbdfa8fe13f.zip",
+	"Dir": "$GOMODCACHE/github.com/go-quickjs/go-quickjs@v0.49.4-0.20261226130247-2bbdfa8fe13f",
+	"Sum": "h1:RNbb899iLfuu00X60jqvuaUW8KXEW5FH0KqkuzAIRgY=",
+	"GoModSum": "h1:p6lsSiR1wt+gI4tsikVU4coMCOVRFMH1v9v2xbVqHqs=",
+	"Origin": {
+		"VCS": "git",
+		"URL": "https://github.com/go-quickjs/go-quickjs",
+		"Hash": "2bbdfa8fe13f3dbfcb69ee0fd525e337501bf454"
+	}
+}
+{
+	"Path": "github.com/tetratelabs/wazero",
+	"Version": "v1.12.0",
+	"Query": "2ab480b55fa408d6b35df97fe32a60d08bd6e201",
+	"Info": "$GOMODCACHE/cache/download/github.com/tetratelabs/wazero/@v/v1.12.0.info",
+	"GoMod": "$GOMODCACHE/cache/download/github.com/tetratelabs/wazero/@v/v1.12.0.mod",
+	"Zip": "$GOMODCACHE/cache/download/github.com/tetratelabs/wazero/@v/v1.12.0.zip",
+	"Dir": "$GOMODCACHE/github.com/tetratelabs/wazero@v1.12.0",
+	"Sum": "h1:DuWcpNu/FzgEXgGBDp8J1Spc+CWOvvtvVyjKlaZopYU=",
+	"GoModSum": "h1:LvKtzl2RqO4gyF27BiXU+nKAjcV8f38U+kP/q2vgxh0=",
+	"Origin": {
+		"VCS": "git",
+		"URL": "https://github.com/tetratelabs/wazero",
+		"Hash": "2ab480b55fa408d6b35df97fe32a60d08bd6e201",
+		"Ref": "refs/tags/v1.12.0"
+	}
+}
+{
+	"Path": "modernc.org/jit/wasm",
+	"Version": "v0.6.0",
+	"Info": "$GOMODCACHE/cache/download/modernc.org/jit/wasm/@v/v0.6.0.info",
+	"GoMod": "$GOMODCACHE/cache/download/modernc.org/jit/wasm/@v/v0.6.0.mod",
+	"Zip": "$GOMODCACHE/cache/download/modernc.org/jit/wasm/@v/v0.6.0.zip",
+	"Dir": "$GOMODCACHE/modernc.org/jit/wasm@v0.6.0",
+	"Sum": "h1:X05eDOvbkShtdrS8euOeueN9pdT26AIe2OXhhUTCc3Q=",
+	"GoModSum": "h1:BqiinhznAvh6o1soM9FmY2yLkR+uSkotANERunUtlfc=",
+	"Origin": {
+		"VCS": "git",
+		"URL": "https://gitlab.com/cznic/jit",
+		"Subdir": "wasm",
+		"Hash": "ba35f51739f5b12e462ed8e5950e118d1fa30435",
+		"Ref": "refs/tags/wasm/v0.6.0"
+	}
+}

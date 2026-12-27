@@ -1,0 +1,11 @@
+PASS V8 v24.22.3 nodes.wasm traps=512 recovery=42 hash=-1100062597
+PASS V8 v24.22.3 explicit-rec.wasm traps=512 recovery=42 hash=-1100062597
+go version go1.27.5 linux/amd64
+PASS build CGO_ENABLED=0 deps_without=plugin,runtime/cgo,cmd/compile
+PASS engine=interpreter bytes=442 cases=1602 bounds_traps=0 reinstantiate=true isolated_cells=32 weak_retired=2/2 weak_live=2/2
+PASS engine=interpreter bytes=472 cases=1602 bounds_traps=2 reinstantiate=true isolated_cells=32 weak_retired=2/2 weak_live=2/2
+KNOWN-REJECT nodes=implicit-rec stage=decode error="section type: unknown type index 0 in field[1]"
+PASS nodes=explicit-rec phase5_roots=2 normal_return_roots=0 weak_cleared=2/2 traps=512 first_roots=2 peak_roots=1022 peak_at=511 last_roots=2 recovery_roots=0
+PASS trace host_execve=1 other_exec=0 child_processes=0
+PASS stress rounds=10 distinct_outputs=1
+PASS negative_control rejected_wrong_expected_value_at_case=0
