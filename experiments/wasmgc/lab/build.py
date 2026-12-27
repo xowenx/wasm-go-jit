@@ -105,11 +105,14 @@ def build(work, key, logs, refresh=False):
         )
         # Resolve host and direct call exits separately in the P20/P21 probe.
         # The original P15 diagnostic and all timed binaries are unchanged.
-        probe=d/"p15dispatch.go"
-        source=probe.read_text()
-        assert source.count("Instr, Other")==1 and source.count("case wjit.ExitReturn:")==1
-        probe.write_text(source.replace("Instr, Other","Instr, Call, Other").replace(
-            "case wjit.ExitReturn:", "case wjit.ExitCall:\n\t\tn.Call++\n\tcase wjit.ExitReturn:"))
+        probe = d / "p15dispatch.go"
+        source = probe.read_text()
+        assert source.count("Instr, Other") == 1 and source.count("case wjit.ExitReturn:") == 1
+        probe.write_text(
+            source.replace("Instr, Other", "Instr, Call, Other").replace(
+                "case wjit.ExitReturn:", "case wjit.ExitCall:\n\t\tn.Call++\n\tcase wjit.ExitReturn:"
+            )
+        )
         flags.extend(["-overlay=" + str(d / "overlay.json"), "-modfile=" + str(d / "diag.mod")])
     deps = run("go", "list", *flags, "-deps", ".").splitlines()
     assert not [

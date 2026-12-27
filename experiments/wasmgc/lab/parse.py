@@ -6,8 +6,8 @@ import subprocess as sp
 import sys
 from pathlib import Path
 
-from fixtures.build import EDGES
 from control import ROOT, dump, fixtures, sha, write_rows
+from fixtures.build import EDGES
 
 CORE = [
     "original",
@@ -34,7 +34,7 @@ def measure(work, out):
     inspect.parent.mkdir(exist_ok=True)
     sp.run(["go", "build", "-trimpath", "-o", inspect, "./cmd/inspect"], cwd=ROOT, check=True)
     neg = json.loads(sp.check_output([sys.executable, "-B", ROOT / "fixtures/negative.py"]))
-    names = {name: {"class": "ok"} for name in [*CORE,*EDGES]}
+    names = {name: {"class": "ok"} for name in [*CORE, *EDGES]}
     if (source / "renumber.wasm").exists():
         names.update({name: {"class": "ok"} for name in ["constant", "length", "renumber"]})
     for name, item in neg.items():

@@ -163,36 +163,67 @@ def spin_drop():
 # Independent review witnesses. These exercise ownership across real
 # operand-stack returns and a failed start with both a live local and global.
 def edge(name):
-    phase, void, one = sig(h("7f"),b""), sig(b"",b""), sig(b"",h("7f"))
-    node=h("5f 01 7f 01")
-    im=sec(2,blob(b"env")+blob(b"phase")+h("00 00"))
-    if name in ("owned","dirty"):
-        types=sec(1,phase,void,node,one)
-        glob=sec(6,h("63 02 01 d0 02 0b"))
-        create=h("41 15 fb 00 02 24 00")
-        extra=h("41 2a fb 00 02 21 00 00") if name=="dirty" else b""
-        work=h("41 2a fb 00 02 21 00 41 01 10 00 41 02 10 00 20 00 fb 02 02 00")
-        return magic+types+im+sec(3,u(1),u(3))+glob+sec(7,export("test",2))+h("08 01 01")+sec(10,body(create+extra,h("01 63 02")),body(work,h("01 63 02")))
-    if name in ("slot","branch"):
-        ref=(h("64 01"),)
-        types=sec(1,phase,node,sig(ref if name=="slot" else b"",ref),one)
-        callee=body(h("20 00 0f") if name=="slot" else h("41 2a fb 00 01 41 01 0d 00"))
-        construct=h("41 2a fb 00 01") if name=="slot" else b""
-        caller=body(construct+h("10 01 41 01 10 00 fb 02 01 00 41 02 10 00"))
-        return magic+types+im+sec(3,u(2),u(3))+sec(7,export("test",2))+sec(10,callee,caller)
-    if name=="startphase":
-        return magic+sec(1,phase,void,h("5f 00"))+im+sec(3,u(1))+h("08 01 01")+sec(10,body(h("fb 00 02 1a 41 01 10 00")))
-    if name in ("paddedgrow","paddedsize"):
-        code=h("3f 80 00" if name=="paddedsize" else "41 00 40 80 00")
-        return magic+sec(1,one)+sec(3,u(0))+sec(5,h("00 01"))+sec(7,export("test",0))+sec(10,body(code))
+    phase, void, one = sig(h("7f"), b""), sig(b"", b""), sig(b"", h("7f"))
+    node = h("5f 01 7f 01")
+    im = sec(2, blob(b"env") + blob(b"phase") + h("00 00"))
+    if name in ("owned", "dirty"):
+        types = sec(1, phase, void, node, one)
+        glob = sec(6, h("63 02 01 d0 02 0b"))
+        create = h("41 15 fb 00 02 24 00")
+        extra = h("41 2a fb 00 02 21 00 00") if name == "dirty" else b""
+        work = h("41 2a fb 00 02 21 00 41 01 10 00 41 02 10 00 20 00 fb 02 02 00")
+        return (
+            magic
+            + types
+            + im
+            + sec(3, u(1), u(3))
+            + glob
+            + sec(7, export("test", 2))
+            + h("08 01 01")
+            + sec(10, body(create + extra, h("01 63 02")), body(work, h("01 63 02")))
+        )
+    if name in ("slot", "branch"):
+        ref = (h("64 01"),)
+        types = sec(1, phase, node, sig(ref if name == "slot" else b"", ref), one)
+        callee = body(h("20 00 0f") if name == "slot" else h("41 2a fb 00 01 41 01 0d 00"))
+        construct = h("41 2a fb 00 01") if name == "slot" else b""
+        caller = body(construct + h("10 01 41 01 10 00 fb 02 01 00 41 02 10 00"))
+        return (
+            magic
+            + types
+            + im
+            + sec(3, u(2), u(3))
+            + sec(7, export("test", 2))
+            + sec(10, callee, caller)
+        )
+    if name == "startphase":
+        return (
+            magic
+            + sec(1, phase, void, h("5f 00"))
+            + im
+            + sec(3, u(1))
+            + h("08 01 01")
+            + sec(10, body(h("fb 00 02 1a 41 01 10 00")))
+        )
+    if name in ("paddedgrow", "paddedsize"):
+        code = h("3f 80 00" if name == "paddedsize" else "41 00 40 80 00")
+        return (
+            magic
+            + sec(1, one)
+            + sec(3, u(0))
+            + sec(5, h("00 01"))
+            + sec(7, export("test", 0))
+            + sec(10, body(code))
+        )
     raise ValueError(name)
 
-EDGES=["owned","dirty","slot","branch","startphase","paddedgrow","paddedsize"]
+
+EDGES = ["owned", "dirty", "slot", "branch", "startphase", "paddedgrow", "paddedsize"]
 
 BUILDERS = {"dense": dense, "handoff": handoff, "numeric": numeric, "ping": ping, "spin": spin_drop}
 
 
-BUILDERS.update({key:(lambda name=key:edge(name)) for key in EDGES})
+BUILDERS.update({key: (lambda name=key: edge(name)) for key in EDGES})
 
 if __name__ == "__main__":
     import argparse

@@ -2,7 +2,6 @@
 
 import csv
 import hashlib
-from functools import partial
 import importlib.util
 import json
 import os
@@ -12,6 +11,7 @@ import shutil
 import subprocess as sp
 import sys
 import time
+from functools import partial
 from pathlib import Path
 
 from build import ROOT
@@ -99,7 +99,7 @@ def run(
     guest = work / "inputs" / (case + ".wasm")
     command = [str(work / "bin" / binary), mode, action, guest.name, *map(str, args)]
     env = {"PATH": "/nonexistent", "GOMAXPROCS": str(procs), "GOGC": "100", "LANG": "C"}
-    if mode.startswith("L-") and action not in ("timed","warm","cache","batch","budget"):
+    if mode.startswith("L-") and action not in ("timed", "warm", "cache", "batch", "budget"):
         env["PRODUCTS"] = str((work / "products").resolve())
     if diagnostic:
         env["LAB_DIAGNOSTIC"] = "1"
@@ -136,7 +136,7 @@ def run(
         env=env,
         stdout=sp.PIPE,
         stderr=sp.PIPE,
-        preexec_fn=None if bench else partial(limits,as_gib),
+        preexec_fn=None if bench else partial(limits, as_gib),
         start_new_session=True,
     )
     stop = None

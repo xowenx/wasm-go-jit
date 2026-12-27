@@ -145,24 +145,35 @@ if __name__ == "__main__":
 
 # Small calls may complete without reaching a periodic check. Do not turn this
 # failure into a successful cancel. Store the exact call and rebuild outcome.
-THRESHOLDS=(0,1,64,998,999,1000,1001,2000,4096)
+THRESHOLDS = (0, 1, 64, 998, 999, 1000, 1001, 2000, 4096)
 
-def cutoff(work,out):
+
+def cutoff(work, out):
     out.mkdir(parents=True)
     for mode in ALL:
         for n in THRESHOLDS:
-            name="linear" if mode=="W-C" else "original"
-            r=run(work,mode,"precancel",name,n)
-            append(out/"events.jsonl",r)
-    write_rows(out/"results.csv",cutoff_summary(out))
+            name = "linear" if mode == "W-C" else "original"
+            r = run(work, mode, "precancel", name, n)
+            append(out / "events.jsonl", r)
+    write_rows(out / "results.csv", cutoff_summary(out))
+
 
 def cutoff_summary(out):
-    results=[]
-    for r,(mode,n) in zip(read(out/"events.jsonl"),product(ALL,THRESHOLDS),strict=True):
-        assert r["mode"]==mode and r["args"]==[n] and r["action"]=="precancel"
-        g=r["raw"]
-        if g["status"]=="PASS":
+    results = []
+    for r, (mode, n) in zip(read(out / "events.jsonl"), product(ALL, THRESHOLDS), strict=True):
+        assert r["mode"] == mode and r["args"] == [n] and r["action"] == "precancel"
+        g = r["raw"]
+        if g["status"] == "PASS":
             assert g["closed"] and g["rebuilt"] and "cancel" in g["returned_error"]
-        results.append(dict(mode=mode,n=n,status=g["status"],closed=g.get("closed",""),rebuilt=g.get("rebuilt",""),error=g.get("error",""),returned=g.get("returned_error","")))
+        results.append(
+            dict(
+                mode=mode,
+                n=n,
+                status=g["status"],
+                closed=g.get("closed", ""),
+                rebuilt=g.get("rebuilt", ""),
+                error=g.get("error", ""),
+                returned=g.get("returned_error", ""),
+            )
+        )
     return results
-
