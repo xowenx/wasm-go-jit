@@ -1,0 +1,158 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"runtime"
+	"strings"
+	"time"
+)
+
+func init() { commands["sched"] = schedule }
+
+// Independent affine composition. Does not run the measured guest's loop.
+func expectWork(n, seed uint32) uint32 {
+	a, b := uint32(1664525), uint32(1013904223)
+	for n > 0 {
+		if n&1 != 0 {
+			seed = a*seed + b
+		}
+		a, b = a*a, a*b+b
+		n >>= 1
+	}
+	return seed
+}
+
+type window struct {
+	At    int64
+	Done  int64
+	Count int
+	Last  int64
+}
+
+func schedule(s *session, a []string) {
+	kind, event := a[0], a[1]
+	closeOn := a[2] == "on"
+	n := uint32(number(a[3]))
+	require(event == "gc" || event == "cancel" || event == "pre" || event == "plain", "bad event")
+	require(kind == "work" || kind == "churn", "bad function")
+	r := s.row
+	r["kind"], r["event"], r["close_on"], r["n"] = kind, event, closeOn, n
+	s.load(closeOn)
+	g := s.instantiate("task")
+	fn := g.function(kind)
+	r["function_type"] = fmt.Sprintf("%T", fn)
+	verify := func(h *guest) {
+		if kind == "work" {
+			require(uint32(h.one(kind, 64, 17)) == expectWork(64, 17), "short work mismatch")
+		} else {
+			require(h.one(kind, 2, 17) == 72 && h.one("peek") == 37, "short churn mismatch")
+			_, err := h.call(h.ctx, h.function("release"))
+			check(err)
+			require(h.one("peek") == -1, "release mismatch")
+		}
+	}
+	verify(g)
+	ctx, cancel := context.WithCancel(g.ctx)
+	defer cancel()
+	var prior runtime.MemStats
+	runtime.ReadMemStats(&prior)
+	start := time.Now()
+	ready := make(chan struct{})
+	goCh := make(chan struct{})
+	done := make(chan struct{})
+	result := make(chan window, 1)
+	switch event {
+	case "pre":
+		cancel()
+		result <- window{At: -1, Done: -1}
+	case "plain":
+		result <- window{}
+	default:
+		go func() {
+			close(ready)
+			<-goCh
+			time.Sleep(4 * time.Millisecond)
+			w := window{At: elapsed(start)}
+			if event == "gc" {
+				runtime.GC()
+			} else {
+				cancel()
+			}
+			w.Done = elapsed(start)
+			for {
+				select {
+				case <-done:
+					result <- w
+					return
+				default:
+					w.Last = elapsed(start)
+					w.Count++
+					time.Sleep(time.Millisecond)
+				}
+			}
+		}()
+		<-ready
+	}
+	start = time.Now()
+	close(goCh)
+	v, e := g.call(ctx, fn, uint64(n), 57)
+	dur := elapsed(start)
+	close(done)
+	win := <-result
+	var after runtime.MemStats
+	runtime.ReadMemStats(&after)
+	r["call_ns"], r["window"], r["num_gc_delta"] = dur, win, after.NumGC-prior.NumGC
+	r["requested_during"] = win.At > 0 && win.At < dur
+	r["completed_during"] = win.Done > 0 && win.Done < dur
+	r["closed"] = g.m.IsClosed()
+	if g.roots != nil {
+		r["roots_after"] = g.roots()
+		require(g.roots() == 0, "temporary slots left after return")
+	}
+	if event == "cancel" && win.At < dur {
+		r["request_to_return_ns"] = dur - win.At
+	}
+	if e != nil {
+		r["returned_error"] = e.Error()
+		r["context_canceled"] = errors.Is(e, context.Canceled)
+		require(event == "pre" || (event == "cancel" && win.At < dur), "unexpected failure: %v", e)
+		require(errors.Is(e, context.Canceled) || strings.Contains(strings.ToLower(e.Error()), "cancel"), "wrong cancellation error: %v", e)
+	} else {
+		want := expectWork(n, 57)
+		if kind == "churn" {
+			want = n * (114 + n)
+		}
+		require(len(v) == 1 && uint32(v[0]) == want, "return %v want %d", v, want)
+		r["value"] = int32(v[0])
+		if kind == "churn" {
+			require(uint32(g.one("allocs")) == 4+2*n && g.one("peek") == int32(2*(n+57)-1), "dense state")
+		}
+	}
+	if g.m.IsClosed() {
+		g.clear()
+		g = s.instantiate("task")
+		verify(g)
+		r["after"] = "rebuilt"
+	} else {
+		verify(g)
+		r["after"] = "reused"
+	}
+	g.clear()
+	if event == "gc" && !(win.Done > 0 && win.Done < dur) {
+		r["coverage"] = "no completed GC within call"
+	}
+	if event == "cancel" && win.At >= dur {
+		r["coverage"] = "timer goroutine ran after call"
+	}
+	if event == "pre" || (event == "cancel" && win.At < dur) {
+		if closeOn {
+			require(e != nil && r["after"] == "rebuilt", "cancel did not close")
+		} else if strings.HasPrefix(s.mode, "J-") {
+			require(errors.Is(e, context.Canceled) && r["after"] == "reused", "context or reuse mismatch")
+		} else {
+			require(e == nil && r["after"] == "reused", "cancellation not disabled")
+		}
+	}
+}

@@ -1,0 +1,13 @@
+package main
+
+import (
+	"context"
+	wasm "modernc.org/jit/wasm"
+)
+
+func configure(ctx context.Context, mode string) (wasm.RuntimeConfig, context.Context) {
+	require(mode == "L-Q", "wrong jit/wasm mode")
+	return wasm.NewRuntimeConfigCompiler(), ctx
+}
+
+func metrics() any { return nil }

@@ -1,0 +1,18 @@
+package main
+
+import (
+	"context"
+	wasm "github.com/tetratelabs/wazero"
+)
+
+func configure(ctx context.Context, mode string) (wasm.RuntimeConfig, context.Context) {
+	switch mode {
+	case "L-I":
+		return wasm.NewRuntimeConfigInterpreter(), ctx
+	case "L-C", "W-C":
+		return wasm.NewRuntimeConfigCompiler(), ctx
+	}
+	panic("wrong wazero mode")
+}
+
+func metrics() any { return nil }
