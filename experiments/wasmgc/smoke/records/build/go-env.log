@@ -1,0 +1,8 @@
+linux
+amd64
+v1
+0
+local
+off
+
+/workspace/wasmgc/experiments/wasmgc/smoke/go.mod

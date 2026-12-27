@@ -1,0 +1,22 @@
+30545 execve("/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/qbe", ["/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/qbe", "-mode", "L-Q", "-task", "roundtrip", "-input", "/workspace/wasmgc/experiments/wasmgc/smoke/records/fixtures/exchange.wasm"], 0x7ffeb57c3af0 /* 2 vars */) = 0
+30545 clone(child_stack=0x804a3432000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x804a344e090) = 30554
+30545 clone(child_stack=0x804a346a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x804a344e890) = 30555
+30545 clone(child_stack=0x804a3466000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x804a344f090) = 30556
+30555 clone(child_stack=0x804a3498000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x804a3480090) = 30557
+30554 tgkill(30545, 30545, SIGURG <unfinished ...>
+30545 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30545, si_uid=1000} ---
+30554 <... tgkill resumed>)             = 0
+30556 clone(child_stack=0x804a3494000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x804a3480890) = 30558
+30545 tgkill(30545, 30556, SIGURG)      = 0
+30556 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30545, si_uid=1000} ---
+30558 tgkill(30545, 30545, SIGURG)      = 0
+30545 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30545, si_uid=1000} ---
+30558 tgkill(30545, 30545, SIGURG)      = 0
+30545 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30545, si_uid=1000} ---
+30545 tgkill(30545, 30558, SIGURG)      = 0
+30558 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30545, si_uid=1000} ---
+30545 tgkill(30545, 30558, SIGURG)      = 0
+30558 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30545, si_uid=1000} ---
+30556 tgkill(30545, 30545, SIGURG)      = 0
+30545 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30545, si_uid=1000} ---
+30545 exit_group(0)                     = ?

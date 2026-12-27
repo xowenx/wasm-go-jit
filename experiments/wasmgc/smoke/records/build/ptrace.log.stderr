@@ -1,0 +1,2 @@
+execve("/usr/bin/true", ["/usr/bin/true"], 0x7fff737356c0 /* 90 vars */) = 0
+exit_group(0)                           = ?

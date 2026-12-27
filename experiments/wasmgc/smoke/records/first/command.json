@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/workspace/scratch/wasmgc/smoke/w",
+    "-mode",
+    "L-C",
+    "-task",
+    "roundtrip",
+    "-input",
+    "/workspace/scratch/wasmgc/smoke/exchange.wasm"
+  ],
+  "cwd": "/workspace/wasmgc/experiments/wasmgc/smoke",
+  "PATH": "/nonexistent",
+  "sha256": "faaf048e7bcf17cb5782187b6c2b88f29c48a9fd20e15a95b2c3e1796d15a654",
+  "build": [
+    "go",
+    "build",
+    "-trimpath",
+    "-mod=readonly",
+    "-o",
+    "/workspace/scratch/wasmgc/smoke/w",
+    "."
+  ]
+}

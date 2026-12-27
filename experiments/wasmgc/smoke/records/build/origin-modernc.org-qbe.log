@@ -1,0 +1,16 @@
+{
+	"Path": "modernc.org/qbe",
+	"Version": "v0.20.5",
+	"Info": "/workspace/scratch/wasmgc/mod/cache/download/modernc.org/qbe/@v/v0.20.5.info",
+	"GoMod": "/workspace/scratch/wasmgc/mod/cache/download/modernc.org/qbe/@v/v0.20.5.mod",
+	"Zip": "/workspace/scratch/wasmgc/mod/cache/download/modernc.org/qbe/@v/v0.20.5.zip",
+	"Dir": "/workspace/scratch/wasmgc/mod/modernc.org/qbe@v0.20.5",
+	"Sum": "h1:i89+5Yik0LNnuuas/cFTNyeCIcUNgl75TlyhKCF9idM=",
+	"GoModSum": "h1:X1LpBbGm1fWRgafKzRJGayggsWXSjexan0xoUOQmmTU=",
+	"Origin": {
+		"VCS": "git",
+		"URL": "https://gitlab.com/cznic/qbe",
+		"Hash": "d0ba2b1d3cc1e5d23fdba446b39f2c8b8860d26f",
+		"Ref": "refs/tags/v0.20.5"
+	}
+}

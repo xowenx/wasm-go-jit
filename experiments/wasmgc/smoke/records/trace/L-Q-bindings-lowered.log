@@ -1,0 +1,585 @@
+30511 execve("/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/qbe", ["/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/qbe", "-mode", "L-Q", "-task", "bindings", "-input", "/workspace/wasmgc/experiments/shadow-stack/lowered.wasm", "-aux", "/workspace/wasmgc/experiments/wasmgc/smoke/abi.json"], 0x7ffe43897b30 /* 2 vars */) = 0
+30511 clone(child_stack=0x32eb6eaa0000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x32eb6eabc090) = 30512
+30511 clone(child_stack=0x32eb6ead8000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x32eb6eabc890) = 30513
+30511 clone(child_stack=0x32eb6ead4000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x32eb6eabd090) = 30514
+30513 clone(child_stack=0x32eb6eb18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x32eb6eb00090) = 30515
+30514 clone(child_stack=0x32eb6eb28000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x32eb6eb00890) = 30516
+30515 clone(child_stack=0x32eb6eb14000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x32eb6ec2e090) = 30517
+30515 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30516, SIGURG <unfinished ...>
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 <... tgkill resumed>)             = 0
+30515 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30517, SIGURG <unfinished ...>
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 <... tgkill resumed>)             = 0
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG <unfinished ...>
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 <... tgkill resumed>)             = 0
+30516 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30517, SIGURG)      = 0
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG <unfinished ...>
+30512 tgkill(30511, 30517, SIGURG)      = 0
+30517 <... tgkill resumed>)             = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30517, SIGURG <unfinished ...>
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 <... tgkill resumed>)             = 0
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30516 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30516, SIGURG)      = 0
+30516 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30514 tgkill(30511, 30511, SIGURG <unfinished ...>
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 <... tgkill resumed>)             = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG <unfinished ...>
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 <... tgkill resumed>)             = 0
+30514 tgkill(30511, 30517, SIGURG <unfinished ...>
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 <... tgkill resumed>)             = 0
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG <unfinished ...>
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 <... tgkill resumed>)             = 0
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30511, SIGURG <unfinished ...>
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 <... tgkill resumed>)             = 0
+30515 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30512 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30511 tgkill(30511, 30515, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30514, SIGURG)      = 0
+30514 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30511 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30515 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30515, SIGURG)      = 0
+30515 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG)      = 0
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 tgkill(30511, 30511, SIGURG <unfinished ...>
+30511 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30514 <... tgkill resumed>)             = 0
+30514 tgkill(30511, 30517, SIGURG)      = 0
+30517 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30511, si_uid=1000} ---
+30517 exit_group(0)                     = ?

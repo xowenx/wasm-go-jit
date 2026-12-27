@@ -1,0 +1,37 @@
+30044 execve("/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/official", ["/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/official", "-mode", "L-I", "-task", "wrong-hash", "-input", "/workspace/wasmgc/experiments/shadow-stack/lowered.wasm", "-aux", "/workspace/wasmgc/experiments/wasmgc/smoke/abi.json"], 0x7fffe6204af0 /* 2 vars */) = 0
+30044 clone(child_stack=0x46ff035a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x46ff0376090) = 30045
+30045 tgkill(30044, 30044, SIGURG)      = 0
+30044 clone(child_stack=0x46ff0392000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x46ff0376890) = 30046
+30044 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30044 clone(child_stack=0x46ff038e000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x46ff0377090) = 30047
+30046 clone(child_stack=0x46ff0418000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x46ff0400090) = 30048
+30046 tgkill(30044, 30047, SIGURG)      = 0
+30047 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30047 tgkill(30044, 30044, SIGURG)      = 0
+30048 tgkill(30044, 30046, SIGURG <unfinished ...>
+30044 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30048 <... tgkill resumed>)             = 0
+30046 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30047 tgkill(30044, 30044, SIGURG)      = 0
+30044 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30047 tgkill(30044, 30044, SIGURG)      = 0
+30044 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30047 tgkill(30044, 30044, SIGURG)      = 0
+30044 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30047 tgkill(30044, 30044, SIGURG)      = 0
+30044 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30047 tgkill(30044, 30044, SIGURG)      = 0
+30044 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30047 tgkill(30044, 30044, SIGURG)      = 0
+30044 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30048 clone(child_stack=0x46ff0500000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+30046 tgkill(30044, 30047, SIGURG)      = 0
+30047 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30048 <... clone resumed>, tls=0x46ff0377890) = 30049
+30046 tgkill(30044, 30047, SIGURG)      = 0
+30047 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30046 tgkill(30044, 30049, SIGURG)      = 0
+30049 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30044 tgkill(30044, 30048, SIGURG)      = 0
+30048 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30044, si_uid=1000} ---
+30046 exit_group(1)                     = ?

@@ -1,0 +1,14 @@
+30208 execve("/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/official", ["/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/official", "-mode", "L-C", "-task", "wrap", "-input", "/workspace/wasmgc/experiments/wasmgc/smoke/records/fixtures/wrap.wasm"], 0x7ffc01aedae0 /* 2 vars */) = 0
+30208 clone(child_stack=0x1318b1d88000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1318b1da4090) = 30215
+30208 clone(child_stack=0x1318b1dc0000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1318b1da4890) = 30216
+30215 tgkill(30208, 30208, SIGURG)      = 0
+30208 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30208, si_uid=1000} ---
+30215 tgkill(30208, 30208, SIGURG)      = 0
+30216 clone(child_stack=0x1318b1e18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+30208 clone(child_stack=0x1318b1dbc000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+30216 <... clone resumed>, tls=0x1318b1e00090) = 30217
+30208 <... clone resumed>, tls=0x1318b1da5090) = 30218
+30208 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30208, si_uid=1000} ---
+30215 tgkill(30208, 30208, SIGURG)      = 0
+30208 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30208, si_uid=1000} ---
+30208 exit_group(0)                     = ?

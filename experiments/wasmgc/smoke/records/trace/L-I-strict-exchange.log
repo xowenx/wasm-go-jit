@@ -1,0 +1,21 @@
+30070 execve("/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/official", ["/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/official", "-mode", "L-I", "-task", "strict", "-input", "/workspace/wasmgc/experiments/wasmgc/smoke/records/fixtures/exchange.wasm"], 0x7ffcfeb6b640 /* 2 vars */) = 0
+30070 clone(child_stack=0x24f21569a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x24f2156b6090) = 30078
+30070 clone(child_stack=0x24f2156d2000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x24f2156b6890) = 30079
+30070 clone(child_stack=0x24f2156ce000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x24f2156b7090) = 30080
+30079 clone(child_stack=0x24f215718000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x24f215700090) = 30081
+30081 clone(child_stack=0x24f215714000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x24f215780090) = 30082
+30078 tgkill(30070, 30070, SIGURG)      = 0
+30070 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30070, si_uid=1000} ---
+30079 tgkill(30070, 30070, SIGURG)      = 0
+30070 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30070, si_uid=1000} ---
+30080 tgkill(30070, 30079, SIGURG)      = 0
+30079 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30070, si_uid=1000} ---
+30079 tgkill(30070, 30080, SIGURG)      = 0
+30080 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30070, si_uid=1000} ---
+30081 tgkill(30070, 30079, SIGURG)      = 0
+30079 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30070, si_uid=1000} ---
+30081 tgkill(30070, 30079, SIGURG)      = 0
+30079 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30070, si_uid=1000} ---
+30081 tgkill(30070, 30079, SIGURG)      = 0
+30079 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30070, si_uid=1000} ---
+30079 exit_group(0)                     = ?

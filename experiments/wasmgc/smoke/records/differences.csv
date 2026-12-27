@@ -1,0 +1,28 @@
+mode,task,input,kind,instance,case,location,expected,observed,raw_error,log
+L-I,bindings,lowered.wasm,swap,invalid,0,0x102 call heap.next,next,value,"invalid slot assignment 17 to 2 (recovered by wazero)
+wasm stack trace:
+	heap.put(i32,i32) i32
+	.$7(i32,i32) i32",logs/L-I-bindings-lowered.jsonl
+L-I,wrong-hash,lowered.wasm,wrong-hash,left,0,host hash after return,1295462522,1295462523,"got hash 1295462523, want 1295462522",logs/L-I-wrong-hash-lowered.jsonl
+L-I,wrong-low,exchange.wasm,wrong-low,inner,0,host result[1],0x8a7850dd,0x8a7850dc,"typed exchange got [961f9530e7037329 8a7850dc] want [961f9530e7037329 8a7850dd] (recovered by wazero)
+wasm stack trace:
+	bridge.exchange(i32,i64) (i64,i32)
+	.$1(i32,i64) (i64,i32)",logs/L-I-wrong-low-exchange.jsonl
+L-C,bindings,lowered.wasm,swap,invalid,0,0x102 call heap.next,next,value,"invalid slot assignment 17 to 2 (recovered by wazero)
+wasm stack trace:
+	heap.put(i32,i32) i32
+	.$7(i32,i32) i32",logs/L-C-bindings-lowered.jsonl
+L-C,wrong-hash,lowered.wasm,wrong-hash,left,0,host hash after return,1295462522,1295462523,"got hash 1295462523, want 1295462522",logs/L-C-wrong-hash-lowered.jsonl
+L-C,strict,exchange.wasm,strict,inner,0,host result[1],0x8a7850dc,0xf7a0811c8a7850dc,"roundtrip got [961f9530e7037329 f7a0811c8a7850dc] want [961f9530e7037329 8a7850dc] (recovered by wazero)
+wasm stack trace:
+	bridge.exchange(i32,i64) (i64,i32)
+	.$1(i32,i64) (i64,i32)",logs/L-C-strict-exchange.jsonl
+L-C,wrong-low,exchange.wasm,wrong-low,inner,0,host result[1],0x8a7850dd,0x8a7850dc,"typed exchange got [961f9530e7037329 8a7850dc] want [961f9530e7037329 8a7850dd] (recovered by wazero)
+wasm stack trace:
+	bridge.exchange(i32,i64) (i64,i32)
+	.$1(i32,i64) (i64,i32)",logs/L-C-wrong-low-exchange.jsonl
+L-Q,raw,original.wasm,decode,,,0x0b,0x60,0x5e,malformed module: offset 0xb: malformed function type,logs/L-Q-raw-original.jsonl
+L-Q,raw,trap.wasm,decode,,,0x0b,0x60,0x5e,malformed module: offset 0xb: malformed function type,logs/L-Q-raw-trap.jsonl
+L-Q,bindings,lowered.wasm,swap,invalid,0,0x102 call heap.next,next,value,invalid slot assignment 17 to 2,logs/L-Q-bindings-lowered.jsonl
+L-Q,wrong-hash,lowered.wasm,wrong-hash,left,0,host hash after return,1295462522,1295462523,"got hash 1295462523, want 1295462522",logs/L-Q-wrong-hash-lowered.jsonl
+L-Q,wrong-low,exchange.wasm,wrong-low,inner,0,host result[1],0x8a7850dd,0x8a7850dc,typed exchange got [961f9530e7037329 8a7850dc] want [961f9530e7037329 8a7850dd],logs/L-Q-wrong-low-exchange.jsonl
