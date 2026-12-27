@@ -1,0 +1,25 @@
+BUILD instrumented-host elapsed_ns 870020783 exit 0 maxrss_kib 84340 cache <lab>/cache/p7-control go build -pgo=off -o <lab>/work/control/perf <lab>/work/control/perf.go
+5979568 work/control/perf
+
+real	0m0.079s
+user	0m0.049s
+sys	0m0.028s
+
+real	0m0.038s
+user	0m0.026s
+sys	0m0.011s
+Go cache before
+4.0K	<lab>/cache/p7-memory
+BUILD memory elapsed_ns 56117503835 exit 0 maxrss_kib 1320488 cache <lab>/cache/p7-memory go build -pgo=off -o <lab>/work/test7 cmd/compile
+work/test7: go1.27.5
+	path	cmd/compile
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+39084057 work/test7
+
+There is no dynamic section in this file.
+232M	<lab>/cache/p7-memory

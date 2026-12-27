@@ -1,0 +1,11 @@
+test_attempt_only (__main__.Evidence.test_attempt_only) ... ok
+test_counter_only_exit (__main__.Evidence.test_counter_only_exit) ... ok
+test_lost_entry_is_not_native (__main__.Evidence.test_lost_entry_is_not_native) ... ok
+test_osr_is_not_native_from_entry (__main__.Evidence.test_osr_is_not_native_from_entry) ... ok
+test_resume_and_instruction_exit (__main__.Evidence.test_resume_and_instruction_exit) ... ok
+test_unresolved_dispatch (__main__.Evidence.test_unresolved_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

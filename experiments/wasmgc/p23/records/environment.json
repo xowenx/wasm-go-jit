@@ -1,0 +1,26 @@
+{
+  "go": "go version go1.27.5 linux/amd64",
+  "moon": [
+    "moon 0.1.20261218 (6ec65ea 2026-12-18)",
+    "moonc v1.0.0-rc3+59b6157b9 (2026-12-22)",
+    "moonrun 0.1.20261218 (6ec65ea 2026-12-18)"
+  ],
+  "node": "v24.22.3",
+  "python": "3.12.14",
+  "os": "Linux",
+  "arch": "x86_64",
+  "kernel": "6.18.64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_max": "400000 100000",
+  "memory_max": "17179869184",
+  "go_env": {
+    "CGO_ENABLED": "0",
+    "GOMAXPROCS": "4",
+    "GOAMD64": "v1",
+    "GOFLAGS": "",
+    "GOEXPERIMENT": "",
+    "GOTOOLCHAIN": "local",
+    "GOENV": "off",
+    "GOWORK": "off"
+  }
+}

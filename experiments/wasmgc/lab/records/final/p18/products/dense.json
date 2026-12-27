@@ -1,0 +1,768 @@
+{
+  "InputSHA": "54722a06c282f91f2cad53890b2a4acd2eca24397f65fa2e7b023ca7debdeffe",
+  "OutputSHA": "c0ad4aad2f678a5f522c4cb59faec781ab1fd5e4b4a4a3faa988f5592ccae80d",
+  "ManifestSHA": "f999f2cb451f4beaa7e5bac7c71a685bbb135a4bb0922fa19f7fa46be6d64546",
+  "Manifest": {
+    "Canonical": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "Version": "wasmgc-lab/1",
+    "Imports": [
+      {
+        "Module": "__gc_lab",
+        "Name": "new_0",
+        "Operation": "new",
+        "Type": 0,
+        "Field": -1,
+        "In": 3,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "drop",
+        "Operation": "drop",
+        "Type": -1,
+        "Field": -1,
+        "In": 2,
+        "Out": 0
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "copy",
+        "Operation": "copy",
+        "Type": -1,
+        "Field": -1,
+        "In": 2,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "set_0_1",
+        "Operation": "set",
+        "Type": 0,
+        "Field": 1,
+        "In": 3,
+        "Out": 0
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "get_0_1",
+        "Operation": "get",
+        "Type": 0,
+        "Field": 1,
+        "In": 2,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "equal",
+        "Operation": "equal",
+        "Type": -1,
+        "Field": -1,
+        "In": 3,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "global_write_0",
+        "Operation": "global_write",
+        "Type": -1,
+        "Field": 0,
+        "In": 2,
+        "Out": 0
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "global_read_0",
+        "Operation": "global_read",
+        "Type": -1,
+        "Field": 0,
+        "In": 1,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "get_0_0",
+        "Operation": "get",
+        "Type": 0,
+        "Field": 0,
+        "In": 2,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "is_null",
+        "Operation": "is_null",
+        "Type": -1,
+        "Field": -1,
+        "In": 2,
+        "Out": 1
+      }
+    ],
+    "Types": [
+      {
+        "Kind": 95,
+        "Fields": [
+          {
+            "T": "i32",
+            "Mutable": false
+          },
+          {
+            "T": "ref null 0",
+            "Mutable": true
+          }
+        ]
+      },
+      {
+        "Kind": 96,
+        "Fields": null
+      },
+      {
+        "Kind": 96,
+        "Fields": null
+      },
+      {
+        "Kind": 96,
+        "Fields": null
+      }
+    ],
+    "Globals": [
+      "ref null 0",
+      "i32"
+    ]
+  },
+  "Types": [
+    -1,
+    0,
+    1,
+    2
+  ],
+  "Functions": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "Positions": [
+    {
+      "Source": 115,
+      "End": 117,
+      "StartPC": 334,
+      "EndPC": 336,
+      "Function": 0
+    },
+    {
+      "Source": 117,
+      "End": 119,
+      "StartPC": 336,
+      "EndPC": 338,
+      "Function": 0
+    },
+    {
+      "Source": 119,
+      "End": 121,
+      "StartPC": 338,
+      "EndPC": 340,
+      "Function": 0
+    },
+    {
+      "Source": 121,
+      "End": 123,
+      "StartPC": 340,
+      "EndPC": 342,
+      "Function": 0
+    },
+    {
+      "Source": 123,
+      "End": 124,
+      "StartPC": 342,
+      "EndPC": 343,
+      "Function": 0
+    },
+    {
+      "Source": 124,
+      "End": 126,
+      "StartPC": 343,
+      "EndPC": 345,
+      "Function": 0
+    },
+    {
+      "Source": 126,
+      "End": 128,
+      "StartPC": 345,
+      "EndPC": 347,
+      "Function": 0
+    },
+    {
+      "Source": 128,
+      "End": 130,
+      "StartPC": 347,
+      "EndPC": 349,
+      "Function": 0
+    },
+    {
+      "Source": 130,
+      "End": 131,
+      "StartPC": 349,
+      "EndPC": 350,
+      "Function": 0
+    },
+    {
+      "Source": 131,
+      "End": 133,
+      "StartPC": 350,
+      "EndPC": 352,
+      "Function": 0
+    },
+    {
+      "Source": 133,
+      "End": 136,
+      "StartPC": 352,
+      "EndPC": 357,
+      "Function": 0
+    },
+    {
+      "Source": 136,
+      "End": 138,
+      "StartPC": 357,
+      "EndPC": 366,
+      "Function": 0
+    },
+    {
+      "Source": 138,
+      "End": 140,
+      "StartPC": 366,
+      "EndPC": 368,
+      "Function": 0
+    },
+    {
+      "Source": 140,
+      "End": 142,
+      "StartPC": 368,
+      "EndPC": 370,
+      "Function": 0
+    },
+    {
+      "Source": 142,
+      "End": 143,
+      "StartPC": 370,
+      "EndPC": 371,
+      "Function": 0
+    },
+    {
+      "Source": 143,
+      "End": 145,
+      "StartPC": 371,
+      "EndPC": 373,
+      "Function": 0
+    },
+    {
+      "Source": 145,
+      "End": 146,
+      "StartPC": 373,
+      "EndPC": 374,
+      "Function": 0
+    },
+    {
+      "Source": 146,
+      "End": 148,
+      "StartPC": 374,
+      "EndPC": 381,
+      "Function": 0
+    },
+    {
+      "Source": 148,
+      "End": 151,
+      "StartPC": 381,
+      "EndPC": 386,
+      "Function": 0
+    },
+    {
+      "Source": 151,
+      "End": 153,
+      "StartPC": 386,
+      "EndPC": 395,
+      "Function": 0
+    },
+    {
+      "Source": 153,
+      "End": 155,
+      "StartPC": 395,
+      "EndPC": 402,
+      "Function": 0
+    },
+    {
+      "Source": 155,
+      "End": 157,
+      "StartPC": 402,
+      "EndPC": 409,
+      "Function": 0
+    },
+    {
+      "Source": 157,
+      "End": 161,
+      "StartPC": 409,
+      "EndPC": 414,
+      "Function": 0
+    },
+    {
+      "Source": 161,
+      "End": 163,
+      "StartPC": 414,
+      "EndPC": 421,
+      "Function": 0
+    },
+    {
+      "Source": 163,
+      "End": 167,
+      "StartPC": 421,
+      "EndPC": 426,
+      "Function": 0
+    },
+    {
+      "Source": 167,
+      "End": 169,
+      "StartPC": 426,
+      "EndPC": 433,
+      "Function": 0
+    },
+    {
+      "Source": 169,
+      "End": 170,
+      "StartPC": 433,
+      "EndPC": 438,
+      "Function": 0
+    },
+    {
+      "Source": 170,
+      "End": 171,
+      "StartPC": 438,
+      "EndPC": 439,
+      "Function": 0
+    },
+    {
+      "Source": 171,
+      "End": 173,
+      "StartPC": 439,
+      "EndPC": 441,
+      "Function": 0
+    },
+    {
+      "Source": 173,
+      "End": 174,
+      "StartPC": 441,
+      "EndPC": 442,
+      "Function": 0
+    },
+    {
+      "Source": 174,
+      "End": 175,
+      "StartPC": 442,
+      "EndPC": 443,
+      "Function": 0
+    },
+    {
+      "Source": 175,
+      "End": 177,
+      "StartPC": 443,
+      "EndPC": 450,
+      "Function": 0
+    },
+    {
+      "Source": 177,
+      "End": 181,
+      "StartPC": 450,
+      "EndPC": 455,
+      "Function": 0
+    },
+    {
+      "Source": 181,
+      "End": 183,
+      "StartPC": 455,
+      "EndPC": 462,
+      "Function": 0
+    },
+    {
+      "Source": 183,
+      "End": 184,
+      "StartPC": 462,
+      "EndPC": 467,
+      "Function": 0
+    },
+    {
+      "Source": 184,
+      "End": 185,
+      "StartPC": 467,
+      "EndPC": 468,
+      "Function": 0
+    },
+    {
+      "Source": 185,
+      "End": 187,
+      "StartPC": 468,
+      "EndPC": 470,
+      "Function": 0
+    },
+    {
+      "Source": 187,
+      "End": 188,
+      "StartPC": 470,
+      "EndPC": 471,
+      "Function": 0
+    },
+    {
+      "Source": 188,
+      "End": 189,
+      "StartPC": 471,
+      "EndPC": 472,
+      "Function": 0
+    },
+    {
+      "Source": 189,
+      "End": 191,
+      "StartPC": 472,
+      "EndPC": 479,
+      "Function": 0
+    },
+    {
+      "Source": 191,
+      "End": 193,
+      "StartPC": 479,
+      "EndPC": 484,
+      "Function": 0
+    },
+    {
+      "Source": 193,
+      "End": 195,
+      "StartPC": 484,
+      "EndPC": 486,
+      "Function": 0
+    },
+    {
+      "Source": 195,
+      "End": 197,
+      "StartPC": 486,
+      "EndPC": 488,
+      "Function": 0
+    },
+    {
+      "Source": 197,
+      "End": 198,
+      "StartPC": 488,
+      "EndPC": 489,
+      "Function": 0
+    },
+    {
+      "Source": 198,
+      "End": 200,
+      "StartPC": 489,
+      "EndPC": 491,
+      "Function": 0
+    },
+    {
+      "Source": 200,
+      "End": 202,
+      "StartPC": 491,
+      "EndPC": 493,
+      "Function": 0
+    },
+    {
+      "Source": 202,
+      "End": 204,
+      "StartPC": 493,
+      "EndPC": 502,
+      "Function": 0
+    },
+    {
+      "Source": 204,
+      "End": 206,
+      "StartPC": 502,
+      "EndPC": 504,
+      "Function": 0
+    },
+    {
+      "Source": 206,
+      "End": 208,
+      "StartPC": 504,
+      "EndPC": 513,
+      "Function": 0
+    },
+    {
+      "Source": 208,
+      "End": 210,
+      "StartPC": 513,
+      "EndPC": 515,
+      "Function": 0
+    },
+    {
+      "Source": 210,
+      "End": 212,
+      "StartPC": 515,
+      "EndPC": 520,
+      "Function": 0
+    },
+    {
+      "Source": 212,
+      "End": 216,
+      "StartPC": 520,
+      "EndPC": 525,
+      "Function": 0
+    },
+    {
+      "Source": 216,
+      "End": 217,
+      "StartPC": 525,
+      "EndPC": 526,
+      "Function": 0
+    },
+    {
+      "Source": 217,
+      "End": 219,
+      "StartPC": 526,
+      "EndPC": 531,
+      "Function": 0
+    },
+    {
+      "Source": 219,
+      "End": 223,
+      "StartPC": 531,
+      "EndPC": 536,
+      "Function": 0
+    },
+    {
+      "Source": 223,
+      "End": 227,
+      "StartPC": 536,
+      "EndPC": 541,
+      "Function": 0
+    },
+    {
+      "Source": 227,
+      "End": 228,
+      "StartPC": 541,
+      "EndPC": 542,
+      "Function": 0
+    },
+    {
+      "Source": 228,
+      "End": 230,
+      "StartPC": 542,
+      "EndPC": 544,
+      "Function": 0
+    },
+    {
+      "Source": 230,
+      "End": 232,
+      "StartPC": 544,
+      "EndPC": 546,
+      "Function": 0
+    },
+    {
+      "Source": 232,
+      "End": 234,
+      "StartPC": 546,
+      "EndPC": 548,
+      "Function": 0
+    },
+    {
+      "Source": 234,
+      "End": 235,
+      "StartPC": 548,
+      "EndPC": 549,
+      "Function": 0
+    },
+    {
+      "Source": 235,
+      "End": 237,
+      "StartPC": 549,
+      "EndPC": 551,
+      "Function": 0
+    },
+    {
+      "Source": 237,
+      "End": 239,
+      "StartPC": 551,
+      "EndPC": 553,
+      "Function": 0
+    },
+    {
+      "Source": 239,
+      "End": 240,
+      "StartPC": 553,
+      "EndPC": 554,
+      "Function": 0
+    },
+    {
+      "Source": 240,
+      "End": 241,
+      "StartPC": 554,
+      "EndPC": 555,
+      "Function": 0
+    },
+    {
+      "Source": 241,
+      "End": 243,
+      "StartPC": 555,
+      "EndPC": 557,
+      "Function": 0
+    },
+    {
+      "Source": 243,
+      "End": 244,
+      "StartPC": 557,
+      "EndPC": 572,
+      "Function": 0
+    },
+    {
+      "Source": 246,
+      "End": 248,
+      "StartPC": 574,
+      "EndPC": 579,
+      "Function": 1
+    },
+    {
+      "Source": 248,
+      "End": 249,
+      "StartPC": 579,
+      "EndPC": 584,
+      "Function": 1
+    },
+    {
+      "Source": 249,
+      "End": 251,
+      "StartPC": 584,
+      "EndPC": 586,
+      "Function": 1
+    },
+    {
+      "Source": 251,
+      "End": 253,
+      "StartPC": 586,
+      "EndPC": 588,
+      "Function": 1
+    },
+    {
+      "Source": 253,
+      "End": 254,
+      "StartPC": 588,
+      "EndPC": 589,
+      "Function": 1
+    },
+    {
+      "Source": 254,
+      "End": 256,
+      "StartPC": 589,
+      "EndPC": 594,
+      "Function": 1
+    },
+    {
+      "Source": 256,
+      "End": 260,
+      "StartPC": 594,
+      "EndPC": 599,
+      "Function": 1
+    },
+    {
+      "Source": 260,
+      "End": 262,
+      "StartPC": 599,
+      "EndPC": 604,
+      "Function": 1
+    },
+    {
+      "Source": 262,
+      "End": 266,
+      "StartPC": 604,
+      "EndPC": 609,
+      "Function": 1
+    },
+    {
+      "Source": 266,
+      "End": 270,
+      "StartPC": 609,
+      "EndPC": 614,
+      "Function": 1
+    },
+    {
+      "Source": 270,
+      "End": 271,
+      "StartPC": 614,
+      "EndPC": 615,
+      "Function": 1
+    },
+    {
+      "Source": 271,
+      "End": 272,
+      "StartPC": 615,
+      "EndPC": 616,
+      "Function": 1
+    },
+    {
+      "Source": 272,
+      "End": 273,
+      "StartPC": 616,
+      "EndPC": 617,
+      "Function": 1
+    },
+    {
+      "Source": 275,
+      "End": 277,
+      "StartPC": 619,
+      "EndPC": 621,
+      "Function": 2
+    },
+    {
+      "Source": 277,
+      "End": 278,
+      "StartPC": 621,
+      "EndPC": 622,
+      "Function": 2
+    },
+    {
+      "Source": 280,
+      "End": 282,
+      "StartPC": 624,
+      "EndPC": 626,
+      "Function": 3
+    },
+    {
+      "Source": 282,
+      "End": 284,
+      "StartPC": 626,
+      "EndPC": 631,
+      "Function": 3
+    },
+    {
+      "Source": 284,
+      "End": 285,
+      "StartPC": 631,
+      "EndPC": 632,
+      "Function": 3
+    },
+    {
+      "Source": 287,
+      "End": 289,
+      "StartPC": 634,
+      "EndPC": 639,
+      "Function": 4
+    },
+    {
+      "Source": 289,
+      "End": 293,
+      "StartPC": 639,
+      "EndPC": 644,
+      "Function": 4
+    },
+    {
+      "Source": 293,
+      "End": 294,
+      "StartPC": 644,
+      "EndPC": 645,
+      "Function": 4
+    }
+  ]
+}

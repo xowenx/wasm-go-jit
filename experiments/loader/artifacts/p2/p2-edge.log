@@ -1,0 +1,9 @@
+dyn/frames.Outer codeMap=4096 dataMap=4096 pclntab=1380 mapping=r-xp
+meta Outer deferreturn=0x6e
+meta Inner deferreturn=0x67
+meta recurse deferreturn=0x173
+meta LoopRecover deferreturn=0x98
+LoopRecover deferreturn static=0x98 dynamic=0x98
+static 801
+dynamic 801
+PASS LoopRecover

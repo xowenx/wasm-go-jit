@@ -1,0 +1,12 @@
+51975 execve("/workspace/scratch/wasmgc/try6/bin/j", ["/workspace/scratch/wasmgc/try6/b"..., "J-I", "compare", "original.wasm", "original.plan"], 0x7ffd10a6a6a0 /* 4 vars */) = 0
+51975 clone(child_stack=0x2f146d30e000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2f146d32c090) = 51976
+51975 clone(child_stack=0x2f146d348000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2f146d32c890) = 51977
+51976 tgkill(51975, 51975, SIGURG)      = 0
+51975 clone(child_stack=0x2f146d344000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2f146d32d090) = 51978
+51975 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51975, si_uid=1000} ---
+51977 clone(child_stack=0x2f146d398000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2f146d380090) = 51979
+51979 clone(child_stack=0x2f146d394000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2f146d400090) = 51980
+51976 tgkill(51975, 51975, SIGURG <unfinished ...>
+51975 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51975, si_uid=1000} ---
+51976 <... tgkill resumed>)             = 0
+51975 exit_group(0)                     = ?

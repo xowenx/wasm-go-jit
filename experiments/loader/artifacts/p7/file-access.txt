@@ -1,0 +1,43 @@
+[p7-mem-normal-trace.strace]
+entry=test7 execve=1 fork_or_vfork=0 clone_calls=5 nonthread_clones=0
+matched_artifact_or_write_flags=0
+mprotect_read_exec=3
+1 openat O_RDONLY /sys/kernel/mm/transparent_hugepage/hpage_pmd_size
+1 openat O_RDONLY /proc/self/cgroup
+1 openat O_RDONLY /proc/self/mountinfo
+1 openat O_RDONLY /sys/fs/cgroup/cpu.max
+1 readlinkat /proc/self/exe
+1 openat O_RDONLY <lab>/work/test7
+
+[p7-mem-noinline-trace.strace]
+entry=test7 execve=1 fork_or_vfork=0 clone_calls=5 nonthread_clones=0
+matched_artifact_or_write_flags=0
+mprotect_read_exec=3
+1 openat O_RDONLY /sys/kernel/mm/transparent_hugepage/hpage_pmd_size
+1 openat O_RDONLY /proc/self/cgroup
+1 openat O_RDONLY /proc/self/mountinfo
+1 openat O_RDONLY /sys/fs/cgroup/cpu.max
+1 readlinkat /proc/self/exe
+1 openat O_RDONLY <lab>/work/test7
+
+[guard/p7-mem-normal-trace.strace]
+entry=test7 execve=1 fork_or_vfork=0 clone_calls=5 nonthread_clones=0
+matched_artifact_or_write_flags=0
+mprotect_read_exec=3
+1 openat O_RDONLY /sys/kernel/mm/transparent_hugepage/hpage_pmd_size
+1 openat O_RDONLY /proc/self/cgroup
+1 openat O_RDONLY /proc/self/mountinfo
+1 openat O_RDONLY /sys/fs/cgroup/cpu.max
+1 readlinkat /proc/self/exe
+1 openat O_RDONLY <lab>/work/test7
+
+[guard/p7-mem-noinline-trace.strace]
+entry=test7 execve=1 fork_or_vfork=0 clone_calls=5 nonthread_clones=0
+matched_artifact_or_write_flags=0
+mprotect_read_exec=3
+1 openat O_RDONLY /sys/kernel/mm/transparent_hugepage/hpage_pmd_size
+1 openat O_RDONLY /proc/self/cgroup
+1 openat O_RDONLY /proc/self/mountinfo
+1 openat O_RDONLY /sys/fs/cgroup/cpu.max
+1 readlinkat /proc/self/exe
+1 openat O_RDONLY <lab>/work/test7

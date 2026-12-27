@@ -1,0 +1,4 @@
+api A result=42 bad_input=rejected
+api B result=42 bad_input=rejected
+api C result=43 bad_input=rejected
+PASS API escaped_B=102

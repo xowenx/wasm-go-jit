@@ -1,0 +1,13 @@
+602 9 original.wasm 7 4 115
+642 9 trap.wasm 7 5 130
+../../shadow-stack/nodes.wasm revalidate: unsupported at 0xb1: initializer opcode 0xfb
+$Scratch/inputs/explicit-rec.wasm revalidate: unsupported at 0xb1: initializer opcode 0xfb
+fixtures/dense.wasm revalidate: unsupported at 0x10d: initializer opcode 0x0
+441 8 handoff.wasm 5 4 95
+77 0 numeric.wasm 2 1 49
+73 1 ping.wasm 2 1 54
+212 5 spin.wasm 3 1 63
+449 0 cold.wasm 1 24 187
+../direct/fixtures/objects.wasm revalidate: unsupported at 0xe0: initializer opcode 0x0
+98 2 small.wasm 2 1 39
+103 2 startfail.wasm 2 1 39

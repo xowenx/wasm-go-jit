@@ -1,0 +1,31 @@
+host exe_bytes 39108971 sha256 2f5bc040af92bea1b7cdd12bf023243e26f44271e326da36d132bb4f1855bd03 index_bytes 1704809 index_sha256 382e52c511e775a1972a0d680fa4c3beef92940437d9e7c999031aa25d0c8d2f
+host elf normal ELF_equal 32223 ABC=PASS
+host elf noinline ELF_equal 32223 ABC=PASS
+host full normal ELF_equal 32223 ABC=PASS
+host full noinline ELF_equal 32223 ABC=PASS
+host note normal ELF_equal 32223 ABC=PASS
+host note noinline ELF_equal 32223 ABC=PASS
+host distinct_stdout_addresses 1
+host generation_ns 98031532 155476503 129781756 111243465 113533987 112300669 111546560 101203026 177916002 102999883 141007506
+pie exe_bytes 42755527 sha256 d106af114ad0cc48068b97ed678ef882d8f1ad9777d81028c697bfd8723209f5 index_bytes 1704809 index_sha256 f308f190e09269aa0ebb9bf172c898ff8d182428372bf5db8209e41c297ec194
+pie elf addresses_only ELF_equal 32223 execution_rejected
+pie elf addresses_only ELF_equal 32223 execution_rejected
+pie full addresses_only ELF_equal 32223 execution_rejected
+pie full addresses_only ELF_equal 32223 execution_rejected
+pie note addresses_only ELF_equal 32223 execution_rejected
+pie note addresses_only ELF_equal 32223 execution_rejected
+pie distinct_stdout_addresses 6
+pie generation_ns 113457512 111248916 98642714 110397390 117554756 228680846 118899338 104739045 105189887 115988841 113823198
+rejected full different_build stale build ID
+rejected full wrong_abi ABI mismatch
+rejected full wrong_delta address mismatch for os.Stderr
+rejected full missing_required missing required symbol runtime.lock
+rejected full truncated short name
+rejected full pin sidecar digest mismatch
+rejected note different_build stale build ID
+rejected note wrong_abi ABI mismatch
+rejected note wrong_delta address mismatch for os.Stderr
+rejected note missing_required missing required symbol runtime.lock
+rejected note truncated short name
+rejected note pin sidecar digest mismatch
+rejected full wrong_host_digest host hash mismatch

@@ -1,0 +1,233 @@
+// One backend per binary. The guest process never compiles a Go program.
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"runtime"
+	"runtime/debug"
+	"strconv"
+	"strings"
+	"time"
+
+	wasm "lab.local/backend"
+	"lab.local/backend/api"
+)
+
+type fields = map[string]any
+type guest struct {
+	m       api.Module
+	ctx     context.Context
+	enter   func(context.Context) (context.Context, func(error))
+	release func()
+	roots   func() int
+	payload any
+}
+type session struct {
+	wire          []byte
+	compiledCache wasm.CompilationCache
+	ctx           context.Context
+	mode          string
+	runtime       wasm.Runtime
+	mod           wasm.CompiledModule
+	raw           []byte
+	row           fields
+	input         string
+	phase         func(context.Context, api.Module, uint32)
+	install       func(*session, []byte) []byte
+	prepare       func(string) (context.Context, func(*guest, error))
+	hosts         any
+	audit         func()
+	testBindings  bool
+	callbacks     int
+	probe         any
+	stats         func() fields
+	begin         time.Time
+	diagnostic    bool
+}
+
+var stage string
+var base = context.Background()
+var enableLower func(*session)
+var listener func(context.Context, *session) context.Context
+var commands = map[string]func(*session, []string){}
+
+func require(cond bool, info string, args ...any) {
+	if !cond {
+		panic(fmt.Sprintf(info, args...))
+	}
+}
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+func number(s string) int       { z, e := strconv.Atoi(s); check(e); return z }
+func digest(b []byte) string    { return fmt.Sprintf("%x", sha256.Sum256(b)) }
+func elapsed(t time.Time) int64 { return time.Since(t).Nanoseconds() }
+func (s *session) load(closeOn bool) {
+	stage = "runtime"
+	t := time.Now()
+	cfg, ctx := configure(base, s.mode)
+	if listener != nil && s.diagnostic {
+		ctx = listener(ctx, s)
+	}
+	s.ctx = ctx
+	if s.compiledCache != nil {
+		cfg = cfg.WithCompilationCache(s.compiledCache)
+	}
+	s.runtime = wasm.NewRuntimeWithConfig(ctx, cfg.WithCloseOnContextDone(closeOn))
+	s.begin = time.Now()
+	s.row["runtime_ns"] = s.begin.Sub(t).Nanoseconds()
+	raw := s.raw
+	if strings.HasPrefix(s.mode, "L-") {
+		require(enableLower != nil, "lowering unavailable")
+		enableLower(s)
+		raw = s.install(s, raw)
+	} else if s.phase != nil {
+		stage = "host"
+		now := time.Now()
+		_, err := s.runtime.NewHostModuleBuilder("env").NewFunctionBuilder().
+			WithGoModuleFunction(api.GoModuleFunc(func(x context.Context, m api.Module, v []uint64) {
+				if s.diagnostic {
+					captureStack(s)
+				}
+				s.phase(x, m, uint32(v[0]))
+			}), []byte{api.ValueTypeI32}, nil).Export("phase").Instantiate(ctx)
+		check(err)
+		s.row["host_ns"] = elapsed(now)
+	}
+	s.wire = raw
+	stage = "compile"
+	start := time.Now()
+	var err error
+	s.mod, err = s.runtime.CompileModule(ctx, raw)
+	s.row["compile_ns"] = elapsed(start)
+	check(err)
+	if s.audit != nil {
+		stage = "compiled imports"
+		t := time.Now()
+		s.audit()
+		s.row["audit_ns"] = elapsed(t)
+	}
+}
+func (s *session) instantiate(name string) *guest {
+	g, err := s.tryInstance(name)
+	check(err)
+	return g
+}
+func (s *session) tryInstance(name string) (*guest, error) {
+	stage = "instantiate/start"
+	ctx := s.ctx
+	var complete func(*guest, error)
+	if s.prepare != nil {
+		ctx, complete = s.prepare(name)
+	}
+	g := &guest{ctx: ctx}
+	t := time.Now()
+	m, err := s.runtime.InstantiateModule(ctx, s.mod, wasm.NewModuleConfig().WithName(name).WithStartFunctions())
+	if _, ok := s.row["instantiate_ns"]; !ok {
+		s.row["instantiate_ns"] = elapsed(t)
+	}
+	if err == nil {
+		g.m = m
+	}
+	if complete != nil {
+		complete(g, err)
+	}
+	if err == nil {
+		stage = "call"
+	}
+	return g, err
+}
+func (g *guest) function(name string) api.Function {
+	f := g.m.ExportedFunction(name)
+	if f == nil {
+		panic("missing function " + name)
+	}
+	return f
+}
+func (g *guest) call(ctx context.Context, fn api.Function, args ...uint64) (v []uint64, err error) {
+	if g.enter != nil {
+		var end func(error)
+		ctx, end = g.enter(ctx)
+		defer func() { end(err) }()
+	}
+	return fn.Call(ctx, args...)
+}
+func (g *guest) one(name string, args ...uint64) int32 {
+	vals, e := g.call(g.ctx, g.function(name), args...)
+	check(e)
+	if len(vals) != 1 {
+		panic("result arity " + name)
+	}
+	return int32(vals[0])
+}
+func (g *guest) clear() {
+	// Poll cancellation can close the instance without removing its runtime name.
+	if g.m != nil {
+		check(g.m.Close(g.ctx))
+	}
+	if g.release != nil {
+		g.release()
+	}
+}
+func (s *session) terminate() {
+	stage = "close"
+	if s.mod != nil {
+		check(s.mod.Close(s.ctx))
+	}
+	if s.runtime != nil {
+		check(s.runtime.Close(s.ctx))
+		if s.compiledCache != nil {
+			check(s.compiledCache.Close(s.ctx))
+		}
+	}
+}
+func main() {
+	entry := time.Now()
+	a := os.Args[1:]
+	mode, action := a[0], a[1]
+	row := fields{"mode": mode, "action": action, "status": "PASS", "P": runtime.GOMAXPROCS(0)}
+	var s *session
+	defer func() {
+		if s != nil && s.stats != nil {
+			row["root_summary"] = s.stats()
+		}
+		if e := recover(); e != nil {
+			row["status"] = "FAIL"
+			row["stage"] = stage
+			row["error"] = fmt.Sprint(e)
+			row["stack"] = string(debug.Stack())
+		}
+		row["execution"] = metrics()
+		check(json.NewEncoder(os.Stdout).Encode(row))
+		if row["status"] == "FAIL" {
+			os.Exit(1)
+		}
+	}()
+	stage = "read"
+	input, e := os.ReadFile(a[2])
+	check(e)
+	s = &session{row: row, mode: mode, raw: input, input: a[2], diagnostic: os.Getenv("LAB_DIAGNOSTIC") == "1"}
+	s.row["bytes"] = len(input)
+	row["entry_wall"] = entry.UnixNano()
+	row["read_setup_ns"] = elapsed(entry)
+	run, ok := commands[action]
+	require(ok, "unknown action %s", action)
+	run(s, a[3:])
+	s.terminate()
+	row["source_sha256"] = digest(input)
+}
+
+func captureStack(s *session) {
+	if _, ok := s.row["stack_evidence"]; ok {
+		return
+	}
+	var buf [16384]byte
+	n := runtime.Stack(buf[:], false)
+	s.row["stack_evidence"] = string(buf[:n])
+}

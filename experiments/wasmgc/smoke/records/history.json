@@ -1,0 +1,24 @@
+{
+  "cases": "seed=140127 calls=1602 error_minus_1=147 error_minus_2=258 hot_work_sum=-9675339504",
+  "groups": [
+    "v8-default",
+    "quick-compiler",
+    "quick-interpreter",
+    "wgc-interpreter",
+    "wgc-compiler",
+    "wazero-interpreter",
+    "wazero-compiler",
+    "wago-native"
+  ],
+  "limit.wasm": {
+    "max": null,
+    "min": 1,
+    "section_payload_offset": 80
+  },
+  "linear": "cmp repo=limit.wasm target=wasm bytes= 2086 sha256= d237829c15962b74120af91574acd11593d41507dd11e3f12b29fcd4cdecfe2d",
+  "memory.wasm": {
+    "max": null,
+    "min": 1,
+    "section_payload_offset": 22
+  }
+}

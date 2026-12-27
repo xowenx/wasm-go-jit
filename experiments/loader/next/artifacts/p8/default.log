@@ -1,0 +1,32 @@
+go1.27.5 GOMAXPROCS=1
+trial dynamic_Hold_00 entry=0x40884000 pre=true post=true live=true identity=true release=1 answer=12215523583799551449 ns=1145064206
+trial static_Hold_00 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=12215523583799551449 ns=1181307573
+trial dynamic_Drop_00 entry=0x408840e0 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1272669692
+trial static_Drop_00 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1114629036
+trial dynamic_Early_00 entry=0x40884180 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1137255934
+trial static_Early_00 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1159560433
+trial static_Hold_01 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=7180828263034897372 ns=1126591516
+trial dynamic_Hold_01 entry=0x40884000 pre=true post=true live=true identity=true release=1 answer=7180828263034897372 ns=1117094018
+trial static_Drop_01 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=1113675300
+trial dynamic_Drop_01 entry=0x408840e0 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=1149687483
+trial static_Early_01 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=1149395365
+trial dynamic_Early_01 entry=0x40884180 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=1084534286
+trial dynamic_Hold_02 entry=0x40884000 pre=true post=true live=true identity=true release=1 answer=2146132942270243295 ns=1051347522
+trial static_Hold_02 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=2146132942270243295 ns=1011953537
+trial dynamic_Drop_02 entry=0x408840e0 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=1078563942
+trial static_Drop_02 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=1152024806
+trial dynamic_Early_02 entry=0x40884180 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=1000975905
+trial static_Early_02 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=1000683646
+trial static_Hold_03 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=15558181695215140834 ns=1112978710
+trial dynamic_Hold_03 entry=0x40884000 pre=true post=true live=true identity=true release=1 answer=15558181695215140834 ns=1181891041
+trial static_Drop_03 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=1224244757
+trial dynamic_Drop_03 entry=0x408840e0 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=1043508945
+trial static_Early_03 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=1186145394
+trial dynamic_Early_03 entry=0x40884180 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=1148683940
+trial dynamic_Hold_04 entry=0x40884000 pre=true post=true live=true identity=true release=1 answer=10523486374450486757 ns=1140759686
+trial static_Hold_04 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=10523486374450486757 ns=1147587189
+trial dynamic_Drop_04 entry=0x408840e0 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=1092133946
+trial static_Drop_04 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=1218499276
+trial dynamic_Early_04 entry=0x40884180 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=1110209066
+trial static_Early_04 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=1112641098
+PASS values identity release

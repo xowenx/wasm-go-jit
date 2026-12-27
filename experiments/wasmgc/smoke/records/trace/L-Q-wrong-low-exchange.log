@@ -1,0 +1,22 @@
+30575 execve("/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/qbe", ["/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/qbe", "-mode", "L-Q", "-task", "wrong-low", "-input", "/workspace/wasmgc/experiments/wasmgc/smoke/records/fixtures/exchange.wasm"], 0x7ffc17dd5a60 /* 2 vars */) = 0
+30575 clone(child_stack=0x3db5bc138000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3db5bc154090) = 30576
+30575 clone(child_stack=0x3db5bc170000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3db5bc154890) = 30577
+30575 clone(child_stack=0x3db5bc16c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3db5bc155090) = 30578
+30577 clone(child_stack=0x3db5bc198000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3db5bc180090) = 30579
+30576 tgkill(30575, 30575, SIGURG)      = 0
+30575 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30575, si_uid=1000} ---
+30577 clone(child_stack=0x3db5bc194000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3db5bc180890) = 30580
+30580 tgkill(30575, 30577, SIGURG)      = 0
+30577 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30575, si_uid=1000} ---
+30578 tgkill(30575, 30577, SIGURG)      = 0
+30577 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30575, si_uid=1000} ---
+30578 tgkill(30575, 30580, SIGURG <unfinished ...>
+30580 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30575, si_uid=1000} ---
+30578 <... tgkill resumed>)             = 0
+30575 tgkill(30575, 30578, SIGURG)      = 0
+30578 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30575, si_uid=1000} ---
+30575 tgkill(30575, 30578, SIGURG)      = 0
+30578 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30575, si_uid=1000} ---
+30575 tgkill(30575, 30578, SIGURG)      = 0
+30578 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30575, si_uid=1000} ---
+30578 exit_group(1)                     = ?

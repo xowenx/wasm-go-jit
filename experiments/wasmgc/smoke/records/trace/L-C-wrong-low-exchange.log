@@ -1,0 +1,33 @@
+30199 execve("/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/official", ["/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/official", "-mode", "L-C", "-task", "wrong-low", "-input", "/workspace/wasmgc/experiments/wasmgc/smoke/records/fixtures/exchange.wasm"], 0x7ffc3a654620 /* 2 vars */) = 0
+30199 clone(child_stack=0x34eef337a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x34eef3396090) = 30200
+30199 clone(child_stack=0x34eef33b2000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x34eef3396890) = 30201
+30199 clone(child_stack=0x34eef33ae000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x34eef3397090) = 30202
+30199 clone(child_stack=0x34eef33ce000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x34eef3397890) = 30203
+30201 clone(child_stack=0x34eef33ca000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x34eef3400090) = 30204
+30200 tgkill(30199, 30199, SIGURG <unfinished ...>
+30199 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30199, si_uid=1000} ---
+30200 <... tgkill resumed>)             = 0
+30200 tgkill(30199, 30199, SIGURG <unfinished ...>
+30199 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30199, si_uid=1000} ---
+30200 <... tgkill resumed>)             = 0
+30200 tgkill(30199, 30199, SIGURG)      = 0
+30199 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30199, si_uid=1000} ---
+30200 tgkill(30199, 30199, SIGURG)      = 0
+30199 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30199, si_uid=1000} ---
+30200 tgkill(30199, 30199, SIGURG)      = 0
+30199 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30199, si_uid=1000} ---
+30201 tgkill(30199, 30203, SIGURG)      = 0
+30203 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30199, si_uid=1000} ---
+30199 tgkill(30199, 30204, SIGURG)      = 0
+30204 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30199, si_uid=1000} ---
+30199 tgkill(30199, 30204, SIGURG)      = 0
+30204 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30199, si_uid=1000} ---
+30199 tgkill(30199, 30204, SIGURG)      = 0
+30204 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30199, si_uid=1000} ---
+30199 tgkill(30199, 30203, SIGURG)      = 0
+30203 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30199, si_uid=1000} ---
+30204 tgkill(30199, 30203, SIGURG)      = 0
+30203 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30199, si_uid=1000} ---
+30204 exit_group(1 <unfinished ...>
+30200 ???( <unfinished ...>
+30204 <... exit_group resumed>)         = ?

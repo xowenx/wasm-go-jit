@@ -1,0 +1,11 @@
+{
+  "version": "shadow-stack/1",
+  "imports": [
+    {"module":"env",  "name":"phase", "params":["i32"],       "results":[],      "operation":"observe"},
+    {"module":"heap", "name":"new",   "params":["i32","i32"], "results":["i32"], "operation":"allocate"},
+    {"module":"heap", "name":"link",  "params":["i32","i32"], "results":[],      "operation":"store-next"},
+    {"module":"heap", "name":"value", "params":["i32"],       "results":["i32"], "operation":"load-value"},
+    {"module":"heap", "name":"next",  "params":["i32"],       "results":["i32"], "operation":"load-next"},
+    {"module":"heap", "name":"put",   "params":["i32","i32"], "results":["i32"], "operation":"assign-local"}
+  ]
+}

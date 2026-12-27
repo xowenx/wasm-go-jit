@@ -1,0 +1,26 @@
+43709 execve("/workspace/scratch/wasmgc/try3/bin/q", ["/workspace/scratch/wasmgc/try3/b"..., "L-Q", "contracts", "explicit.wasm", "phase"], 0x7ffccb127a90 /* 6 vars */) = 0
+43709 clone(child_stack=0x325a1545a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x325a15478090) = 43710
+43709 clone(child_stack=0x325a15498000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+43710 tgkill(43709, 43709, SIGURG)      = 0
+43709 <... clone resumed>, tls=0x325a15478890) = 43711
+43709 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43709, si_uid=1000} ---
+43710 tgkill(43709, 43709, SIGURG)      = 0
+43709 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43709, si_uid=1000} ---
+43709 clone(child_stack=0x325a15494000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x325a15479090) = 43712
+43711 clone(child_stack=0x325a154b8000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x325a154a0090) = 43713
+43713 clone(child_stack=0x325a154b4000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x325a15500090) = 43714
+43714 tgkill(43709, 43709, SIGURG)      = 0
+43709 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43709, si_uid=1000} ---
+43714 tgkill(43709, 43709, SIGURG)      = 0
+43709 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43709, si_uid=1000} ---
+43711 tgkill(43709, 43709, SIGURG)      = 0
+43709 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43709, si_uid=1000} ---
+43711 tgkill(43709, 43712, SIGURG)      = 0
+43712 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43709, si_uid=1000} ---
+43711 tgkill(43709, 43709, SIGURG)      = 0
+43709 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43709, si_uid=1000} ---
+43711 tgkill(43709, 43714, SIGURG)      = 0
+43714 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43709, si_uid=1000} ---
+43711 tgkill(43709, 43712, SIGURG)      = 0
+43712 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43709, si_uid=1000} ---
+43709 exit_group(0)                     = ?

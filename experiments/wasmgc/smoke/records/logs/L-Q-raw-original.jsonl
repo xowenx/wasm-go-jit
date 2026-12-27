@@ -1,0 +1,3 @@
+{"bytes":442,"event":"input","file":"original.wasm","limit_pages":0,"mode":"L-Q","sha256":"62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a","task":"raw"}
+{"error":"malformed module: offset 0xb: malformed function type","event":"rejection","stage":"decode","type":"*module.Error"}
+{"compiled":false,"event":"closed","runtime":true}

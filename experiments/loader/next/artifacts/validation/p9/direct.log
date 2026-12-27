@@ -1,0 +1,8 @@
+resident stage=B slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8196776 rss=35160064 highwater=41828352 numgc=6
+state stage=B used=1 bytes=8192 filled=1 registered=1 published=1 snap=""
+failure err=unresolve external:dyn/missing.Absent
+resident stage=missing slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8193704 rss=34508800 highwater=41828352 numgc=8
+state stage=missing used=1 bytes=8192 filled=1 registered=1 published=1 snap=""
+resident stage=C slots=2 published=2 rx=8192 rw=8192 pcln_in_rw=3592 type_in_rw=1360 ftab_heap_cap=256 typemap_entries=16 liveheap=9997864 rss=35598336 highwater=41828352 numgc=10
+state stage=C used=2 bytes=16384 filled=2 registered=2 published=2 snap=""
+end saw_nil_deref=false recurring=false old=42 new=43

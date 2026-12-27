@@ -1,0 +1,72 @@
+package front
+
+import (
+	"bytes"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"slices"
+	"testing"
+)
+
+// Reuse the actual P18 checks on both sides of a warm cache hit.
+func TestPathContract(t *testing.T) {
+	for _, name := range []string{"original", "witness", "trap", "length", "renumber", "constant"} {
+		t.Run(name, func(t *testing.T) {
+			base := os.Getenv("P22_BASE")
+			src := read(t, filepath.Join(base, "inputs", name+".wasm"))
+			wire := read(t, filepath.Join(base, "products", name+".wasm"))
+			info := read(t, filepath.Join(base, "products", name+".json"))
+			var old Product
+			if json.Unmarshal(info, &old) != nil || old.InputSHA != SHA(src) || old.Manifest.Version != "wasmgc-lab/1" || old.OutputSHA != SHA(wire) {
+				t.Fatal("old product")
+			}
+			if _, err := Open(src, wire, info); err == nil {
+				t.Fatal("old ABI accepted")
+			}
+			p, err := Lower(src)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if bytes.Equal(p.Wasm, wire) {
+				t.Fatal("no rewrite")
+			}
+			cache := make(Cache)
+			good := func(hit bool) {
+				items, ok, err := cache.Bind(p, p.Manifest)
+				if err != nil || ok != hit || !slices.Equal(items, p.Manifest.Imports) {
+					t.Fatal("binding changed", err)
+				}
+			}
+			reject := func(m Manifest) {
+				if _, hit, err := cache.Bind(p, m); err == nil || hit || len(cache) != 1 {
+					t.Fatal("binding not rejected")
+				}
+			}
+			good(false)
+			good(true)
+			reject(old.Manifest)
+			if name == "witness" {
+				m := p.Manifest
+				m.Imports = slices.Clone(m.Imports)
+				var ids []int
+				for i, b := range m.Imports {
+					if b.Operation == "path_read" {
+						ids = append(ids, i)
+					}
+				}
+				if len(ids) != 2 {
+					t.Fatal("no same-signature pair", ids)
+				}
+				a, b := &m.Imports[ids[0]], &m.Imports[ids[1]]
+				if a.In != b.In || a.Out != b.Out || a.Field == b.Field {
+					t.Fatal("bad control")
+				}
+				a.Field, b.Field = b.Field, a.Field
+				reject(m)
+				t.Log("same signature, names intact, different field refused before registration")
+			}
+			good(true)
+		})
+	}
+}

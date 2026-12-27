@@ -1,0 +1,11 @@
+v24.22.3 13.6.233.17-node.63
+54722a06c282f91f2cad53890b2a4acd2eca24397f65fa2e7b023ca7debdeffe /workspace/wasmgc/experiments/wasmgc/lab/fixtures/dense.wasm
+PASS dense 914896832
+61553d65dc4bcb175e57b04ccdbc113506f6fd297cf82ccded32a74081d627da /workspace/wasmgc/experiments/wasmgc/direct/fixtures/objects.wasm
+PASS objects
+63d46bc22dd8b4c11df432b7c0b1f4fe75cf0ceb9b13982c85211071312a7be1 /workspace/wasmgc/experiments/wasmgc/direct/fixtures/cold.wasm
+PASS cold
+34c3389a886c86517b6708cac5b6fe589b50198be2ee04427a171590db849d6f /workspace/wasmgc/experiments/wasmgc/direct/fixtures/small.wasm
+PASS small
+d2ba6c66eb8d22e1d4b86b35a2e21ac722f775f957dbf75fbf7a65a9c3faafbf /workspace/wasmgc/experiments/wasmgc/direct/fixtures/startfail.wasm
+PASS startfail

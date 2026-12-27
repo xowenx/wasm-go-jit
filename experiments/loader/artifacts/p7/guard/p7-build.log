@@ -1,0 +1,12 @@
+BUILD memory-incremental elapsed_ns 3049484467 exit 0 maxrss_kib 368892 cache <lab>/cache/p7-memory go build -pgo=off -o <lab>/work/test7 cmd/compile
+work/test7: go1.27.5
+	path	cmd/compile
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+39088193 work/test7
+
+There is no dynamic section in this file.

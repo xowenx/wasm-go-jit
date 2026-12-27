@@ -1,0 +1,75 @@
+package main
+
+import (
+	"bytes"
+	. "cmd/labloader/common"
+	"cmd/labloader/link"
+	"fmt"
+	"os"
+	"runtime"
+	"strings"
+)
+
+func runP9() {
+	if len(os.Args) == 4 {
+		lostProof(os.Args[3])
+		return
+	}
+	bad, err := os.ReadFile(os.Args[2])
+	Must(err)
+	Must(Init())
+	p := &publisher{history: map[[32]byte]bool{}}
+	old, e := p.install(bBytes, nil, false)
+	Must(e)
+	escaped := old.eval
+	Check(escaped(17) == 42 && old.read() == 17, "B")
+	p.snap("B")
+	const name = "dyn/missing"
+	const entry = name + ".Eval"
+	// Early failure before any reservation.
+	_, r, err := p.loadVersion(bad, name, "dyn/missing.Wrong")
+	Check(err != nil && strings.Contains(err.Error(), "missing entry") && r.Code == 0 && p.used == 1 && p.bytes == 8192, "preflight")
+	p.snap("preflight")
+	Check(p.active.Load() == old && escaped(77) == 102, "preflight displaced B")
+	for i := 0; i < 16; i++ {
+		q := p.quota
+		m, r, e := p.loadVersion(bad, name, entry)
+		Check(e != nil && strings.Contains(e.Error(), "dyn/missing.Absent") && m == nil, "missing")
+		Check(r.Code != 0 && r.Data != 0 && r.Cleared && r.Retained == nil, "cleanup receipt")
+		Check(Mapping(r.Code) == "" && Mapping(r.Data) == "", "residual mapping")
+		Check(q == p.quota && link.LabCount() == 1 && !p.blocked && p.slots[1] == nil, "quota")
+		p.snap(fmt.Sprintf("missing-%02d", i))
+		Check(p.active.Load() == old && escaped(17) == 42 && old.read() == 17, "lost old")
+	}
+	cur, e := p.install(cBytes, nil, false)
+	Must(e)
+	Check(cur.eval(17) == 43 && old.read() == 17, "C")
+	p.snap("C")
+	_, e = p.install(aBytes, nil, true)
+	Check(e == deny && p.active.Load() == cur && p.used == 3 && p.bytes == 24576 && p.slots[2].module != nil, "policy rejection")
+	p.snap("policy")
+	Check(escaped(77) == 102 && cur.eval(17) == 43 && p.slots[2].eval(17) == 42, "denied module not retained")
+	pos := bytes.Index(bBytes, []byte{0x41, 0x19, 0x6a})
+	Check(pos >= 0, "missing const")
+	for k := 0; p.used < maxVersions; k++ {
+		Check(k < 127, "variants")
+		if k == 25 || k == 26 {
+			continue
+		}
+		raw := bytes.Clone(bBytes)
+		raw[pos+1] = byte(k)
+		cur, e = p.install(raw, nil, false)
+		Must(e)
+		Check(cur.eval(5) == cur.add+5 && cur.read() == 5, "fill")
+	}
+	p.snap("full")
+	for i := 0; i < 1024; i++ {
+		_, r, e := p.loadVersion(bad, name, entry)
+		Check(e == full && r.Code == 0 && r.Data == 0 && p.active.Load() == cur, "capacity")
+	}
+	p.snap("after-denials")
+	Check(escaped(77) == 102 && cur.eval(17) == 17+cur.add && cur.read() == 17, "retired")
+	Check(p.used == 128 && p.bytes == 1048576 && link.LabCount() == 128 && p.published == 127, "end")
+	runtime.GC()
+	fmt.Println("PASS preflight=1 missing=16 unmapped=32 policy=1 cap_rejections=1024 retained=128 published=127 old=102")
+}

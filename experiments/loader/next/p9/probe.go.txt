@@ -1,0 +1,57 @@
+package main
+
+import (
+	"bytes"
+	. "cmd/labloader/common"
+	"cmd/labloader/link"
+	"fmt"
+	"os"
+	"runtime"
+	"strings"
+)
+
+func countSlots(p *publisher) int {
+	filled := 0
+	for _, x := range p.slots {
+		if x != nil {
+			filled++
+		}
+	}
+	return filled
+}
+func snapAttempt(p *publisher, stage string) (reason string) {
+	defer func() {
+		if v := recover(); v != nil {
+			reason = fmt.Sprint(v)
+		}
+	}()
+	p.snap(stage)
+	return ""
+}
+func rawProbe() {
+	bad, err := os.ReadFile(os.Args[2])
+	Must(err)
+	Must(Init())
+	p := &publisher{history: map[[32]byte]bool{}}
+	old, e := p.install(bBytes, nil, false)
+	Must(e)
+	Check(old.eval(17) == 42, "B")
+	report := func(stage string) string {
+		runtime.GC()
+		reason := snapAttempt(p, stage)
+		fmt.Printf("state stage=%s used=%d bytes=%d filled=%d registered=%d published=%d snap=%q\n", stage, p.used, p.bytes, countSlots(p), link.LabCount(), p.published, reason)
+		Check(old.eval(17) == 42 && old.read() == 17, "B lost")
+		return reason
+	}
+	Check(report("B") == "", "initial")
+	m, _, err := LoadReserved(bad, "dyn/missing", "dyn/missing.Eval", p.charge)
+	fmt.Printf("failure err=%v\n", err)
+	Check(m == nil && err != nil && bytes.Contains([]byte(err.Error()), []byte("dyn/missing.Absent")), "wrong rejection")
+	Check(p.active.Load() == old && old.eval(77) == 102, "active lost")
+	msg := report("missing")
+	c, e := p.install(cBytes, nil, false)
+	Must(e)
+	Check(p.active.Load() == c && c.eval(17) == 43, "C")
+	msg2 := report("C")
+	fmt.Printf("end saw_nil_deref=%v recurring=%v old=42 new=43\n", strings.Contains(msg, "nil pointer"), strings.Contains(msg2, "nil pointer"))
+}

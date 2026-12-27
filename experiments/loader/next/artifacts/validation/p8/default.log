@@ -1,0 +1,32 @@
+go1.27.5 GOMAXPROCS=1
+trial dynamic_Hold_00 entry=0x4083f180 pre=true post=true live=true identity=true release=1 answer=12215523583799551449 ns=1056608977
+trial static_Hold_00 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=12215523583799551449 ns=1090994837
+trial dynamic_Drop_00 entry=0x4083f0e0 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1095180935
+trial static_Drop_00 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1092806069
+trial dynamic_Early_00 entry=0x4083f000 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1133653003
+trial static_Early_00 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1104554856
+trial static_Hold_01 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=7180828263034897372 ns=996488147
+trial dynamic_Hold_01 entry=0x4083f180 pre=true post=true live=true identity=true release=1 answer=7180828263034897372 ns=1113986450
+trial static_Drop_01 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=1135146909
+trial dynamic_Drop_01 entry=0x4083f0e0 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=1115893112
+trial static_Early_01 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=1155788217
+trial dynamic_Early_01 entry=0x4083f000 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=1154795621
+trial dynamic_Hold_02 entry=0x4083f180 pre=true post=true live=true identity=true release=1 answer=2146132942270243295 ns=1006189949
+trial static_Hold_02 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=2146132942270243295 ns=1027733434
+trial dynamic_Drop_02 entry=0x4083f0e0 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=1068719910
+trial static_Drop_02 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=1020386427
+trial dynamic_Early_02 entry=0x4083f000 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=997020008
+trial static_Early_02 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=1012961731
+trial static_Hold_03 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=15558181695215140834 ns=1024261678
+trial dynamic_Hold_03 entry=0x4083f180 pre=true post=true live=true identity=true release=1 answer=15558181695215140834 ns=1061761368
+trial static_Drop_03 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=1208009663
+trial dynamic_Drop_03 entry=0x4083f0e0 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=1225512634
+trial static_Early_03 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=1184200266
+trial dynamic_Early_03 entry=0x4083f000 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=1115562273
+trial dynamic_Hold_04 entry=0x4083f180 pre=true post=true live=true identity=true release=1 answer=10523486374450486757 ns=1115671529
+trial static_Hold_04 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=10523486374450486757 ns=1087073115
+trial dynamic_Drop_04 entry=0x4083f0e0 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=1186667079
+trial static_Drop_04 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=1093245421
+trial dynamic_Early_04 entry=0x4083f000 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=1007551431
+trial static_Early_04 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=957357895
+PASS values identity release

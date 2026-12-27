@@ -1,0 +1,14 @@
+{"f":"both","env":true,"phases":[1,1]}
+{"f":"both","env":false,"phases":[],"error":"LinkError: WebAssembly.Instance(): Import #0 \"env\" \"phase\": function import requires a callable"}
+{"f":"startphase","env":true,"phases":[1]}
+{"f":"startphase","env":false,"phases":[],"error":"LinkError: WebAssembly.Instance(): Import #0 \"env\" \"phase\": function import requires a callable"}
+{"f":"wrapped","env":true,"phases":[1]}
+{"f":"wrapped","env":false,"phases":[],"error":"LinkError: WebAssembly.Instance(): Import #0 \"env\" \"phase\": function import requires a callable"}
+{"f":"paddedsize","env":true,"phases":[],"r":1}
+{"f":"paddedsize","env":false,"phases":[],"r":1}
+{"f":"size","env":true,"phases":[],"r":1}
+{"f":"size","env":false,"phases":[],"r":1}
+{"f":"paddedgrow","env":true,"phases":[],"r":1}
+{"f":"paddedgrow","env":false,"phases":[],"r":1}
+{"f":"grow","env":true,"phases":[],"r":1}
+{"f":"grow","env":false,"phases":[],"r":1}

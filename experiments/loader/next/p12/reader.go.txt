@@ -1,0 +1,92 @@
+package obj
+
+import (
+	"cmd/internal/goobj"
+	"cmd/internal/obj"
+	"fmt"
+	"reflect"
+)
+
+type labSource interface {
+	NSym() int
+	NHashed64def() int
+	NHasheddef() int
+	NNonpkgdef() int
+	NPkg() int
+	Pkg(int) string
+	File(int) string
+	Data(uint32) []byte
+	Relocs(uint32) []goobj.Reloc
+	Auxs(uint32) []goobj.Aux
+}
+
+func (pkg *Pkg) FromImage(x *obj.LabImage) error {
+	if x == nil || pkg.PkgPath != x.Path {
+		return fmt.Errorf("packet package mismatch")
+	}
+	a := &Archive{refNames: x.Names, entryId: 1}
+	for i := 0; i < int(obj.ABICount); i++ {
+		a.symVersions = append(a.symVersions, make(map[string]symIndex))
+	}
+	a.entries = []entry{{r: x, syms: make([]*ObjSymbol, 0, len(x.Symbols))}}
+	a.entryId = 0 // addSym uses this field as a zero-based index while decoding.
+	pkg.GoArchive = a
+	pkg.Arch = "amd64"
+	pkg.CUFiles = x.Files
+	pkg.ImportPkgs = x.Imports
+	for i := range x.Symbols {
+		a.entries[0].syms = append(a.entries[0].syms, pkg.addSym(x, uint32(i), a))
+	}
+	a.entryId++
+	return nil
+}
+
+// Compare the fields actually consumed by the loader, including data of
+// referenced stack-map symbols, before relocation mutates either package.
+func LabCompare(name string, raw []byte, x *obj.LabImage) ([5]int, error) {
+	var count [5]int
+	a, b := Pkg{PkgPath: name}, Pkg{PkgPath: name}
+	if err := a.Memory(raw); err != nil {
+		return count, err
+	}
+	if err := b.FromImage(x); err != nil {
+		return count, err
+	}
+	u, v := a.GoArchive, b.GoArchive
+	if a.Arch != b.Arch || !reflect.DeepEqual(a.CUFiles, b.CUFiles) || !reflect.DeepEqual(a.ImportPkgs, b.ImportPkgs) ||
+		!reflect.DeepEqual(u.symVersions, v.symVersions) || !reflect.DeepEqual(u.refNames, v.refNames) {
+		return count, fmt.Errorf("package metadata differs")
+	}
+	l, r := u.entries[0], v.entries[0]
+	ref := l.r.(*goobj.Reader)
+	if x.Counts != [5]int{ref.NSym(), ref.NHashed64def(), ref.NHasheddef(), ref.NNonpkgdef(), ref.NNonpkgref()} {
+		return count, fmt.Errorf("symbol group sizes")
+	}
+	if len(l.syms) != len(r.syms) || l.r.NPkg() != r.r.NPkg() {
+		return count, fmt.Errorf("table lengths")
+	}
+	for i := 0; i < l.r.NPkg(); i++ {
+		if l.r.Pkg(i) != r.r.Pkg(i) {
+			return count, fmt.Errorf("package name %d", i)
+		}
+	}
+	for i, s := range l.syms {
+		if !reflect.DeepEqual(s, r.syms[i]) {
+			first, other := reflect.ValueOf(s).Elem(), reflect.ValueOf(r.syms[i]).Elem()
+			for k := 0; k < first.NumField(); k++ {
+				if !reflect.DeepEqual(first.Field(k).Interface(), other.Field(k).Interface()) {
+					return count, fmt.Errorf("symbol %d %q field %s mismatch", i, s.Name, first.Type().Field(k).Name)
+				}
+			}
+			return count, fmt.Errorf("symbol mismatch %d", i)
+		}
+		count[0]++
+		count[1] += len(s.Reloc)
+		if s.Func != nil {
+			count[2]++
+			count[3] += len(s.Func.PCData)
+			count[4] += len(s.Func.FuncData)
+		}
+	}
+	return count, nil
+}

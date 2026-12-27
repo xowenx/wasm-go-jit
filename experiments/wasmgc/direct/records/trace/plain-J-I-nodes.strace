@@ -1,0 +1,11 @@
+40559 execve("/workspace/scratch/wasmgc/jit/tmp/p15-j-9qtp6ugq/plain", ["/workspace/scratch/wasmgc/jit/tmp/p15-j-9qtp6ugq/plain", "-mode", "J-I", "-suite", "nodes", "-wasm", "/workspace/wasmgc/experiments/shadow-stack/nodes.wasm"], 0x7ffe93124f70 /* 2 vars */) = 0
+40559 clone(child_stack=0x3c94956bc000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3c94956d8090) = 40560
+40560 tgkill(40559, 40559, SIGURG)      = 0
+40559 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=40559, si_uid=1000} ---
+40559 clone(child_stack=0x3c94956f4000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3c94956d8890) = 40561
+40559 clone(child_stack=0x3c94956f0000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+40561 clone(child_stack=0x3c9495718000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3c9495700090) = 40562
+40559 <... clone resumed>, tls=0x3c94956d9090) = 40563
+40560 tgkill(40559, 40559, SIGURG)      = 0
+40559 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=40559, si_uid=1000} ---
+40559 exit_group(0)                     = ?

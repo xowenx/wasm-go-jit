@@ -1,0 +1,11 @@
+30 new processes per accepted configuration. Microseconds except state pair (ns).
+engine compile_p50 inst_p50 first_p50 load_p50 load_p95 reserve_used_pair_p50_ns work4096_p50_us
+quick-compiler 101.16 232.581 47.187 420.369 889.685 892.969 8.346
+quick-interpreter 63.487 118.32 12.404 216.673 484.058 712.389 35.162
+v8-default 631.908 234.006 101.087 1055.789 2860.237 213.166 5.896
+wago-native 883.478 267.56 10.525 1160.76 1893.659 3271.289 6.782
+wgc-interpreter 159.978 48.887 3.45 229.544 945.75 1503.491 347.44
+go-quickjs, compiler / interpreter per trial | median ratio and compiler wins
+load_ns 2.006 3 / 30
+state_ns 1.213 3 / 30
+work_ns 0.226 28 / 30

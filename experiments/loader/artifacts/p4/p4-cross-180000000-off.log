@@ -1,0 +1,16 @@
+dyn/spin.Loop codeMap=4096 dataMap=4096 pclntab=284 mapping=r-xp
+env asyncpreemptoff=1 rounds 3 Go go1.27.5
+columns kind k P n loop_ns timer_late_ns gc_done_since_start_ns pauseTotalDelta_ns peer_steps GC_count timer_inside gc_inside value setup_ns
+inside dynamic 0 pre=false post=false
+result dynamic 0 1 180000000 378421931 367991007 385831239 923839 2 1 true false 0xc51c798ea8d25d11 2098
+inside static 0 pre=false post=false
+result static 0 1 180000000 334747538 329105115 335764442 64643 1 1 true false 0xc51c798ea8d25d11 2812
+inside static 1 pre=false post=false
+result static 1 1 180000000 342082438 336831216 344021476 33852 2 1 true false 0xac0936f7f44b9112 2204
+inside dynamic 1 pre=false post=false
+result dynamic 1 1 180000000 375644079 370354473 377226119 30604 1 1 true false 0xac0936f7f44b9112 2044
+inside dynamic 2 pre=false post=false
+result dynamic 2 1 180000000 354489796 349247921 356013416 340560 1 1 true false 0x92f5f4613fc4c513 2066
+inside static 2 pre=false post=false
+result static 2 1 180000000 406777837 396198680 410720453 1822971 4 1 true false 0x92f5f4613fc4c513 1769
+runs complete

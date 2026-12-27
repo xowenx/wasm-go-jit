@@ -1,0 +1,4 @@
+V8 v24.22.3 13.6.233.17-node.63 trap check 472 698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a
+trap 32 array element access out of bounds
+trap -1 array element access out of bounds
+PASS cases=1602 independent_instances=true

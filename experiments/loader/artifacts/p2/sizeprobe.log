@@ -1,0 +1,6 @@
+3 confirmed dyn/frames stackBytes=2048->1048576
+      3 confirmed probe.local/lab/frames stackBytes=2048->1048576
+     16 confirmed dyn/roots.Drop stackBytes=2048->1048576
+     16 confirmed dyn/roots.Hold stackBytes=2048->1048576
+     16 confirmed probe.local/lab/roots.Drop stackBytes=2048->1048576
+     16 confirmed probe.local/lab/roots.Hold stackBytes=2048->1048576

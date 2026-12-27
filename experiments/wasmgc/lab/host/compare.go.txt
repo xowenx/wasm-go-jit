@@ -1,0 +1,129 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+
+	"lab.local/backend/api"
+)
+
+// The driver sees the stimulus, never a table of expected responses.
+type request struct {
+	Instance int     `json:"instance"`
+	Name     string  `json:"name"`
+	Args     []int32 `json:"args"`
+}
+type actionPlan struct {
+	SHA   string
+	Watch []string
+	Phase bool
+	Calls []request
+}
+type response struct {
+	request
+	Result     []int32          `json:"result"`
+	Trap       string           `json:"trap"`
+	Phase      []uint32         `json:"phase"`
+	Globals    map[string]int32 `json:"globals"`
+	Error      string           `json:"error,omitempty"`
+	After      *int             `json:"roots_after,omitempty"`
+	Registered *bool            `json:"registered,omitempty"`
+}
+
+func classify(err error) string {
+	s := strings.ToLower(err.Error())
+	switch {
+	case strings.Contains(s, "unreachable"):
+		return "unreachable"
+	case strings.Contains(s, "out of bounds"):
+		return "bounds"
+	case strings.Contains(s, "dereferencing a null pointer"), strings.Contains(s, "null reference"), strings.Contains(s, "null ref"), strings.Contains(s, "null dereference"):
+		return "null"
+	}
+	return "other"
+}
+func init() {
+	commands["compare"] = func(s *session, args []string) {
+		raw, e := os.ReadFile(args[0])
+		check(e)
+		var plan actionPlan
+		check(json.Unmarshal(raw, &plan))
+		require(plan.SHA == digest(s.raw), "different stimulus source")
+		reported := make([]response, 0, len(plan.Calls))
+		var phases []uint32
+		if plan.Phase {
+			s.phase = func(_ context.Context, _ api.Module, v uint32) { phases = append(phases, v) }
+		}
+		s.load(false)
+		var active [2]*guest
+		label := func(i int) string { return "guest" + strconv.Itoa(i) }
+		if plan.Calls[0].Name != "@startfail" {
+			for i := range active {
+				s.row["instance"] = i
+				active[i] = s.instantiate(label(i))
+			}
+		}
+		seen := map[string]string{}
+		s.row["function_types"] = seen
+		for ordinal, r := range plan.Calls {
+			s.row["instance"] = r.Instance
+			s.row["ordinal"] = ordinal + 1
+			g := active[r.Instance]
+			phases = []uint32{}
+			row := response{request: r, Result: []int32{}, Globals: map[string]int32{}}
+			var err error
+			switch r.Name {
+			case "@rebuild":
+				g.clear()
+				g = s.instantiate(label(r.Instance))
+				active[r.Instance] = g
+			case "@startfail":
+				g, err = s.tryInstance(label(r.Instance))
+				registered := s.runtime.Module(label(r.Instance)) != nil
+				row.Registered = &registered
+				if err == nil {
+					g.clear()
+				}
+			default:
+				var v []uint64
+				for _, x := range r.Args {
+					v = append(v, uint64(uint32(x)))
+				}
+				fn := g.function(r.Name)
+				if _, ok := seen[r.Name]; !ok {
+					seen[r.Name] = fmt.Sprintf("%T", fn)
+				}
+				var values []uint64
+				values, err = g.call(g.ctx, fn, v...)
+				if err == nil {
+					for _, x := range values {
+						row.Result = append(row.Result, int32(x))
+					}
+				}
+			}
+			if err != nil {
+				row.Trap = classify(err)
+				row.Error = err.Error()
+			}
+			row.Phase = phases
+			for _, name := range plan.Watch {
+				row.Globals[name] = int32(g.m.ExportedGlobal(name).Get())
+			}
+			if g.roots != nil {
+				after := g.roots()
+				row.After = &after
+			}
+			reported = append(reported, row)
+			s.row["calls"] = reported
+		}
+		for _, g := range active {
+			if g != nil {
+				g.clear()
+			}
+		}
+	}
+}

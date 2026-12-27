@@ -1,0 +1,16 @@
+check(mode == "native", "wago mode")
+cfg := wasm.NewRuntimeConfig().WithCoreFeatures(wasm.CoreFeaturesV3).WithBoundsChecks(wasm.BoundsChecksExplicit).WithNativeStackBytes(64 << 20)
+r := wasm.NewRuntime(wasm.WithRuntimeConfig(cfg))
+defer r.Close()
+compile := func(b []byte) (*wasm.Module, error) { return r.Compile(b) }
+instantiate := func(m *wasm.Module, i int) (instance, error) {
+	v, e := r.Instantiate(ctx, m)
+	if e != nil {
+		return nil, e
+	}
+	result := instance{}
+	for _, k := range names {
+		result[k] = func(x ...uint64) ([]uint64, error) { return v.Invoke(k, x...) }
+	}
+	return result, nil
+}

@@ -1,0 +1,271 @@
+// Linux/amd64 fixture experiment. A trusted build produces a sidecar and
+// distributes its digest independently. No addresses from a running heap.
+package link
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"debug/elf"
+	"encoding/binary"
+	"fmt"
+	"io"
+	"maps"
+	"os"
+	"reflect"
+	"runtime"
+	"runtime/debug"
+	"slices"
+	"time"
+	"unsafe"
+)
+
+const format = "LABIDX01"
+const self = "/proc/self/exe"
+
+var stat struct {
+	Note, Digest, Symbols, Cache, Types, Itabs int64
+	Names, Final                               int
+}
+
+func PrintIndexStat() {
+	fmt.Printf("STAGES %d %d %d %d %d %d %d %d\n", stat.Note, stat.Digest, stat.Symbols, stat.Cache, stat.Types, stat.Itabs, stat.Names, stat.Final)
+}
+func identity() ([32]byte, error) {
+	var zero [32]byte
+	f, err := elf.Open(self)
+	if err != nil {
+		return zero, err
+	}
+	defer f.Close()
+	if (f.Type != elf.ET_EXEC && f.Type != elf.ET_DYN) || f.Machine != elf.EM_X86_64 || f.Class != elf.ELFCLASS64 || f.Data != elf.ELFDATA2LSB {
+		return zero, fmt.Errorf("unexpected ELF")
+	}
+	sec := f.Section(".note.go.buildid")
+	if sec == nil {
+		return zero, fmt.Errorf("missing Go build ID")
+	}
+	raw, err := sec.Data()
+	if err != nil || len(raw) < 16 {
+		return zero, fmt.Errorf("bad build note")
+	}
+	return sha256.Sum256(raw), nil
+}
+func abi() ([32]byte, error) {
+	bi, ok := debug.ReadBuildInfo()
+	if ok && runtime.Version() == "go1.27.5" && runtime.GOARCH == "amd64" && runtime.GOOS == "linux" {
+		for _, k := range bi.Settings {
+			if k.Key == "GOAMD64" && k.Value == "v1" {
+				return sha256.Sum256([]byte("go1.27.5 linux amd64 v1 ABIInternal/8")), nil
+			}
+		}
+	}
+	return [32]byte{}, fmt.Errorf("unsupported ABI")
+}
+func fingerprint() ([32]byte, error) {
+	var res [32]byte
+	f, err := os.Open(self)
+	if err != nil {
+		return res, err
+	}
+	defer f.Close()
+	h := sha256.New()
+	if _, err = io.Copy(h, f); err != nil {
+		return res, err
+	}
+	copy(res[:], h.Sum(nil))
+	return res, nil
+}
+func baseAddr() uintptr { return uintptr(unsafe.Pointer(&os.Stdout)) }
+func validate(m map[string]uintptr) error {
+	for _, name := range requiredSymbols {
+		if m[name] == 0 {
+			return fmt.Errorf("missing required symbol %s", name)
+		}
+	}
+	anchors := map[string]uintptr{
+		"os.Stdout": baseAddr(), "os.Stderr": uintptr(unsafe.Pointer(&os.Stderr)),
+		"os.Args":           uintptr(unsafe.Pointer(&os.Args)),
+		"runtime.GC":        reflect.ValueOf(runtime.GC).Pointer(),
+		"runtime.FuncForPC": reflect.ValueOf(runtime.FuncForPC).Pointer(),
+	}
+	for name, pc := range anchors {
+		if m[name] != pc {
+			return fmt.Errorf("address mismatch for %s", name)
+		}
+	}
+	return nil
+}
+func EmitIndex(dst string) error {
+	note, e := identity()
+	if e != nil {
+		return e
+	}
+	sig, e := fingerprint()
+	if e != nil {
+		return e
+	}
+	spec, e := abi()
+	if e != nil {
+		return e
+	}
+	m := make(map[string]uintptr)
+	if e = regSymbol(m, self, false); e != nil {
+		return e
+	}
+	if e = validate(m); e != nil {
+		return e
+	}
+	buf := append([]byte(format), note[:]...)
+	buf = append(buf, sig[:]...)
+	buf = append(buf, spec[:]...)
+	buf = binary.LittleEndian.AppendUint32(buf, uint32(len(m)))
+	for _, k := range slices.Sorted(maps.Keys(m)) {
+		if len(k) == 0 || len(k) > 65535 || m[k] == 0 {
+			return fmt.Errorf("unrepresentable symbol %q", k)
+		}
+		buf = binary.LittleEndian.AppendUint16(buf, uint16(len(k)))
+		// Unsigned wrap expresses the signed distance to os.Stdout modulo 2^64.
+		buf = binary.LittleEndian.AppendUint64(buf, uint64(m[k]-baseAddr()))
+		buf = append(buf, k...)
+	}
+	if e = os.WriteFile(dst, buf, 0600); e != nil {
+		return e
+	}
+	fmt.Printf("INDEX names=%d bytes=%d sha256=%x\n", len(m), len(buf), sha256.Sum256(buf))
+	return nil
+}
+func readIndex(m map[string]uintptr, mode string) error {
+	t := time.Now()
+	path, pin := os.Getenv("LAB_INDEX"), os.Getenv("LAB_PIN")
+	if path == "" || pin == "" {
+		return fmt.Errorf("missing index or pin")
+	}
+	b, e := os.ReadFile(path)
+	if e != nil {
+		return e
+	}
+	if fmt.Sprintf("%x", sha256.Sum256(b)) != pin {
+		return fmt.Errorf("sidecar digest mismatch")
+	}
+	if len(b) < 108 || string(b[:8]) != format {
+		return fmt.Errorf("bad header")
+	}
+	note, e := identity()
+	if e != nil {
+		return e
+	}
+	if !bytes.Equal(b[8:40], note[:]) {
+		return fmt.Errorf("stale build ID")
+	}
+	spec, e := abi()
+	if e != nil {
+		return e
+	}
+	if !bytes.Equal(b[72:104], spec[:]) {
+		return fmt.Errorf("ABI mismatch")
+	}
+	stat.Note = time.Since(t).Nanoseconds()
+	if mode == "full" {
+		t = time.Now()
+		sig, e := fingerprint()
+		if e != nil {
+			return e
+		}
+		if !bytes.Equal(b[40:72], sig[:]) {
+			return fmt.Errorf("host hash mismatch")
+		}
+		stat.Digest = time.Since(t).Nanoseconds()
+	}
+	t = time.Now()
+	n := binary.LittleEndian.Uint32(b[104:108])
+	b = b[108:]
+	if n == 0 || n > uint32(len(b)/11) {
+		return fmt.Errorf("bad count")
+	}
+	base := baseAddr()
+	var prev string
+	for range n {
+		if len(b) < 10 {
+			return fmt.Errorf("short record")
+		}
+		size := int(binary.LittleEndian.Uint16(b))
+		delta := binary.LittleEndian.Uint64(b[2:])
+		b = b[10:]
+		if size == 0 || size > len(b) {
+			return fmt.Errorf("short name")
+		}
+		key := string(b[:size])
+		b = b[size:]
+		if key <= prev {
+			return fmt.Errorf("noncanonical index")
+		}
+		prev = key
+		m[key] = base + uintptr(delta)
+	}
+	if len(b) != 0 {
+		return fmt.Errorf("extra bytes")
+	}
+	stat.Symbols = time.Since(t).Nanoseconds()
+	return nil
+}
+func RegSymbol(m map[string]uintptr) error {
+	mode := os.Getenv("LAB_MODE")
+	t := time.Now()
+	switch mode {
+	case "elf":
+		if err := regSymbol(m, self, false); err != nil {
+			return err
+		}
+		stat.Symbols = time.Since(t).Nanoseconds()
+	case "full", "note":
+		if err := readIndex(m, mode); err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("unknown explicit mode")
+	}
+	if err := validate(m); err != nil {
+		return err
+	}
+	if os.Getenv("LAB_AUDIT") == "1" {
+		exact := make(map[string]uintptr)
+		if e := regSymbol(exact, self, false); e != nil {
+			return e
+		}
+		if !maps.Equal(m, exact) {
+			return fmt.Errorf("index differs from ELF")
+		}
+		fmt.Printf("EQUAL names=%d base=%#x\n", len(m), baseAddr())
+	}
+	stat.Names = len(m)
+	// Index equality is a different predicate from being able to execute.
+	if os.Args[1] == "indexcheck" {
+		return nil
+	}
+	bi, ok := debug.ReadBuildInfo()
+	if !ok {
+		return fmt.Errorf("missing build information")
+	}
+	enabled := false
+	for _, k := range bi.Settings {
+		if k.Key == "-buildmode" && k.Value == "exe" {
+			enabled = true
+		}
+	}
+	if !enabled {
+		return fmt.Errorf("execution requires ET_EXEC build")
+	}
+
+	t = time.Now()
+	registerTypeAssertInterfaceSwitchCache(m)
+	addLinkName(m)
+	stat.Cache = time.Since(t).Nanoseconds()
+	t = time.Now()
+	typelinksRegister(m)
+	stat.Types = time.Since(t).Nanoseconds()
+	t = time.Now()
+	regsiterItablinks(m)
+	stat.Itabs = time.Since(t).Nanoseconds()
+	stat.Final = len(m)
+	return nil
+}

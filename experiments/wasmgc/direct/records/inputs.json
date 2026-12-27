@@ -1,0 +1,42 @@
+{
+  "original": {
+    "sha256": "62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a",
+    "bytes": 442
+  },
+  "trap": {
+    "sha256": "698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a",
+    "bytes": 472
+  },
+  "nodes": {
+    "sha256": "5fd12ef16ba1f58ec2498ddd6934e4e7c036c71a4ab4cfbbf7b3efdbf9c0e7fa",
+    "bytes": 247
+  },
+  "explicit": {
+    "sha256": "145ec5c0a30f2f7187caa01c9e68ee7f6b7138decf85ab790bc35d17b16cae00",
+    "bytes": 249
+  },
+  "dense": {
+    "sha256": "54722a06c282f91f2cad53890b2a4acd2eca24397f65fa2e7b023ca7debdeffe",
+    "bytes": 294
+  },
+  "cold": {
+    "sha256": "63d46bc22dd8b4c11df432b7c0b1f4fe75cf0ceb9b13982c85211071312a7be1",
+    "bytes": 449
+  },
+  "objects": {
+    "sha256": "61553d65dc4bcb175e57b04ccdbc113506f6fd297cf82ccded32a74081d627da",
+    "bytes": 261
+  },
+  "small": {
+    "sha256": "34c3389a886c86517b6708cac5b6fe589b50198be2ee04427a171590db849d6f",
+    "bytes": 64
+  },
+  "startfail": {
+    "sha256": "d2ba6c66eb8d22e1d4b86b35a2e21ac722f775f957dbf75fbf7a65a9c3faafbf",
+    "bytes": 76
+  },
+  "cases": {
+    "sha256": "e55e3a3408c019a559b8ca3f1d40c2e3a3f192d5c0058814f917008e399ff0d8",
+    "bytes": 87764
+  }
+}

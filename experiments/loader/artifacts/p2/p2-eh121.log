@@ -1,0 +1,18 @@
+=== RUN   TestJitPanicRecoveryStackTrace
+=== RUN   TestJitPanicRecoveryStackTrace/BuildGoFiles
+=== RUN   TestJitPanicRecoveryStackTrace/BuildGoPackage
+--- PASS: TestJitPanicRecoveryStackTrace (2.30s)
+    --- PASS: TestJitPanicRecoveryStackTrace/BuildGoFiles (1.46s)
+    --- PASS: TestJitPanicRecoveryStackTrace/BuildGoPackage (0.84s)
+=== RUN   TestStackMove
+=== RUN   TestStackMove/BuildGoFiles
+Stack move count: 14
+=== RUN   TestStackMove/BuildGoPackage
+Stack move count: 14
+=== RUN   TestStackMove/BuildGoText
+Stack move count: 14
+--- PASS: TestStackMove (3.19s)
+    --- PASS: TestStackMove/BuildGoFiles (1.77s)
+    --- PASS: TestStackMove/BuildGoPackage (0.84s)
+    --- PASS: TestStackMove/BuildGoText (0.58s)
+PASS

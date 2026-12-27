@@ -1,0 +1,23 @@
+package main
+
+import (
+	"context"
+	"github.com/tetratelabs/wazero/experimental"
+	"lab.local/backend/api"
+)
+
+func init() {
+	listener = func(ctx context.Context, s *session) context.Context {
+		if s.mode != "W-C" {
+			return ctx
+		}
+		counts := map[uint32]int{}
+		s.row["listener"] = counts
+		return experimental.WithFunctionListenerFactory(ctx, experimental.FunctionListenerFactoryFunc(func(api.FunctionDefinition) experimental.FunctionListener {
+			return experimental.FunctionListenerFunc(func(_ context.Context, m api.Module, d api.FunctionDefinition, _ []uint64, _ experimental.StackIterator) {
+				counts[d.Index()]++
+				captureStack(s)
+			})
+		}))
+	}
+}

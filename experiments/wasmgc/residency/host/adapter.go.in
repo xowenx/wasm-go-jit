@@ -1,0 +1,40 @@
+package main
+
+import (
+	"context"
+	rt "@ENGINE@"
+	"@ENGINE@/api"
+	@EXTRA@
+)
+
+type engine = rt.Runtime
+type binaryModule = rt.CompiledModule
+type instance = api.Module
+type cache = rt.CompilationCache
+type builder = rt.HostModuleBuilder
+
+func open(ctx context.Context, mode string, c cache, budget int64) engine {
+	var cfg rt.RuntimeConfig
+	switch mode {
+	case @MODES@:
+	default: panic("mismatched backend " + mode)
+	}
+	if mode == "J-I" || mode == "L-I" {
+		cfg = rt.NewRuntimeConfigInterpreter()
+	} else {
+		cfg = rt.NewRuntimeConfigCompiler()
+	}
+	if c != nil { cfg = cfg.WithCompilationCache(c) }
+	if budget != 0 { @BUDGET@ }
+	return rt.NewRuntimeWithConfig(ctx, cfg)
+}
+
+func withWorkers(ctx context.Context, n int) context.Context {
+	if n == 1 { return ctx }
+	@WORKERS@
+}
+
+func createCache() cache { return rt.NewCompilationCache() }
+func start(ctx context.Context, r engine, cm binaryModule, name string) (instance,error) {
+	return r.InstantiateModule(ctx, cm, rt.NewModuleConfig().WithName(name))
+}

@@ -1,0 +1,34 @@
+
+var labPermanent []*CodeModule
+
+func LabCount() int { return len(labPermanent) }
+func (l *Linker) LabPlan() (code, data int, err error) {
+	if len(l.CgoImportMap) > 0 || len(l.NoPtrItabData) > 0 || len(l.UnImplementedTypes) > 0 {
+		return 0, 0, fmt.Errorf("unsupported cgo, itab or missing type in bounded loader")
+	}
+	for key := range l.SymMap {
+		if isInitTaskName(key) {
+			return 0, 0, fmt.Errorf("unexpected init task: %s", key)
+		}
+	}
+	code = alignof(len(l.Code), constants.PageSize)
+	m := new(CodeModule)
+	m.codeSeg.maxLen = code
+	size := len(l.Data) + len(l.NoPtrTypeData) + len(l.NoPtrItabData) + len(l.NoPtrData) + getPclntabLength(l, m) + len(l.Bss) + len(l.NoPtrBss) + l.ExtraData
+	data = alignof(size, constants.PageSize)
+	return
+}
+func (m *CodeModule) LabDetails() (dataBase uintptr, ftabCapBytes int, types int, typemap int) {
+	return uintptr(m.dataBase), cap(m.module.ftab) * int(unsafe.Sizeof(functab{})), m.noPtrTypeDataLen, len(m.module.typemap)
+}
+
+// Source of ptr/slot arithmetic: Go 1.27.5 runtime/symtab.go funcdata.
+func (m *CodeModule) LabFuncdata(name string, i uint8) (uint32, uint32) {
+	pc := m.Syms[name]
+	f := (*_func)(unsafe.Pointer(runtime.FuncForPC(pc)))
+	if f == nil || i >= f.Nfuncdata {
+		panic("missing funcdata index")
+	}
+	p := unsafe.Add(unsafe.Pointer(&f.Nfuncdata), 1+uintptr(f.Npcdata)*4+uintptr(i)*4)
+	return f.Deferreturn, *(*uint32)(p)
+}

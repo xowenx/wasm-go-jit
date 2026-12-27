@@ -1,0 +1,192 @@
+[
+  {
+    "name": "equal",
+    "args": [],
+    "result": [
+      1
+    ]
+  },
+  {
+    "name": "get",
+    "args": [
+      0
+    ],
+    "result": [
+      1013904223
+    ]
+  },
+  {
+    "name": "put",
+    "args": [
+      0,
+      77
+    ],
+    "result": [
+      77
+    ]
+  },
+  {
+    "name": "other",
+    "args": [
+      0
+    ],
+    "result": [
+      77
+    ]
+  },
+  {
+    "name": "put",
+    "args": [
+      2,
+      10
+    ],
+    "error": "RuntimeError: array element access out of bounds"
+  },
+  {
+    "name": "get",
+    "args": [
+      -1
+    ],
+    "error": "RuntimeError: array element access out of bounds"
+  },
+  {
+    "name": "get",
+    "args": [
+      0
+    ],
+    "result": [
+      77
+    ]
+  },
+  {
+    "name": "during",
+    "args": [],
+    "result": [
+      77
+    ]
+  },
+  {
+    "name": "equal",
+    "args": [],
+    "result": [
+      0
+    ]
+  },
+  {
+    "name": "get",
+    "args": [
+      0
+    ],
+    "result": [
+      1
+    ]
+  },
+  {
+    "name": "during",
+    "args": [],
+    "result": [
+      1
+    ]
+  },
+  {
+    "name": "get",
+    "args": [
+      0
+    ],
+    "result": [
+      2
+    ]
+  },
+  {
+    "name": "other",
+    "args": [
+      0
+    ],
+    "result": [
+      77
+    ]
+  },
+  {
+    "name": "len",
+    "args": [],
+    "result": [
+      1
+    ]
+  },
+  {
+    "name": "div",
+    "args": [],
+    "error": "RuntimeError: divide by zero"
+  },
+  {
+    "name": "clear",
+    "args": [],
+    "result": []
+  },
+  {
+    "name": "len",
+    "args": [],
+    "error": "RuntimeError: dereferencing a null pointer"
+  },
+  {
+    "name": "get",
+    "args": [
+      0
+    ],
+    "error": "RuntimeError: dereferencing a null pointer"
+  },
+  {
+    "name": "other",
+    "args": [
+      0
+    ],
+    "result": [
+      77
+    ]
+  },
+  {
+    "name": "dropbox",
+    "args": [],
+    "result": []
+  },
+  {
+    "name": "div",
+    "args": [],
+    "error": "RuntimeError: dereferencing a null pointer"
+  },
+  {
+    "name": "get",
+    "args": [
+      0
+    ],
+    "error": "RuntimeError: dereferencing a null pointer"
+  },
+  {
+    "name": "reset",
+    "args": [],
+    "result": []
+  },
+  {
+    "name": "equal",
+    "args": [],
+    "result": [
+      1
+    ]
+  },
+  {
+    "name": "len",
+    "args": [],
+    "result": [
+      2
+    ]
+  },
+  {
+    "name": "get",
+    "args": [
+      0
+    ],
+    "result": [
+      1013904223
+    ]
+  }
+]

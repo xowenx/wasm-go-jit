@@ -1,0 +1,79 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"lab.local/wasmgc/front"
+)
+
+var register func(*session, *front.Product, []front.Binding)
+
+func init() {
+	enableLower = func(s *session) { s.install = install }
+}
+
+func install(s *session, raw []byte) []byte {
+	stage = "lower"
+	start := time.Now()
+	var prod *front.Product
+	var err error
+	if dir, ok := os.LookupEnv("PRODUCTS"); ok {
+		// Semantic runs read the same immutable result in independent processes.
+		stage = "product"
+		name := strings.TrimSuffix(filepath.Base(s.input), ".wasm")
+		wire, er := os.ReadFile(filepath.Join(dir, name+".wasm"))
+		check(er)
+		meta, er := os.ReadFile(filepath.Join(dir, name+".json"))
+		check(er)
+		prod, err = front.Open(raw, wire, meta)
+		s.row["shared"] = true
+	} else {
+		prod, err = front.LowerStages(raw, func() { s.row["decode_ns"] = elapsed(start); start = time.Now() })
+		s.row["shared"] = false
+	}
+	check(err)
+	s.row["lower_ns"] = elapsed(start)
+	s.row["output_sha256"] = prod.OutputSHA
+	s.row["binding_sha256"] = prod.ManifestSHA
+	start = time.Now()
+	stage = "bind"
+	cache := make(front.Cache)
+	bindings, hit, er := cache.Bind(prod, prod.Manifest)
+	check(er)
+	require(!hit, "unexpected first hit")
+	s.hosts = prod
+	if s.testBindings {
+		checkBindings(s, cache, prod)
+	}
+	s.row["bind_ns"] = elapsed(start)
+	stage = "host"
+	start = time.Now()
+	if len(bindings) != 0 {
+		require(register != nil, "no helper provider")
+		register(s, prod, bindings)
+	}
+	s.row["host_ns"] = elapsed(start)
+	s.audit = func() {
+		defs := s.mod.ImportedFunctions()
+		require(len(defs) == len(bindings), "import count: %d vs %d", len(defs), len(bindings))
+		for i, d := range defs {
+			module, name, ok := d.Import()
+			b := bindings[i]
+			require(ok && module == b.Module && name == b.Name && len(d.ParamTypes()) == b.In && len(d.ResultTypes()) == b.Out,
+				"import %d: %s.%s expected %+v", i, module, name, b)
+			for _, v := range [][]byte{d.ParamTypes(), d.ResultTypes()} {
+				for _, j := range v {
+					if j != 0x7f {
+						panic(fmt.Sprintf("parameter/result of %s.%s", module, name))
+					}
+				}
+			}
+		}
+		s.row["bindings"] = len(bindings)
+	}
+	return prod.Wasm
+}

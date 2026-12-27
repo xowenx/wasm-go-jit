@@ -1,0 +1,9 @@
+{"bytes":39,"event":"input","file":"wrap.wasm","limit_pages":0,"mode":"L-C","sha256":"34b734136877ffa03e6e4c2df142935f0cddf6600bda08ac4c0eb0d0672a09d0","task":"wrap"}
+{"event":"compile","exports":1,"imports":0}
+{"event":"instantiate","instance":"wrap","module":"*wasm.ModuleInstance"}
+{"event":"dispatcher","export":"wrap","index":0,"instance":"wrap","type":"*wazevo.callEngine"}
+{"case":0,"decoded":2323140828,"event":"wrap","high":0,"input":2323140828,"slot":2323140828}
+{"case":1,"decoded":2323140828,"event":"wrap","high":4154491164,"input":17843403683224113372,"slot":17843403683224113372}
+{"case":2,"decoded":2323140828,"event":"wrap","high":826366246,"input":3549216003411431644,"slot":3549216003411431644}
+{"event":"close","instance":"wrap"}
+{"compiled":true,"event":"closed","runtime":true}

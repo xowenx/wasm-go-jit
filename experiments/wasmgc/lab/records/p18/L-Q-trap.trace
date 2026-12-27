@@ -1,0 +1,24 @@
+43657 execve("/workspace/scratch/wasmgc/try3/bin/q", ["/workspace/scratch/wasmgc/try3/b"..., "L-Q", "contracts", "trap.wasm", "start"], 0x7ffc770ef4b0 /* 6 vars */) = 0
+43657 clone(child_stack=0x11f9abc14000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x11f9abc32090) = 43658
+43657 clone(child_stack=0x11f9abc4e000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x11f9abc32890) = 43659
+43658 tgkill(43657, 43657, SIGURG <unfinished ...>
+43657 clone(child_stack=0x11f9abc4a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+43658 <... tgkill resumed>)             = 0
+43657 <... clone resumed>, tls=0x11f9abc33090) = 43660
+43659 clone(child_stack=0x11f9abc98000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+43657 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43657, si_uid=1000} ---
+43659 <... clone resumed>, tls=0x11f9abc80090) = 43661
+43658 tgkill(43657, 43657, SIGURG)      = 0
+43657 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43657, si_uid=1000} ---
+43660 tgkill(43657, 43657, SIGURG)      = 0
+43657 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43657, si_uid=1000} ---
+43660 tgkill(43657, 43657, SIGURG)      = 0
+43657 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43657, si_uid=1000} ---
+43660 tgkill(43657, 43657, SIGURG)      = 0
+43657 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43657, si_uid=1000} ---
+43659 clone(child_stack=0x11f9abc94000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x11f9abc80890) = 43662
+43661 tgkill(43657, 43659, SIGURG)      = 0
+43659 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43657, si_uid=1000} ---
+43659 tgkill(43657, 43657, SIGURG)      = 0
+43657 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43657, si_uid=1000} ---
+43662 exit_group(0)                     = ?

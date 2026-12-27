@@ -1,0 +1,270 @@
+$ go version
+go version go1.27.5 linux/amd64
+$ go mod edit -replace=lab.local/wasmgc=$LAB
+$ go mod verify
+all modules verified
+$ go list -mod=readonly -m all
+lab.local/jitwasm
+github.com/dustin/go-humanize v1.1.0
+github.com/google/uuid v1.6.0
+github.com/hashicorp/golang-lru/v2 v2.0.7
+github.com/mattn/go-isatty v0.0.24
+github.com/ncruces/go-strftime v1.1.0
+github.com/pmezard/go-difflib v1.0.0
+github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+golang.org/x/mod v0.42.0
+golang.org/x/sync v0.24.0
+golang.org/x/sys v0.49.0
+golang.org/x/tools v0.52.0
+lab.local/wasmgc v0.0.0 => $LAB
+modernc.org/cc/v4 v4.35.0
+modernc.org/ccgo/v4 v4.39.3
+modernc.org/fileutil v1.4.0
+modernc.org/gc/v2 v2.6.5
+modernc.org/gc/v3 v3.2.1
+modernc.org/goabi0 v0.2.1
+modernc.org/jit/qbe v0.7.0
+modernc.org/jit/wasm v0.6.0
+modernc.org/libc v1.82.12
+modernc.org/libqbe v0.20.2
+modernc.org/libqbe/oracle v0.1.3
+modernc.org/mathutil v1.7.1
+modernc.org/memory v1.13.0
+modernc.org/opt v0.2.0
+modernc.org/qbe v0.20.5
+modernc.org/sortutil v1.2.1
+modernc.org/strutil v1.2.1
+modernc.org/token v1.1.0
+$ go list -mod=readonly -trimpath -deps .
+internal/goarch
+unsafe
+internal/abi
+internal/unsafeheader
+internal/cpu
+internal/bytealg
+internal/byteorder
+internal/chacha8rand
+internal/coverage/rtcov
+internal/godebugs
+internal/goexperiment
+internal/goos
+internal/profilerecord
+internal/runtime/atomic
+internal/runtime/syscall/linux
+math/bits
+internal/strconv
+internal/runtime/cgroup
+internal/runtime/exithook
+internal/runtime/gc
+internal/runtime/sys
+internal/runtime/gc/scan
+internal/asan
+internal/msan
+internal/race
+internal/runtime/math
+internal/runtime/maps
+internal/runtime/pprof/label
+internal/stringslite
+internal/trace/tracev2
+runtime
+internal/reflectlite
+errors
+sync/atomic
+internal/sync
+internal/synctest
+sync
+io
+iter
+unicode
+unicode/utf8
+bytes
+internal/oserror
+cmp
+slices
+syscall
+time
+context
+hash
+strconv
+crypto
+internal/bisect
+internal/godebug
+crypto/internal/fips140deps/godebug
+strings
+crypto/internal/fips140
+crypto/internal/fips140/alias
+crypto/internal/fips140deps/byteorder
+crypto/internal/fips140deps/cpu
+crypto/internal/impl
+crypto/internal/fips140/sha256
+crypto/internal/constanttime
+crypto/internal/fips140/subtle
+crypto/internal/fips140/sha3
+crypto/internal/fips140/sha512
+crypto/internal/fips140/hmac
+crypto/internal/fips140/check
+crypto/internal/fips140/aes
+crypto/internal/fips140deps/time
+crypto/internal/entropy/v1.0.0
+internal/syscall/unix
+math
+path
+io/fs
+internal/filepathlite
+internal/poll
+internal/syscall/execenv
+internal/testlog
+os
+crypto/internal/sysrand
+crypto/internal/fips140/drbg
+crypto/internal/fips140/aes/gcm
+crypto/fips140
+crypto/internal/fips140only
+crypto/subtle
+crypto/cipher
+crypto/internal/boring/sig
+crypto/internal/boring
+crypto/sha256
+encoding
+encoding/json/internal
+encoding/json/internal/jsonflags
+encoding/json/internal/jsonopts
+unicode/utf16
+encoding/json/internal/jsonwire
+encoding/json/jsontext
+encoding/base32
+encoding/base64
+reflect
+encoding/binary
+internal/fmtsort
+fmt
+encoding/hex
+encoding/json/v2
+encoding/json
+lab.local/wasmgc/front
+lab.local/wasmgc/roots
+bufio
+sort
+golang.org/x/sys/unix
+maps
+modernc.org/jit/qbe/internal/goasm/goarch
+modernc.org/jit/qbe/internal/goasm/abi
+log/internal
+log
+modernc.org/jit/qbe/internal/goasm/logshim
+modernc.org/jit/qbe/internal/goasm/bio
+modernc.org/jit/qbe/internal/goasm/bisect
+modernc.org/jit/qbe/internal/goasm/goexperiment
+path/filepath
+modernc.org/jit/qbe/internal/goasm/buildcfg
+modernc.org/jit/qbe/internal/goasm/src
+os/exec
+modernc.org/jit/qbe/internal/goasm/dwarf
+modernc.org/jit/qbe/internal/goasm/goobj
+modernc.org/jit/qbe/internal/goasm/hash
+flag
+modernc.org/jit/qbe/internal/goasm/objabi
+modernc.org/jit/qbe/internal/goasm/sys
+modernc.org/jit/qbe/internal/goasm/obj
+modernc.org/jit/qbe/internal/goasm/obj/arm
+modernc.org/jit/qbe/internal/goasm/obj/arm64
+modernc.org/jit/qbe/internal/goasm/obj/loong64
+modernc.org/jit/qbe/internal/goasm/obj/mips
+modernc.org/jit/qbe/internal/goasm/obj/ppc64
+modernc.org/jit/qbe/internal/goasm/obj/riscv
+modernc.org/jit/qbe/internal/goasm/obj/s390x
+modernc.org/jit/qbe/internal/goasm/obj/wasm
+modernc.org/jit/qbe/internal/goasm/obj/x86
+modernc.org/jit/qbe/internal/goasm/arch
+modernc.org/jit/qbe/internal/goasm/flags
+embed
+go/build/constraint
+text/scanner
+modernc.org/jit/qbe/internal/goasm/lex
+modernc.org/jit/qbe/internal/goasm/asm
+modernc.org/libqbe/goasm
+runtime/debug
+modernc.org/jit/qbe/internal/assembler
+golang.org/x/sys/cpu
+modernc.org/goabi0
+go/token
+modernc.org/qbe/internal/cfloat
+modernc.org/token
+modernc.org/qbe/internal/abi0/parser
+modernc.org/qbe/internal/abi0
+modernc.org/memory
+modernc.org/qbe/internal/c9x
+modernc.org/qbe
+modernc.org/libqbe
+modernc.org/jit/qbe/internal/frontend
+modernc.org/jit/qbe/internal/loader
+modernc.org/jit/qbe/internal/linker
+math/rand
+math/big
+regexp/syntax
+regexp
+github.com/dustin/go-humanize
+crypto/md5
+math/rand/v2
+crypto/internal/randutil
+crypto/internal/rand
+crypto/rand
+crypto/sha1
+database/sql/internal
+uuid
+database/sql/driver
+vendor/golang.org/x/net/dns/dnsmessage
+internal/nettrace
+internal/singleflight
+weak
+unique
+net/netip
+net
+github.com/google/uuid
+modernc.org/libc/uuid/uuid
+github.com/remyoudompheng/bigfft
+modernc.org/mathutil
+os/signal
+modernc.org/libc
+modernc.org/jit/qbe/runtime
+modernc.org/jit/qbe
+modernc.org/jit/wasm/internal/internalapi
+modernc.org/jit/wasm/api
+modernc.org/jit/wasm/internal/expctxkeys
+modernc.org/jit/wasm/experimental
+modernc.org/jit/wasm/internal/module
+modernc.org/jit/wasm/internal/rt
+modernc.org/jit/wasm/internal/compiler
+modernc.org/jit/wasm/sys
+modernc.org/jit/wasm/internal/sysctx
+modernc.org/jit/wasm
+lab.local/jitwasm
+$ go vet -mod=readonly -trimpath ./...
+$ go build -mod=readonly -trimpath -o $WORK/bin/q .
+$ go version -m $WORK/bin/q
+$WORK/bin/q: go1.27.5
+	path	lab.local/jitwasm
+	mod	lab.local/jitwasm	(devel)
+	dep	github.com/dustin/go-humanize	v1.1.0	h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
+	dep	github.com/google/uuid	v1.6.0	h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+	dep	github.com/remyoudompheng/bigfft	v0.0.0-20230129092748-24d4a6f8daec	h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=
+	dep	golang.org/x/sys	v0.49.0	h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+	dep	lab.local/wasmgc	v0.0.0
+	=>	$LAB	(devel)
+
+	dep	modernc.org/goabi0	v0.2.1	h1:3pes1FdZWxqXYzQzhqx9rUrcCWpAc5BqHSBNFaCNqDU=
+	dep	modernc.org/jit/qbe	v0.7.0	h1:Y/BF6lt9LtDUQGueu/KUEU2bn8UyXtGKU0LQFceD2VA=
+	dep	modernc.org/jit/wasm	v0.6.0	h1:X05eDOvbkShtdrS8euOeueN9pdT26AIe2OXhhUTCc3Q=
+	dep	modernc.org/libc	v1.82.12	h1:3LlUqDH3BODvwvLxiqSZi+5X0pihoY3a1U5ifImqiXo=
+	dep	modernc.org/libqbe	v0.20.2	h1:QLaw8IGDGsC2AGnfYOiWf2GNvm8gSDJywIegZXpGBkQ=
+	dep	modernc.org/mathutil	v1.7.1	h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU=
+	dep	modernc.org/memory	v1.13.0	h1:w9OBwQd9VNvf8vA+KRBf+Es0TFCGcQsXvRiOVpbRfAY=
+	dep	modernc.org/qbe	v0.20.5	h1:i89+5Yik0LNnuuas/cFTNyeCIcUNgl75TlyhKCF9idM=
+	dep	modernc.org/token	v1.1.0	h1:Xl7Ap9dKaEs5kLoOQeQmPWevfnk/DM5qcLcYlA8ys6Y=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

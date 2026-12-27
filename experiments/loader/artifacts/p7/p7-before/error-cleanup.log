@@ -1,0 +1,4 @@
+load label=A hit=false
+panic: runtime error: invalid memory address or nil pointer dereference
+cmd/labloader/link.Load.func1()
+	<lab>/tools/go-lab/src/cmd/labloader/link/ld.go:632 +0x1e

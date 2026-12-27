@@ -1,0 +1,3 @@
+2ab480b55fa408d6b35df97fe32a60d08bd6e201 2026-05-28T16:27:49+01:00 Remove SQLite (#2502)
+d50c79c09032f4d1f456ec8f70eba652c115a17e 2026-06-09T14:39:01+02:00 add proper collection via companion map
+2bbdfa8fe13f3dbfcb69ee0fd525e337501bf454 2026-12-26T08:02:47-05:00 vm: the layout lock's pads at the branch's tip

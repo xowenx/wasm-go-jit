@@ -1,0 +1,92 @@
+package main
+
+import (
+	"context"
+
+	"lab.local/backend/api"
+)
+
+func init() {
+	commands["absent"] = func(s *session, _ []string) {
+		err := caught(func() { s.load(false) })
+		s.row["rejection"] = err
+		require(err == "missing env.phase receiver" && s.callbacks == 0 && s.mod == nil, "missing phase accepted: %s", err)
+	}
+	commands["edge"] = edge
+}
+func edge(s *session, args []string) {
+	kind := args[0]
+	var w watches
+	var events []fields
+	var a *activation
+	mon := &monitor{observe: w.observe}
+	mon.finish = func(cur *activation, err error) {
+		a = cur
+		if err != nil {
+			s.row["at_error"] = fields{"roots": cur.frame.Count(), "globals": cur.inst.data.Count()}
+		}
+	}
+	s.probe = mon
+	s.phase = func(ctx context.Context, m api.Module, id uint32) {
+		cur := ctx.Value(activationKey{}).(*activation)
+		roots := cur.frame.Count()
+		expected := roots + cur.inst.data.Count()
+		history := w.window(expected)
+		require(history[len(history)-1] >= expected, "lost ownership")
+		events = append(events, fields{"id": id, "roots": roots, "globals": cur.inst.data.Count(), "weak": history})
+		s.row["events"] = events
+	}
+	s.load(true)
+	g, err := s.tryInstance("edge")
+	switch kind {
+	case "dirty":
+		trapped(err, "unreachable")
+		s.row["start_error"] = err.Error()
+		require(a != nil && len(w) == 2 && a.inst.closed && a.inst.data.Count() == 0 && a.frame.Count() == 0 && s.runtime.Module("edge") == nil, "failed start published")
+		s.row["after"] = w.window(0)
+		return
+	case "memory":
+		check(err)
+		v := g.one("test")
+		require(v == 1, "memory operation: %d", v)
+		s.row["value"] = v
+		g.clear()
+		return
+	}
+	check(err)
+	if kind == "pre" {
+		require(a.inst.data.Count() == 1 && w.alive() == 1, "start root")
+		ctx, cancel := context.WithCancel(g.ctx)
+		cancel()
+		_, e := g.call(ctx, g.function("test"))
+		s.row["returned_error"] = e != nil
+		s.row["context_done"] = ctx.Err() != nil
+		s.row["closed_before_check"] = g.m.IsClosed()
+		if e == nil {
+			g.clear()
+			s.row["after_explicit_close"] = w.window(0)
+		}
+		trapped(e, "cancel")
+		s.row["error_on_cancel"] = e.Error()
+		s.row["closed_on_return"] = a.inst.closed && g.m.IsClosed()
+		s.row["globals_on_return"] = a.inst.data.Count()
+		require(a.inst.closed && g.m.IsClosed() && a.frame.Count() == 0 && a.inst.data.Count() == 0, "canceled globals")
+	} else if kind == "startup" {
+		require(len(events) == 1 && events[0]["id"] == uint32(1), "start callback")
+	} else {
+		require(g.one("test") == 42 && len(events) == 2, "result or phase count")
+		if kind == "sole" {
+			require(events[0]["roots"] == 1 && events[1]["roots"] == 0, "callee result ownership")
+		} else if kind == "global" {
+			require(len(w) == 2 && a.frame.Count() == 0 && a.inst.data.Count() == 1, "global after normal return")
+			s.row["while_open"] = w.window(1)
+			require(w[0].Value() != nil, "global dropped before close")
+		} else {
+			panic("unexpected test")
+		}
+	}
+	g.clear()
+	require(a.inst.closed && a.inst.data.Count() == 0 && a.frame.Count() == 0, "state after Close")
+	s.row["after"] = w.window(0)
+	s.row["closed"] = true
+}

@@ -1,0 +1,16 @@
+{
+	"Path": "github.com/tetratelabs/wazero",
+	"Version": "v1.12.0",
+	"Info": "/workspace/scratch/wasmgc/mod/cache/download/github.com/tetratelabs/wazero/@v/v1.12.0.info",
+	"GoMod": "/workspace/scratch/wasmgc/mod/cache/download/github.com/tetratelabs/wazero/@v/v1.12.0.mod",
+	"Zip": "/workspace/scratch/wasmgc/mod/cache/download/github.com/tetratelabs/wazero/@v/v1.12.0.zip",
+	"Dir": "/workspace/scratch/wasmgc/mod/github.com/tetratelabs/wazero@v1.12.0",
+	"Sum": "h1:DuWcpNu/FzgEXgGBDp8J1Spc+CWOvvtvVyjKlaZopYU=",
+	"GoModSum": "h1:LvKtzl2RqO4gyF27BiXU+nKAjcV8f38U+kP/q2vgxh0=",
+	"Origin": {
+		"VCS": "git",
+		"URL": "https://github.com/tetratelabs/wazero",
+		"Hash": "2ab480b55fa408d6b35df97fe32a60d08bd6e201",
+		"Ref": "refs/tags/v1.12.0"
+	}
+}

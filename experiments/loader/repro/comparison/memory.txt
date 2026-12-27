@@ -1,0 +1,27 @@
+func (e *engine) initPlatform() { must(Init()) }
+func (e *engine) build(raw []byte, pkg string, r *phase) *code {
+	if e.q.used >= maxVersions || e.q.bytes >= maxMappings {
+		panic(full)
+	}
+	data, err := Compile(pkg, raw, e.noinline)
+	must(err)
+	r.archive = len(data)
+	r.compiled = time.Now()
+	entry := pkg + ".NewGuest"
+	m, _, err := LoadReserved(data, pkg, entry, e.q.charge)
+	must(err)
+	r.linked = m.LinkUntil
+	if os.Args[1] == "p7check" {
+		dr, fd := m.LabFuncdata(pkg+".Read", 4)
+		_, _, ty, _ := m.LabDetails()
+		fmt.Printf("Read label=%s deferreturn=%#x openDeferSlot=%#x typedescBytes=%d\n", r.label, dr, fd, ty)
+	}
+	_, _, cs, ds, pcln := m.Bounds()
+	e.mapped += cs + ds
+	e.pcln += pcln
+	e.slots++
+	check(e.q.bytes == e.mapped && e.q.used == e.slots, "mapping count")
+	// Only the symbol from this module can become the factory.
+	return &code{newGuest: Func[factory](m, entry)}
+}
+func (e *engine) mappingBytes() int { return e.mapped }

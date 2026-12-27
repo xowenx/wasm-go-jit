@@ -1,0 +1,32 @@
+go1.27.5 GOMAXPROCS=1
+trial dynamic_Hold_00 entry=0x4079f000 pre=true post=true live=true identity=true release=1 answer=12215523583799551449 ns=1113236091
+trial static_Hold_00 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=12215523583799551449 ns=1109729304
+trial dynamic_Drop_00 entry=0x4079f120 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1091026748
+trial static_Drop_00 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1119675819
+trial dynamic_Early_00 entry=0x4079f1c0 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1179667898
+trial static_Early_00 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=12215523583799551449 ns=1122979685
+trial static_Hold_01 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=7180828263034897372 ns=1093796660
+trial dynamic_Hold_01 entry=0x4079f000 pre=true post=true live=true identity=true release=1 answer=7180828263034897372 ns=1145195161
+trial static_Drop_01 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=989884064
+trial dynamic_Drop_01 entry=0x4079f120 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=1068901323
+trial static_Early_01 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=1051169665
+trial dynamic_Early_01 entry=0x4079f1c0 pre=true post=true live=false identity=false release=1 answer=7180828263034897372 ns=1154532606
+trial dynamic_Hold_02 entry=0x4079f000 pre=true post=true live=true identity=true release=1 answer=2146132942270243295 ns=1108175356
+trial static_Hold_02 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=2146132942270243295 ns=977307228
+trial dynamic_Drop_02 entry=0x4079f120 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=977717291
+trial static_Drop_02 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=972954646
+trial dynamic_Early_02 entry=0x4079f1c0 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=980369545
+trial static_Early_02 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=2146132942270243295 ns=969320052
+trial static_Hold_03 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=15558181695215140834 ns=961135957
+trial dynamic_Hold_03 entry=0x4079f000 pre=true post=true live=true identity=true release=1 answer=15558181695215140834 ns=1029504977
+trial static_Drop_03 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=1041906662
+trial dynamic_Drop_03 entry=0x4079f120 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=1011291758
+trial static_Early_03 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=972137680
+trial dynamic_Early_03 entry=0x4079f1c0 pre=true post=true live=false identity=false release=1 answer=15558181695215140834 ns=954090631
+trial dynamic_Hold_04 entry=0x4079f000 pre=true post=true live=true identity=true release=1 answer=10523486374450486757 ns=946289888
+trial static_Hold_04 entry=0x6e3a40 pre=true post=true live=true identity=true release=1 answer=10523486374450486757 ns=960921147
+trial dynamic_Drop_04 entry=0x4079f120 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=959139240
+trial static_Drop_04 entry=0x6e3b20 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=953627423
+trial dynamic_Early_04 entry=0x4079f1c0 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=975981135
+trial static_Early_04 entry=0x6e3c00 pre=true post=true live=false identity=false release=1 answer=10523486374450486757 ns=953863690
+PASS values identity release

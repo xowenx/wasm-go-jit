@@ -1,0 +1,45 @@
+diff --git a/link/observe.go b/link/observe.go
+new file mode 100644
+index 0000000..07f33d4
+--- /dev/null
++++ b/link/observe.go
+@@ -0,0 +1,39 @@
++// Read-only, Go 1.27.5 Linux/amd64 test instrumentation.
++package link
++
++import (
++	"encoding/binary"
++	"runtime"
++	"unsafe"
++)
++
++func (m *CodeModule) LocalMap(pc uintptr) (int, int, []byte) {
++	f := runtime.FuncForPC(pc)
++	if f == nil || pc < m.module.minpc || pc >= m.module.maxpc {
++		panic("unregistered PC")
++	}
++	meta := (*_func)(unsafe.Pointer(f))
++	n := int(meta.Npcdata)
++	if n < 2 || meta.Nfuncdata < 2 {
++		panic("missing tables")
++	}
++	startOff := uintptr(unsafe.Pointer(meta)) - uintptr(unsafe.Pointer(&m.module.pclntable[0])) + unsafe.Sizeof(*meta)
++	field := func(i int) uint32 { return binary.LittleEndian.Uint32(m.module.pclntable[int(startOff)+4*i:]) }
++	index, _ := pcValue(m.module.pctab[field(1):], pc-f.Entry())
++	if index < 0 {
++		index = 0
++	}
++	off := m.module.gofunc + uintptr(field(n+1)) - uintptr(m.dataBase)
++	data := m.dataByte[off:]
++	rows, bits := binary.LittleEndian.Uint32(data), binary.LittleEndian.Uint32(data[4:])
++	if uint32(index) >= rows {
++		panic("stack index out of range")
++	}
++	width := (bits + 7) / 8
++	start := 8 + uint32(index)*width
++	return int(index), int(bits), data[start : start+width]
++}
++func (m *CodeModule) CodeBytes(name string, n int) []byte {
++	off := m.Syms[name] - m.module.minpc
++	return m.codeByte[off : off+uintptr(n)]
++}

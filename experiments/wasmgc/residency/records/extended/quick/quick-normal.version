@@ -1,0 +1,13 @@
+quick-normal: go1.27.5
+	path	example.org/wasmgc/residency/minimal
+	mod	example.org/wasmgc/residency	(devel)	
+	dep	github.com/go-quickjs/go-quickjs	v0.49.4-0.20261226130247-2bbdfa8fe13f	h1:RNbb899iLfuu00X60jqvuaUW8KXEW5FH0KqkuzAIRgY=
+	dep	golang.org/x/sys	v0.41.0	h1:Ivj+2Cp/ylzLiEU89QhWblYnOE9zerudt9Ftecq2C6k=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-tags=quickjs_jit
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

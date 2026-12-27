@@ -1,0 +1,103 @@
+{
+  "InputSHA": "00dd63d5f577933ce1f5e8d5a9c5a35220e2be0806287323a4d38a30ee35b3c1",
+  "OutputSHA": "2a89a01e21f0f9bf44dee2f1162e11b1a4b71a22d3b805206a68cc94ffc02d8c",
+  "ManifestSHA": "047ef524d1a2ddf770f58b1e9d5e6379adbc2569357dac73a77af53e8ea02e58",
+  "Manifest": {
+    "Canonical": [
+      0,
+      1,
+      2
+    ],
+    "Version": "wasmgc-lab/1",
+    "Imports": [
+      {
+        "Module": "env",
+        "Name": "phase",
+        "Operation": "phase",
+        "Type": -1,
+        "Field": -1,
+        "In": 1,
+        "Out": 0
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "new_2",
+        "Operation": "new",
+        "Type": 2,
+        "Field": -1,
+        "In": 1,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "drop",
+        "Operation": "drop",
+        "Type": -1,
+        "Field": -1,
+        "In": 2,
+        "Out": 0
+      }
+    ],
+    "Types": [
+      {
+        "Kind": 96,
+        "Fields": null
+      },
+      {
+        "Kind": 96,
+        "Fields": null
+      },
+      {
+        "Kind": 95,
+        "Fields": null
+      }
+    ],
+    "Globals": null
+  },
+  "Types": [
+    0,
+    1,
+    -1
+  ],
+  "Functions": [
+    0,
+    3
+  ],
+  "Positions": [
+    {
+      "Source": 47,
+      "End": 50,
+      "StartPC": 88,
+      "EndPC": 92,
+      "Function": 1
+    },
+    {
+      "Source": 50,
+      "End": 51,
+      "StartPC": 92,
+      "EndPC": 96,
+      "Function": 1
+    },
+    {
+      "Source": 51,
+      "End": 53,
+      "StartPC": 96,
+      "EndPC": 98,
+      "Function": 1
+    },
+    {
+      "Source": 53,
+      "End": 55,
+      "StartPC": 98,
+      "EndPC": 100,
+      "Function": 1
+    },
+    {
+      "Source": 55,
+      "End": 56,
+      "StartPC": 100,
+      "EndPC": 101,
+      "Function": 1
+    }
+  ]
+}

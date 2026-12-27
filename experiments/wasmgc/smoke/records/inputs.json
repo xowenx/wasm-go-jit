@@ -1,0 +1,50 @@
+{
+  "abi.json": {
+    "bytes": 697,
+    "sha256": "12cd06668fc598415c9e446242f4589b6141e13296be261a190b125417f091f2"
+  },
+  "cases.json": {
+    "bytes": 87764,
+    "sha256": "e55e3a3408c019a559b8ca3f1d40c2e3a3f192d5c0058814f917008e399ff0d8"
+  },
+  "exchange.wasm": {
+    "bytes": 87,
+    "sha256": "37d0c6f95eda328fcc98be32efb945e8fe2aaf2e2dbad024f2277d301c9d21f6"
+  },
+  "explicit-rec.wasm": {
+    "bytes": 249,
+    "sha256": "145ec5c0a30f2f7187caa01c9e68ee7f6b7138decf85ab790bc35d17b16cae00"
+  },
+  "limit.wasm": {
+    "bytes": 2086,
+    "sha256": "d237829c15962b74120af91574acd11593d41507dd11e3f12b29fcd4cdecfe2d"
+  },
+  "linear.log": {
+    "bytes": 2143,
+    "sha256": "158f23724d93ed8992331ff557154818d97f36d1de80ce48d12e375c2b9437b4"
+  },
+  "lowered.wasm": {
+    "bytes": 322,
+    "sha256": "bcb7ade29260de9b3b72438a9bf5c8bcd08faea76c901d8b4b9304ed1cbcccb9"
+  },
+  "memory.wasm": {
+    "bytes": 54,
+    "sha256": "dd9b4b467d3caa5c6e41c847951183f29628083bfd725194c3d7706c32aa30c4"
+  },
+  "nodes.wasm": {
+    "bytes": 247,
+    "sha256": "5fd12ef16ba1f58ec2498ddd6934e4e7c036c71a4ab4cfbbf7b3efdbf9c0e7fa"
+  },
+  "original.wasm": {
+    "bytes": 442,
+    "sha256": "62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a"
+  },
+  "trap.wasm": {
+    "bytes": 472,
+    "sha256": "698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a"
+  },
+  "wrap.wasm": {
+    "bytes": 39,
+    "sha256": "34b734136877ffa03e6e4c2df142935f0cddf6600bda08ac4c0eb0d0672a09d0"
+  }
+}

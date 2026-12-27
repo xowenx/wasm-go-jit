@@ -1,0 +1,10 @@
+51204 execve("/workspace/scratch/wasmgc/try6/bin/w", ["/workspace/scratch/wasmgc/try6/b"..., "L-C", "contracts", "trap.wasm", "start"], 0x7fff1f8a90e0 /* 6 vars */) = 0
+51204 clone(child_stack=0x20be36826000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x20be36844090) = 51205
+51204 clone(child_stack=0x20be36860000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x20be36844890) = 51206
+51205 tgkill(51204, 51204, SIGURG <unfinished ...>
+51204 clone(child_stack=0x20be3685c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+51205 <... tgkill resumed>)             = 0
+51204 <... clone resumed>, tls=0x20be36845090) = 51207
+51204 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51204, si_uid=1000} ---
+51206 clone(child_stack=0x20be36898000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x20be36880090) = 51208
+51204 exit_group(0)                     = ?

@@ -1,0 +1,38 @@
+reject 0 Wasm IR: unsupported Wasm fixture
+reject 1 Wasm IR: truncated fixture
+****** panic traversed funcBody of Eval
+reject 2 Wasm IR: unsupported i32.const
+reject 3 Wasm IR: trailing Wasm bytes
+****** panic traversed funcBody of Eval
+reject 4 Wasm IR: bad local index
+****** panic traversed funcBody of Eval
+reject 5 Wasm IR: stack underflow
+reject 0 Wasm IR: unsupported Wasm fixture
+reject 1 Wasm IR: truncated fixture
+****** panic traversed funcBody of Eval
+reject 2 Wasm IR: unsupported i32.const
+reject 3 Wasm IR: trailing Wasm bytes
+****** panic traversed funcBody of Eval
+reject 4 Wasm IR: bad local index
+****** panic traversed funcBody of Eval
+reject 5 Wasm IR: stack underflow
+reject 0 Wasm IR: unsupported Wasm fixture
+reject 1 Wasm IR: truncated fixture
+****** panic traversed funcBody of Eval
+reject 2 Wasm IR: unsupported i32.const
+reject 3 Wasm IR: trailing Wasm bytes
+****** panic traversed funcBody of Eval
+reject 4 Wasm IR: bad local index
+****** panic traversed funcBody of Eval
+reject 5 Wasm IR: stack underflow
+reject 0 Wasm IR: unsupported Wasm fixture
+reject 1 Wasm IR: truncated fixture
+****** panic traversed funcBody of Eval
+reject 2 Wasm IR: unsupported i32.const
+reject 3 Wasm IR: trailing Wasm bytes
+****** panic traversed funcBody of Eval
+reject 4 Wasm IR: bad local index
+****** panic traversed funcBody of Eval
+reject 5 Wasm IR: stack underflow
+verify archives=256 images=0 symbols=0 relocations=0 functions=0 pcdata_slots=0 funcdata_slots=0 rejected=24
+PASS mode=verify12 direct=false reuse=false reused=0 activated=256 bytes=865230448 allocs=5569509 gc_count=85 pause_ns=21979938 heap_end=11416712

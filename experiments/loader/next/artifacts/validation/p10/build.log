@@ -1,0 +1,20 @@
+overlay {'modified': 10, 'facade': 5, 'loader': 140}
+main.go:5:2: package cmd/compile/jitlab is not in std (/tmp/wasm-go-loader.mBAitfcW/tools/go/src/cmd/compile/jitlab)
+
+real	0m52.750s
+user	2m21.608s
+sys	0m31.296s
+/tmp/wasm-go-next.618A8LqD/work/ten/normal: go1.27.5
+	path	example.org/normalapp
+	mod	example.org/normalapp	(devel)
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+39068782 /tmp/wasm-go-next.618A8LqD/work/ten/normal
+27943072 /tmp/wasm-go-next.618A8LqD/work/ten/stripped
+
+There is no dynamic section in this file.
+75

@@ -1,0 +1,22 @@
+43683 execve("/workspace/scratch/wasmgc/try3/bin/q", ["/workspace/scratch/wasmgc/try3/b"..., "L-Q", "contracts", "nodes.wasm", "phase"], 0x7ffc26834fe0 /* 6 vars */) = 0
+43683 clone(child_stack=0x2749f7816000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2749f7834090) = 43684
+43683 clone(child_stack=0x2749f7850000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2749f7834890) = 43685
+43683 clone(child_stack=0x2749f784c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2749f7835090) = 43686
+43685 clone(child_stack=0x2749f7898000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2749f7880090) = 43687
+43684 tgkill(43683, 43683, SIGURG <unfinished ...>
+43683 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43683, si_uid=1000} ---
+43684 <... tgkill resumed>)             = 0
+43686 clone(child_stack=0x2749f78a8000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2749f7880890) = 43688
+43688 tgkill(43683, 43683, SIGURG)      = 0
+43683 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43683, si_uid=1000} ---
+43687 tgkill(43683, 43686, SIGURG)      = 0
+43686 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43683, si_uid=1000} ---
+43687 tgkill(43683, 43688, SIGURG)      = 0
+43688 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43683, si_uid=1000} ---
+43687 tgkill(43683, 43686, SIGURG)      = 0
+43686 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43683, si_uid=1000} ---
+43687 tgkill(43683, 43683, SIGURG)      = 0
+43683 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43683, si_uid=1000} ---
+43687 tgkill(43683, 43683, SIGURG)      = 0
+43683 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43683, si_uid=1000} ---
+43683 exit_group(0)                     = ?

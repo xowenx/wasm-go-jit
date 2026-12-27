@@ -1,0 +1,15 @@
+{
+  "baseline": "f5fe28dd422008bf2a535fdd05d874750181c35a51c9414bbe202f2c4a8a5e29",
+  "head": "c6b37f2f522b80229c794a0179078caa207d3ad0dc48ba39d78d381af9c43f6f",
+  "time": "2026-12-27T07:25:29.129368+00:00",
+  "go": "go version go1.27.5 linux/amd64",
+  "python": "3.12.14",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "guest": {
+    "GOMAXPROCS": "4",
+    "PATH": "/nonexistent"
+  },
+  "revision": "2bbdfa8fe13f3dbfcb69ee0fd525e337501bf454",
+  "go_module": "github.com/go-quickjs/go-quickjs",
+  "version": "v0.49.4-0.20261226130247-2bbdfa8fe13f"
+}

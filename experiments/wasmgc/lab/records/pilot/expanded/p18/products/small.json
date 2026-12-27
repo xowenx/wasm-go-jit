@@ -1,0 +1,96 @@
+{
+  "InputSHA": "34c3389a886c86517b6708cac5b6fe589b50198be2ee04427a171590db849d6f",
+  "OutputSHA": "2643efc17a3fcf2935b4cc00b97d557d7e1d18677ced1b452403b7209a76b6f5",
+  "ManifestSHA": "203edb0457a97da640f0d7a993c19403564019186675b5784f735fbcfae51d23",
+  "Manifest": {
+    "Canonical": [
+      0,
+      1
+    ],
+    "Version": "wasmgc-lab/1",
+    "Imports": [
+      {
+        "Module": "__gc_lab",
+        "Name": "new_0",
+        "Operation": "new",
+        "Type": 0,
+        "Field": -1,
+        "In": 3,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "get_0_0",
+        "Operation": "get",
+        "Type": 0,
+        "Field": 0,
+        "In": 2,
+        "Out": 1
+      }
+    ],
+    "Types": [
+      {
+        "Kind": 95,
+        "Fields": [
+          {
+            "T": "i32",
+            "Mutable": false
+          },
+          {
+            "T": "i32",
+            "Mutable": false
+          }
+        ]
+      },
+      {
+        "Kind": 96,
+        "Fields": null
+      }
+    ],
+    "Globals": null
+  },
+  "Types": [
+    -1,
+    0
+  ],
+  "Functions": [
+    2
+  ],
+  "Positions": [
+    {
+      "Source": 39,
+      "End": 41,
+      "StartPC": 85,
+      "EndPC": 87,
+      "Function": 0
+    },
+    {
+      "Source": 41,
+      "End": 43,
+      "StartPC": 87,
+      "EndPC": 89,
+      "Function": 0
+    },
+    {
+      "Source": 43,
+      "End": 46,
+      "StartPC": 89,
+      "EndPC": 93,
+      "Function": 0
+    },
+    {
+      "Source": 46,
+      "End": 50,
+      "StartPC": 93,
+      "EndPC": 97,
+      "Function": 0
+    },
+    {
+      "Source": 50,
+      "End": 51,
+      "StartPC": 97,
+      "EndPC": 98,
+      "Function": 0
+    }
+  ]
+}

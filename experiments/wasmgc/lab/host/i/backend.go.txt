@@ -1,0 +1,16 @@
+package main
+
+import (
+	"context"
+	wasm "github.com/tetratelabs/wazero"
+	"github.com/tetratelabs/wazero/api"
+	"github.com/tetratelabs/wazero/experimental"
+)
+
+func configure(ctx context.Context, mode string) (wasm.RuntimeConfig, context.Context) {
+	require(mode == "I", "wrong fork mode")
+	return wasm.NewRuntimeConfigInterpreter().WithCoreFeatures(
+		api.CoreFeaturesV2 | experimental.CoreFeaturesGC), ctx
+}
+
+func metrics() any { return nil }

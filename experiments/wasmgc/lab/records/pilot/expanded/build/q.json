@@ -1,0 +1,12 @@
+{
+  "binary": "q",
+  "bytes": 12924584,
+  "sha256": "0cb3f62560a4868e99b900558f0816ee2287a90ab110e3375553687ad0e0dcdc",
+  "dependencies": 203,
+  "pins": {
+    "modernc.org/jit/wasm": "v0.6.0",
+    "modernc.org/jit/qbe": "v0.7.0",
+    "modernc.org/qbe": "v0.20.5"
+  },
+  "diagnostic": false
+}

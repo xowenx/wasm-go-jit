@@ -1,0 +1,6 @@
+30584 execve("/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/qbe", ["/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/qbe", "-mode", "L-Q", "-task", "wrap", "-input", "/workspace/wasmgc/experiments/wasmgc/smoke/records/fixtures/wrap.wasm"], 0x7ffc1b21de10 /* 2 vars */) = 0
+30584 clone(child_stack=0x10496e9e0000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x10496e9fc090) = 30585
+30584 clone(child_stack=0x10496ea18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x10496e9fc890) = 30586
+30584 clone(child_stack=0x10496ea14000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x10496e9fd090) = 30587
+30586 clone(child_stack=0x10496ea98000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x10496ea80090) = 30588
+30584 exit_group(0)                     = ?

@@ -1,0 +1,23 @@
+resident stage=B slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8231112 rss=39026688 highwater=39026688 numgc=5
+resident stage=preflight slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8197832 rss=38752256 highwater=38752256 numgc=6
+resident stage=missing-00 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8197928 rss=37834752 highwater=38469632 numgc=7
+resident stage=missing-01 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8197928 rss=36458496 highwater=38469632 numgc=8
+resident stage=missing-02 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8197928 rss=35868672 highwater=38469632 numgc=9
+resident stage=missing-03 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8197944 rss=35540992 highwater=38469632 numgc=10
+resident stage=missing-04 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8197944 rss=35082240 highwater=38469632 numgc=11
+resident stage=missing-05 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8197944 rss=34885632 highwater=38469632 numgc=12
+resident stage=missing-06 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8197944 rss=34230272 highwater=38469632 numgc=13
+resident stage=missing-07 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8198072 rss=34099200 highwater=38469632 numgc=14
+resident stage=missing-08 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8198072 rss=34033664 highwater=38469632 numgc=15
+resident stage=missing-09 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8198072 rss=33910784 highwater=38469632 numgc=16
+resident stage=missing-10 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8198072 rss=32862208 highwater=38469632 numgc=17
+resident stage=missing-11 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8198072 rss=32862208 highwater=38469632 numgc=18
+resident stage=missing-12 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8198120 rss=32862208 highwater=38469632 numgc=19
+resident stage=missing-13 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8198120 rss=32862208 highwater=38469632 numgc=20
+resident stage=missing-14 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8198120 rss=32862208 highwater=38469632 numgc=21
+resident stage=missing-15 slots=1 published=1 rx=4096 rw=4096 pcln_in_rw=1796 type_in_rw=680 ftab_heap_cap=128 typemap_entries=8 liveheap=8198120 rss=32862208 highwater=38469632 numgc=22
+resident stage=C slots=2 published=2 rx=8192 rw=8192 pcln_in_rw=3592 type_in_rw=1360 ftab_heap_cap=256 typemap_entries=16 liveheap=10042656 rss=34054144 highwater=38469632 numgc=23
+resident stage=policy slots=3 published=2 rx=12288 rw=12288 pcln_in_rw=5348 type_in_rw=2040 ftab_heap_cap=384 typemap_entries=24 liveheap=10042032 rss=35057664 highwater=38469632 numgc=24
+resident stage=full slots=128 published=127 rx=524288 rw=524288 pcln_in_rw=229848 type_in_rw=87040 ftab_heap_cap=16384 typemap_entries=1024 liveheap=10753040 rss=50241536 highwater=51552256 numgc=64
+resident stage=after-denials slots=128 published=127 rx=524288 rw=524288 pcln_in_rw=229848 type_in_rw=87040 ftab_heap_cap=16384 typemap_entries=1024 liveheap=10710832 rss=49090560 highwater=51552256 numgc=66
+PASS preflight=1 missing=16 unmapped=32 policy=1 cap_rejections=1024 retained=128 published=127 old=102

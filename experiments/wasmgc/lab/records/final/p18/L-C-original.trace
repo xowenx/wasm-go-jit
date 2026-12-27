@@ -1,0 +1,10 @@
+54246 execve("/workspace/scratch/wasmgc/try7/bin/w", ["/workspace/scratch/wasmgc/try7/b"..., "L-C", "contracts", "original.wasm", "start"], 0x7ffe12880320 /* 6 vars */) = 0
+54246 clone(child_stack=0x3af6ebb12000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3af6ebb30090) = 54247
+54246 clone(child_stack=0x3af6ebb4c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3af6ebb30890) = 54248
+54246 clone(child_stack=0x3af6ebb48000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3af6ebb31090) = 54249
+54248 clone(child_stack=0x3af6ebb98000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3af6ebb80090) = 54250
+54246 clone(child_stack=0x3af6ebb94000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3af6ebb31890) = 54251
+54247 tgkill(54246, 54246, SIGURG <unfinished ...>
+54246 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=54246, si_uid=1000} ---
+54247 <... tgkill resumed>)             = 0
+54246 exit_group(0)                     = ?

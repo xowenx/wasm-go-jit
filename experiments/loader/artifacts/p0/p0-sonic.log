@@ -1,0 +1,17 @@
++ cd src/sonic/loader
++ git rev-parse HEAD
+02863a8a9d090946eff1370497963cbb2959c905
++ go version
+go version go1.27.5 linux/amd64
++ go env CGO_ENABLED
+0
++ timeout -k 5s 180s go test -count=1 -timeout 90s -run '^TestLoad$' -v .
+go: downloading github.com/stretchr/testify v1.10.0
+go: downloading github.com/davecgh/go-spew v1.1.1
+go: downloading github.com/pmezard/go-difflib v1.0.0
+go: downloading gopkg.in/yaml.v3 v3.0.1
+Begin GC looping...
+=== RUN   TestLoad
+--- PASS: TestLoad (0.00s)
+PASS
+ok  	github.com/bytedance/sonic/loader	0.108s

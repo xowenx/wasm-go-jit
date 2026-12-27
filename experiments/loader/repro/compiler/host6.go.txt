@@ -1,0 +1,338 @@
+package main
+
+import (
+	"bytes"
+	. "cmd/labloader/common"
+	"cmd/labloader/link"
+	"crypto/sha256"
+	"errors"
+	"fmt"
+	"os"
+	"runtime"
+	"runtime/debug"
+	"runtime/pprof"
+	"strconv"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"time"
+	"unsafe"
+)
+
+// Only for trusted fixtures on 1.27.5, with one writer.
+// Keep slots charged forever once admitted to link.Load, even on later failure.
+const maxVersions = 128
+const maxMappings = 1024 * 1024
+
+var full = errors.New("residency exhausted")
+
+type quota struct{ used, bytes int }
+
+func (q *quota) charge(code, data int) error {
+	if q.used >= maxVersions || code <= 0 || data <= 0 || code > maxMappings-q.bytes || data > maxMappings-q.bytes-code {
+		return full
+	}
+	q.bytes += code + data
+	q.used++
+	return nil
+}
+
+type dispatch struct {
+	eval   func(int32) int32
+	read   func() int32
+	add    int32
+	id     int
+	module *link.CodeModule
+	name   string
+}
+type publisher struct {
+	quota
+	active    atomic.Pointer[dispatch]
+	slots     [maxVersions]*dispatch
+	history   map[[32]byte]bool
+	published int
+}
+
+var sampled atomic.Int64
+
+func probe(name string) {
+	var pcs [12]uintptr
+	n := runtime.Callers(2, pcs[:])
+	for _, pc := range pcs[:n] {
+		if f := runtime.FuncForPC(pc - 1); f != nil && f.Name() == name+".Eval" {
+			sampled.Add(1)
+			return
+		}
+	}
+	panic("missing Eval in callback traceback")
+}
+
+var deny = errors.New("test policy declined activation after registration")
+
+func (p *publisher) install(raw []byte, pause func(), reject bool) (*dispatch, error) {
+	if p.used >= maxVersions || p.bytes >= maxMappings {
+		return nil, full
+	}
+	h := sha256.Sum256(raw)
+	if p.history[h] {
+		return nil, errors.New("duplicate")
+	}
+	pkg := fmt.Sprintf("example.org/wasmjitlab/v%x", h)
+	data, err := Compile(pkg, raw, false)
+	if err != nil {
+		return nil, err
+	}
+	entry := pkg + ".NewGuest"
+	m, _, err := LoadReserved(data, pkg, entry, p.charge)
+	if err != nil {
+		return nil, err
+	}
+	p.history[h] = true
+	var v int
+	callback := func() {
+		if pause != nil {
+			pause()
+		}
+		// Instance calls have one owner at a time; independent instances may overlap.
+		v++
+		if v&255 == 1 {
+			probe(pkg)
+		}
+	}
+	eval, read := Func[factory](m, entry)(callback)
+	i := bytes.Index(raw, []byte{0x41})
+	Check(i >= 0, "missing i32.const")
+	de := &dispatch{eval, read, int32(int8(raw[i+1]<<1) >> 1), p.used, m, pkg}
+	p.slots[p.used-1] = de
+	if reject {
+		return nil, deny
+	}
+	p.active.Store(de)
+	p.published++
+	return de, nil
+}
+
+type mapped struct {
+	lo, hi uintptr
+	perm   string
+}
+
+func vmas() []mapped {
+	data, e := os.ReadFile("/proc/self/maps")
+	Must(e)
+	var out []mapped
+	for _, line := range strings.Split(string(data), "\n") {
+		if line == "" {
+			continue
+		}
+		f := strings.Fields(line)
+		a, b, ok := strings.Cut(f[0], "-")
+		Check(ok, "invalid maps line")
+		lo, e := strconv.ParseUint(a, 16, 64)
+		Must(e)
+		hi, e := strconv.ParseUint(b, 16, 64)
+		Must(e)
+		out = append(out, mapped{uintptr(lo), uintptr(hi), f[1]})
+	}
+	return out
+}
+func mappedAt(v []mapped, base uintptr, n int, perm string) bool {
+	for _, m := range v {
+		if m.lo <= base && base+uintptr(n) <= m.hi && m.perm == perm {
+			return true
+		}
+	}
+	return false
+}
+func rss() (current, peak uint64) {
+	b, e := os.ReadFile("/proc/self/status")
+	Must(e)
+	for _, x := range strings.Split(string(b), "\n") {
+		if strings.HasPrefix(x, "VmRSS:") {
+			_, e = fmt.Sscanf(x, "VmRSS: %d kB", &current)
+			Must(e)
+		}
+		if strings.HasPrefix(x, "VmHWM:") {
+			_, e = fmt.Sscanf(x, "VmHWM: %d kB", &peak)
+			Must(e)
+		}
+	}
+	return current * 1024, peak * 1024
+}
+func (p *publisher) snap(stage string) {
+	runtime.GC()
+	var mem runtime.MemStats
+	runtime.ReadMemStats(&mem)
+	cur, hwm := rss()
+	vm := vmas()
+	code, data, pcln, ftab, types, typemaps := 0, 0, 0, 0, 0, 0
+	seen := map[uintptr]bool{}
+	for _, e := range p.slots[:p.used] {
+		lo, _, c, d, l := e.module.Bounds()
+		db, f, ty, tm := e.module.LabDetails()
+		Check(mappedAt(vm, lo, c, "r-xp") && mappedAt(vm, db, d, "rw-p"), "unexpected module protection or span")
+		Check(!seen[lo] && !seen[db], "aliased mapping")
+		seen[lo] = true
+		seen[db] = true
+		code += c
+		data += d
+		pcln += l
+		ftab += f
+		types += ty
+		typemaps += tm
+	}
+	Check(code+data == p.bytes && link.LabCount() == p.used, "inconsistent accounting")
+	fmt.Printf("resident stage=%s slots=%d published=%d rx=%d rw=%d pcln_in_rw=%d type_in_rw=%d ftab_heap_cap=%d typemap_entries=%d liveheap=%d rss=%d highwater=%d numgc=%d\n", stage, p.used, p.published, code, data, pcln, types, ftab, typemaps, mem.HeapAlloc, cur, hwm, mem.NumGC)
+}
+func runP6() {
+	fmt.Printf("env go=%s P=%d debug=%s cap=%d mapping_cap=%d\n", runtime.Version(), runtime.GOMAXPROCS(0), os.Getenv("GODEBUG"), maxVersions, maxMappings)
+	Must(Init())
+	p := &publisher{history: map[[32]byte]bool{}}
+	// Warm compilation without any guest mapping.
+	_, err := Compile("example.org/wasmjitlab/warm", aBytes, false)
+	Must(err)
+	p.snap("warm")
+	entered, release := make(chan struct{}), make(chan struct{})
+	var waited atomic.Bool
+	old, err := p.install(bBytes, func() {
+		if waited.CompareAndSwap(false, true) {
+			close(entered)
+			<-release
+		}
+	}, false)
+	Must(err)
+	p.snap("first")
+	escaped := old.eval
+	oldmeta := runtime.FuncForPC(old.module.Syms[old.name+".Eval"])
+	dbase, _, _, _ := old.module.LabDetails()
+	_, _, _, d, _ := old.module.Bounds()
+	address := uintptr(unsafe.Pointer(oldmeta))
+	Check(address >= dbase && address < dbase+uintptr(d), "metadata not in old data mapping")
+	fmt.Printf("saved_func_ptr=%#x old_rw=[%#x,%#x) saved_old_pc=%#x\n", address, dbase, dbase+uintptr(d), oldmeta.Entry())
+	result := make(chan int32, 1)
+	go func() { e := p.active.Load(); result <- e.eval(17) }()
+	<-entered
+	runtime.GC()
+	Check(old.read() == 17, "old object lost")
+	cur, err := p.install(cBytes, nil, false)
+	Must(err)
+	Check(cur.eval(17) == 43 && cur.eval(33) == 59 && cur.read() == 33 && old.read() == 17, "bad split")
+	p.snap("switched")
+	// Reject malformed input before loading. Reject a valid module after registration.
+	_, err = p.install(bBytes[:23], nil, false)
+	Check(err != nil && p.active.Load() == cur && p.used == 2 && cur.eval(17) == 43, "bad frontend rollback")
+	fmt.Printf("rejected_before=%v slots=%d\n", err, p.used)
+	_, err = p.install(aBytes, nil, true)
+	Check(err == deny && p.active.Load() == cur && p.used == 3 && cur.eval(17) == 43, "bad activation rollback")
+	fmt.Printf("rejected_after=%v slots=%d\n", err, p.used)
+	// This budget guard exercises bytes separately from the slot count.
+	tiny := quota{bytes: maxMappings - 4096}
+	Check(tiny.charge(4096, 4096) == full && tiny.used == 0, "byte bound failed")
+	prof, err := os.Create(os.Args[2])
+	Must(err)
+	Must(pprof.StartCPUProfile(prof))
+	stop := make(chan struct{})
+	var readers, collections, snapshots, observed atomic.Int64
+	var wg sync.WaitGroup
+	wg.Add(3)
+	go func() {
+		defer wg.Done()
+		var last int
+		for {
+			select {
+			case <-stop:
+				return
+			default:
+			}
+			e := p.active.Load()
+			x := int32(readers.Load())
+			Check(e.eval(x) == x+e.add && e.read() == x, "entry or state torn")
+			if last != e.id {
+				Check(last < e.id, "publication moved backwards")
+				last = e.id
+				observed.Add(1)
+			}
+			if readers.Add(1)&2047 == 0 {
+				runtime.Gosched()
+			}
+		}
+	}()
+	go func() {
+		defer wg.Done()
+		tick := time.NewTicker(13 * time.Millisecond)
+		defer tick.Stop()
+		for {
+			select {
+			case <-stop:
+				return
+			case <-tick.C:
+				runtime.GC()
+				collections.Add(1)
+			}
+		}
+	}()
+	go func() {
+		defer wg.Done()
+		buffer := make([]byte, 256<<10)
+		tick := time.NewTicker(19 * time.Millisecond)
+		defer tick.Stop()
+		for {
+			select {
+			case <-stop:
+				return
+			case <-tick.C:
+				n := runtime.Stack(buffer, true)
+				Check(n < len(buffer) && bytes.Contains(buffer[:n], []byte(old.name+".Eval(")), "old frame lost from stack")
+				Check(oldmeta.Name() == old.name+".Eval", "saved metadata changed")
+				snapshots.Add(1)
+			}
+		}
+	}()
+	idx := bytes.Index(bBytes, []byte{0x41, 0x19, 0x6a})
+	Check(idx >= 0, "no mutable constant")
+	for k := 0; p.used < maxVersions; k++ {
+		Check(k < 128, "exhausted variants")
+		if k == 25 || k == 26 {
+			continue
+		}
+		raw := bytes.Clone(bBytes)
+		raw[idx+1] = byte(k)
+		before := p.active.Load()
+		next, e := p.install(raw, nil, false)
+		Must(e)
+		Check(next != before && next.add == int32(int8(byte(k)<<1)>>1), "bad version")
+		if p.used == 8 || p.used%32 == 0 {
+			p.snap("filling")
+		}
+	}
+	close(stop)
+	wg.Wait()
+	pprof.StopCPUProfile()
+	Must(prof.Close())
+	Check(readers.Load() > 0 && collections.Load() > 0 && snapshots.Load() > 0 && sampled.Load() > 0 && observed.Load() > 1, "no overlap")
+	final := p.active.Load()
+	raw := bytes.Clone(bBytes)
+	raw[idx+1] = 127
+	Check(!p.history[sha256.Sum256(raw)], "capacity probe must be a cache miss")
+	denied := 0
+	for n := 0; n < 1024; n++ {
+		_, err = p.install(raw, nil, false)
+		Check(err == full && p.active.Load() == final && final.eval(80) == 80+final.add && old.read() == 17, "capacity displaced live entry")
+		denied++
+	}
+	Check(final.read() == 80 && p.used == maxVersions && p.bytes == maxMappings, "bad final accounting")
+	Check(oldmeta.Name() == old.name+".Eval", "lost escaped metadata")
+	close(release)
+	slow := <-result
+	again := escaped(77)
+	Check(slow == 42 && again == 102 && old.read() == 77 && final.read() == 80, "escaped closure invalid")
+	// Recheck each earlier entry after all retirements (except the denied one).
+	for i, slot := range p.slots {
+		if i != 2 {
+			Check(slot.eval(5) == slot.add+5 && slot.read() == 5, "inactive version damaged")
+		}
+	}
+	debug.FreeOSMemory()
+	p.snap("retired")
+	fmt.Printf("PASS old_result=%d new_result=43 escaped_77=%d samples_in_guest=%d allstacks=%d concurrent_gc=%d calls=%d observed_versions=%d denied=%d retained=%d published=%d\n", slow, again, sampled.Load(), snapshots.Load(), collections.Load(), readers.Load(), observed.Load(), denied, p.used, p.published)
+}

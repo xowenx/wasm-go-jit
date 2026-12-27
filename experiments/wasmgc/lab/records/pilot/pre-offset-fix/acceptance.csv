@@ -1,0 +1,61 @@
+name,bytes,sha256,want,actual,offset,error,v8_valid
+original,442,62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a,ok,ok,,,1
+trap,472,698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a,ok,ok,,,1
+nodes,247,5fd12ef16ba1f58ec2498ddd6934e4e7c036c71a4ab4cfbbf7b3efdbf9c0e7fa,ok,ok,,,1
+explicit,249,145ec5c0a30f2f7187caa01c9e68ee7f6b7138decf85ab790bc35d17b16cae00,ok,ok,,,1
+dense,294,54722a06c282f91f2cad53890b2a4acd2eca24397f65fa2e7b023ca7debdeffe,ok,ok,,,1
+handoff,171,ae6ffde88cc3cd691b45994b451ed8e4f25a1d245531987637460d3ebb31064d,ok,ok,,,1
+spin,109,0a237268c355da7770abff37f2cad038b3d99fecd78fc616a2e5d8b904301c6c,ok,ok,,,1
+numeric,77,96310c4487ebea39b16ecb15a87f2000f62ff9d971c41e6489f2b6f76bd18a7f,ok,ok,,,1
+ping,73,00faf44d858836dc84c75f200a93563f3c8cd87b62b5505fb407656df512b8dd,ok,ok,,,1
+objects,261,61553d65dc4bcb175e57b04ccdbc113506f6fd297cf82ccded32a74081d627da,ok,ok,,,1
+small,64,34c3389a886c86517b6708cac5b6fe589b50198be2ee04427a171590db849d6f,ok,ok,,,1
+cold,449,63d46bc22dd8b4c11df432b7c0b1f4fe75cf0ceb9b13982c85211071312a7be1,ok,ok,,,1
+startfail,76,d2ba6c66eb8d22e1d4b86b35a2e21ac722f775f957dbf75fbf7a65a9c3faafbf,ok,ok,,,1
+array-i64,14,cdb1aae9c7e5a237b7b4b949d2fff6ef1eec5f48802f4f6cfdf394ed0e96a602,unsupported,unsupported,12,only i32 arrays,1
+bad-custom-name,12,3ce3fbfe3762bb170d836a68f6b0ae7cb977bdc8d526bed58a37368dbf88da79,malformed,malformed,10,invalid UTF-8 name,0
+bad-field,35,b82a1e3e7052b7b36c599e696fedbad626dd929a059b603b24e838e656ba5a1e,invalid,invalid,30,field 1,0
+bad-opcode,26,7265f5848e2b6c8bb4572235afea048c0566aac079ab82c5a30aa5accecfd0d3,malformed,malformed,24,unknown opcode 0xff,0
+branch-arity,30,53102f98200ee98487a97eded49139d5248390d3e9fe49d0110a95283f79d923,invalid,invalid,26,"empty operand stack, expected i32",0
+branch-depth,27,8603a0a85cd1cf013c659eda11522db524e67d708738201cd6b08bcec0351940,invalid,invalid,24,branch depth 9,0
+branch-type,32,537b46d08cbb6f42695a981284caa0aa723e4926617941e5bc149b7b40f15683,invalid,invalid,28,"expected i32, got i64",0
+branch-value,32,8955eac562b51396a58f81a8bad62efe32bfb6cef171e81c8fb4239a5564232c,ok,ok,,,1
+count-mismatch,19,6eba04cec425a7c930769224b7cf86a41d2da53991ee60b183ad714eac5193e1,malformed,malformed,19,missing code section,0
+custom,23,6081eccadae8c715609f4ec5aec90a19b6891cf148d14f637607a11e048f0699,ok,ok,,,1
+data,16,b470a4e85cfe95c9b2b72d000a8b58a8b2f4af55f89917679d9c14f75faaf0a6,unsupported,unsupported,8,nonzero data count,1
+data-count-order,14,287e4a82cebb21aa1f1c2d84e01bde8bd24d7095af1a2253a5836e7ed28ef6ff,malformed,malformed,11,duplicate or out-of-order section 12,0
+duplicate,14,d59778aa04abb22c5d93bc78b91c011afa88a64634da5a664d0a4c6ad18c9fdb,malformed,malformed,11,duplicate or out-of-order section 1,0
+empty,8,93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476,ok,ok,,,1
+empty-locals,25,1fc4f78b525d042fa159b6bf4a05eda0d462eed5a31bf6543de08a76b19f25e7,ok,ok,,,1
+empty-sections,41,ab10f9bfc2054edad9a1eb1ad1d421498cdbc8c0d7522178d598b602ac195832,ok,ok,,,1
+export-index,16,b2a3e5098fba6746e96e2ae1c27657fa20b256e632548a8ef3d1927b52446cef,invalid,invalid,16,function index 1,0
+export-ref,41,aae1f4e4c45923092631fab9585664853d9e502500f11516a7a25058361e0783,unsupported,unsupported,33,reference export,1
+f32,15,6d0cce3f103e59cd31a3cdc60c5cc03c3e4387ea1ed946fd720d89e76fd7e140,unsupported,unsupported,13,storage/value type 0x7d,1
+fake-handle,35,71898847c33e119e58dbb193e48cd4103e11bd79ef2054e486b90441636ed84f,invalid,invalid,30,"expected ref null 0, got i32",0
+forward-ref,18,a903a90f51d7c54049ad430b3161066d8728e87bde31ca50fcf51399d27a9ee5,invalid,invalid,13,type 1 not visible in this recursion group,0
+function-index,27,283004d005013eb449f980666cef1798e6a59042a9a5833e540f581e439d4221,invalid,invalid,24,function index 2,0
+global-index,27,b09a3ba89ac42948da108cd2828091c0673cd18b59f2b6b18982b04f0e42b623,invalid,invalid,24,global 1,0
+immutable,36,69642d5e4acb30f14500adb03296509770adad2311bc9ecbc582e2d567031402,invalid,invalid,31,immutable field,0
+local-index,27,d481c898c983d61c75af58bcb6ac41911c3ecc0ff91e607892e81a14d932c3e2,invalid,invalid,24,local 1,0
+max-i32,31,f231e664583cb1ea0c1ac10978f560c7dd71445c198166f61e013994d589a126,ok,ok,,,1
+max-i64,36,c8b9cd94ad055dde07791a9bd8849cc4f27c4bdcfe4ed4d1d1bad6db421a3fc1,ok,ok,,,1
+min-i32,31,f2f33183ddb2c717d5aabbfc19f836c2ba2473d4ec98a6e4067e1002351713c6,ok,ok,,,1
+min-i64,36,8ff1480f4e1446ded4735773197bc7b52ab4ab78608de2f2bbbf7ef4b933bbec,ok,ok,,,1
+missing-memory,30,c86c2cda9698758f59dca8767294f431fa5318ba77b51873c1194b6f4c4875a5,invalid,invalid,26,missing memory,0
+multi-rec,17,2f165c117991b32566574fb8bd08a283a45a6f60bcd004f185486a6d37242877,unsupported,unsupported,12,only single-member rec groups,1
+multi-result,16,e073348866b8b00447b31217245790b19af9622ce8d7ff0e4202f366f729a9e5,unsupported,unsupported,12,multi-value guest results,1
+namespace,33,3cd3c5201839a1f01598fdb9898a2534cc0aaa63fe2b4a6f7ae23d5b3b78ab2d,unsupported,unsupported,31,"reserved import namespace ""__gc_lab""",1
+no-else,32,0cbd96245a3fac29f8568631d73a3e9c2a157c94ae483f65495f06c7719bfb72,invalid,invalid,30,implicit else signature,0
+nonminimal,31,ede2bdf1fd4e81fe5aaefe7088a0513f471dbcb67d8cd1637d81577b70387049,ok,ok,,,1
+overlong,16,7d0a5172e2181f3d72e0043ff7a0f52147951261d0492800bc60d73f8cd692f6,malformed,malformed,10,overlong LEB32,0
+padded-count,15,85952472b3e4cf4b21acc494f280f506fc44b5eac15516433262f8956118e395,ok,ok,,,1
+section-length,11,5e30a25446ca1a21956dc100d2ca18f9686e2ead273272b356358254442ab12f,malformed,malformed,10,"truncated, need 4 bytes, have 1",0
+section-order,14,c5999ee2d771a5bf75ebd0b6e070e41d5d3c1787dc69ee2f3c6b19d2c1e3ce7f,malformed,malformed,11,duplicate or out-of-order section 1,0
+signed-overflow,31,9c4574ce0f9a9db45f0978b51326a9b9ac04f39a4879aa9a32e10560baf1ab74,malformed,malformed,25,signed LEB exceeds 32 bits,0
+signed-underflow,31,af65df8033681ef0b1175530cd136a547bf89178e6774d9548251705d16dbd07,malformed,malformed,25,signed LEB exceeds 32 bits,0
+too-short,7,224926b685f599f798068a20fb22b1b852ca737a604f0087726273269d344099,malformed,malformed,0,"truncated, need 8 bytes, have 7",0
+truncated-code,26,ca3c44ca845d3c20e0ec896b0528475e27d3da33aa62c5966065070716021deb,malformed,malformed,21,"truncated, need 6 bytes, have 5",0
+type-index,24,891210e0ec30ba2a72eb495a04b0e9e94452d67e353faf162aa7e0150989624c,invalid,invalid,17,expected type kind 0x60 at index 1,0
+unsigned-overflow,14,ab3b91916d54d625a693a46f8eb18fc7c978e9953f61c6342186bfaf01524445,malformed,malformed,9,unsigned LEB exceeds 32 bits,0
+user-import,30,f7e2bb2d5107fe980e0fd97006c8a10d492ad62cc1617c4204183b70a7a6cbd9,unsupported,unsupported,28,unbound import external.x,1
+wrong-start,30,d7a4012e7bd34444f27a05d62779f09f6dbb642b0d30ae39e5fab29811d7cddc,invalid,invalid,19,start must have signature () -> (),0

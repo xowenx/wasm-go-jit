@@ -1,0 +1,7 @@
+execve count=1 (testp1), non-thread clones=0, fork/vfork=0, W+X=0
+dyn/va.Eval entry_offset=32 code_len=128
+mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_32BIT, 0, 0) = <code>
+mprotect(<code>, 4096, PROT_READ|PROT_EXEC) = 0
+dyn/vb.Eval entry_offset=32 code_len=128
+mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_32BIT, 0, 0) = <code>
+mprotect(<code>, 4096, PROT_READ|PROT_EXEC) = 0

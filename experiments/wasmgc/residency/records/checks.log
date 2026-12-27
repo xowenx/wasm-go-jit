@@ -1,0 +1,17 @@
+test_cached_link_is_not_store (__main__.EvidenceTests.test_cached_link_is_not_store) ... ok
+test_changed_expected_and_result (__main__.EvidenceTests.test_changed_expected_and_result) ... ok
+test_child_process_or_tool (__main__.EvidenceTests.test_child_process_or_tool) ... ok
+test_plan_coverage (__main__.EvidenceTests.test_plan_coverage) ... ok
+test_recheck_first_instance (__main__.EvidenceTests.test_recheck_first_instance) ... ok
+test_rejection_point (__main__.EvidenceTests.test_rejection_point) ... ok
+test_saved_tables (__main__.EvidenceTests.test_saved_tables) ... ok
+test_skipped_release (__main__.EvidenceTests.test_skipped_release) ... ok
+test_stale_code_digest (__main__.EvidenceTests.test_stale_code_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.803s
+
+OK
+verified=36 snapshots=1074 rejected=0 failures=0
+verified=138 snapshots=3933 rejected=1 failures=0
+verified=26 snapshots=752 rejected=0 failures=0

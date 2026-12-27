@@ -1,0 +1,24 @@
+package main
+
+import (
+	"context"
+	wasm "github.com/go-quickjs/go-quickjs/wasm"
+	"github.com/go-quickjs/go-quickjs/wasm/internal/engine"
+)
+
+func configure(ctx context.Context, mode string) (wasm.RuntimeConfig, context.Context) {
+	require(engine.JITAvailable(), "quickjs_jit unavailable")
+	switch mode {
+	case "J-I":
+		return wasm.NewRuntimeConfigInterpreter(), ctx
+	case "J-C":
+		return wasm.NewRuntimeConfigCompiler(), ctx
+	}
+	panic("wrong go-quickjs mode")
+}
+
+func metrics() any {
+	row := map[string]any{"available": engine.JITAvailable(), "stats": engine.ReadJITStats()}
+	// ADD_DISPATCH_OBSERVER
+	return row
+}

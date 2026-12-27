@@ -1,0 +1,20 @@
+{"Time":"2026-12-27T22:44:47.807007065+08:00","Action":"start","Package":"github.com/go-quickjs/go-quickjs/wasm"}
+{"Time":"2026-12-27T22:44:47.810348178+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded"}
+{"Time":"2026-12-27T22:44:47.810416521+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded","Output":"=== RUN   TestHostReentryIsBounded\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:47.810495571+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/interpreter"}
+{"Time":"2026-12-27T22:44:47.810499499+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/interpreter","Output":"=== RUN   TestHostReentryIsBounded/interpreter\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:47.983876855+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/interpreter","Output":"--- PASS: TestHostReentryIsBounded/interpreter (0.17s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:47.983957604+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/interpreter","Elapsed":0.17}
+{"Time":"2026-12-27T22:44:47.983985047+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/compiler"}
+{"Time":"2026-12-27T22:44:47.983989112+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/compiler","Output":"=== RUN   TestHostReentryIsBounded/compiler\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:48.135010894+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/compiler","Output":"--- PASS: TestHostReentryIsBounded/compiler (0.16s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:48.135101538+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/compiler","Elapsed":0.16}
+{"Time":"2026-12-27T22:44:48.135109136+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/derived_context"}
+{"Time":"2026-12-27T22:44:48.135111475+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/derived_context","Output":"=== RUN   TestHostReentryIsBounded/derived_context\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:48.167771473+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/derived_context","Output":"--- PASS: TestHostReentryIsBounded/derived_context (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:48.167851107+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded/derived_context","Elapsed":0.03}
+{"Time":"2026-12-27T22:44:48.167864408+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded","Output":"--- PASS: TestHostReentryIsBounded (0.36s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:48.167868116+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm","Test":"TestHostReentryIsBounded","Elapsed":0.36}
+{"Time":"2026-12-27T22:44:48.167871304+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:48.173518014+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm","Output":"ok  \tgithub.com/go-quickjs/go-quickjs/wasm\t0.366s\n"}
+{"Time":"2026-12-27T22:44:48.173589553+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm","Elapsed":0.367}

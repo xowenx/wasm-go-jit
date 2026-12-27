@@ -1,0 +1,204 @@
+package main
+
+import (
+	"bytes"
+	"context"
+
+	"lab.local/backend/api"
+	"lab.local/wasmgc/front"
+	"lab.local/wasmgc/roots"
+)
+
+type activationKey struct{}
+type instance struct {
+	data   *roots.Instance
+	owner  api.Module
+	name   string
+	closed bool
+	depth  int
+}
+type activation struct {
+	inst   *instance
+	frame  *roots.Frame
+	active bool
+}
+type monitor struct {
+	observe func(*roots.Object)
+	before  func(*activation, front.Binding, []uint64)
+	finish  func(*activation, error)
+	close   func(*instance)
+	limit   *int
+}
+type summary struct {
+	Frames, Errors, Allocations, Closed, AtError, Peak, After, GlobalPeak int
+}
+
+func (a *activation) bind(m api.Module) {
+	if a == nil || !a.active || a.inst.closed || m == nil {
+		panic("no active instance")
+	}
+	if a.inst.owner == nil {
+		a.inst.owner = m
+	}
+	if a.inst.owner != m {
+		panic("foreign caller")
+	}
+}
+func (i *instance) activation() *activation {
+	return &activation{inst: i, frame: i.data.Frame()}
+}
+
+func init() { register = provide }
+func provide(s *session, p *front.Product, bs []front.Binding) {
+	for _, b := range bs {
+		if b.Module == "env" && s.phase == nil {
+			s.row["callbacks_before_start"] = s.callbacks
+			panic("missing env.phase receiver")
+		}
+	}
+	mon, _ := s.probe.(*monitor)
+	if mon == nil {
+		mon = &monitor{}
+	}
+	var rec *summary
+	if s.diagnostic || s.probe != nil {
+		rec = &summary{}
+		s.stats = func() fields { return fields{"counts": *rec, "callbacks": s.callbacks} }
+	}
+	s.prepare = func(name string) (context.Context, func(*guest, error)) {
+		inst := &instance{data: roots.New(&p.Manifest), name: name}
+		outer := inst.activation()
+		var dispose func()
+		open := func(a *activation) func(error) {
+			if a.active || a.frame.Count() != 0 || inst.closed {
+				panic("frame is not idle")
+			}
+			a.active = true
+			inst.depth++
+			if rec != nil && a.frame.Observe == nil {
+				a.frame.Observe = func(x *roots.Object) {
+					rec.Allocations++
+					if mon.observe != nil {
+						mon.observe(x)
+					}
+				}
+			}
+			if mon.limit != nil {
+				a.frame.Remaining = *mon.limit
+			}
+			return func(err error) {
+				before := a.frame.Count()
+				if rec != nil {
+					rec.Frames++
+					rec.Peak = max(rec.Peak, a.frame.Peak)
+					rec.GlobalPeak = max(rec.GlobalPeak, inst.data.Count())
+					if err != nil {
+						rec.Errors++
+						rec.AtError = max(rec.AtError, before)
+					}
+				}
+				if mon.finish != nil {
+					mon.finish(a, err)
+				}
+				a.frame.Reset()
+				if rec != nil {
+					rec.After = max(rec.After, a.frame.Count())
+				}
+				a.active = false
+				inst.depth--
+				if inst.depth == 0 && inst.owner != nil && inst.owner.IsClosed() {
+					// A canceled call can close the guest before explicit
+					// Close removes the name from the backend registry.
+					dispose()
+				}
+				if err == nil && before != 0 {
+					panic("unreleased handle on normal return")
+				}
+			}
+		}
+		ctx := context.WithValue(s.ctx, activationKey{}, outer)
+		done := open(outer) // active before the Wasm start function
+		dispose = func() {
+			if inst.depth != 0 {
+				panic("close with active frames")
+			}
+			if inst.closed {
+				return
+			}
+			inst.data.Close()
+			inst.owner = nil
+			inst.closed = true
+			if rec != nil {
+				rec.Closed++
+			}
+			if mon.close != nil {
+				mon.close(inst)
+			}
+		}
+		return ctx, func(g *guest, err error) {
+			if err == nil {
+				outer.bind(g.m)
+			}
+			done(err)
+			if err != nil {
+				dispose()
+				return
+			}
+			g.payload = outer
+			g.enter = func(x context.Context) (context.Context, func(error)) {
+				// The outer frame storage is reused only after Reset. Tickets
+				// never repeat. Re-entrant calls have distinct live maps.
+				a := outer
+				if a.active {
+					a = inst.activation()
+				}
+				if x.Value(activationKey{}) != a {
+					x = context.WithValue(x, activationKey{}, a)
+				}
+				return x, open(a)
+			}
+			g.roots = outer.frame.Count
+			g.release = dispose
+		}
+	}
+	signature := func(n int) []byte { return bytes.Repeat([]byte{api.ValueTypeI32}, n) }
+	for _, namespace := range []string{"env", front.Private} {
+		builder := s.runtime.NewHostModuleBuilder(namespace)
+		count := 0
+		for _, b := range bs {
+			if b.Module != namespace {
+				continue
+			}
+			fn := api.GoModuleFunc(func(ctx context.Context, m api.Module, v []uint64) {
+				a, _ := ctx.Value(activationKey{}).(*activation)
+				a.bind(m)
+				if rec != nil || s.testBindings {
+					s.callbacks++
+					if s.diagnostic && s.callbacks == 1 {
+						captureStack(s)
+					}
+					if mon.before != nil {
+						mon.before(a, b, v)
+					}
+				}
+				if b.Module == "env" {
+					if b.Operation != "phase" || s.phase == nil {
+						panic("missing env.phase receiver")
+					}
+					s.phase(ctx, m, uint32(v[0]))
+					return
+				}
+				value := a.frame.Apply(b, v)
+				if b.Out == 1 {
+					v[0] = uint64(value)
+				}
+			})
+			builder.NewFunctionBuilder().WithGoModuleFunction(fn, signature(b.In), signature(b.Out)).Export(b.Name)
+			count++
+		}
+		if count > 0 {
+			_, err := builder.Instantiate(s.ctx)
+			check(err)
+		}
+	}
+}

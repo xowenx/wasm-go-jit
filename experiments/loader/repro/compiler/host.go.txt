@@ -1,0 +1,115 @@
+package main
+
+import (
+	"bytes"
+	. "cmd/labloader/common"
+	"crypto/sha256"
+	"encoding/binary"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"reflect"
+	"runtime"
+	"slices"
+	"time"
+)
+
+type factory = func(func()) (func(int32) int32, func() int32)
+
+func noOp() {}
+func runSweep(smoke bool) {
+	savedArgs, flags, usage := slices.Clone(os.Args), flag.CommandLine, reflect.ValueOf(flag.Usage).Pointer()
+	check := func() {
+		checkClean()
+		Check(slices.Equal(savedArgs, os.Args) && flags == flag.CommandLine && usage == reflect.ValueOf(flag.Usage).Pointer() && flag.Lookup("lab_host_probe") != nil, "host args or flags changed")
+	}
+	total, rejected, loaded := 0, 0, 0
+	var times []int64
+	var n uint32
+	for k := 0; k < 128; k++ {
+		for j, t := range [][]byte{aBytes, bBytes} {
+			i := bytes.Index(t, []byte{0x41, 0x19, 0x6a})
+			Check(i >= 0, "fixture missing const")
+			raw := bytes.Clone(t)
+			raw[i+1] = byte(k)
+			pkg := fmt.Sprintf("example.org/wasmjitlab/s%x", sha256.Sum256(raw))
+			if total%10 == 8 && rejected < 24 {
+				bad := bytes.Clone(raw)
+				switch rejected % 6 {
+				case 0:
+					bad[1] = 0xff
+				case 1:
+					bad = bad[:len(raw)-1]
+				case 2:
+					bad[i+1] = 0x80
+				case 3:
+					bad = append(bad, 0x01)
+				case 4:
+					idx := bytes.Index(bad, []byte{0x20, 0, 0xfb, 0})
+					Check(idx >= 0, "missing local.get")
+					bad[idx+1] = 0x7f
+				case 5:
+					idx := bytes.Index(bad, []byte{0x20, 0, 0xfb, 0})
+					Check(idx >= 0, "missing local.get")
+					bad[idx] = 0x6a
+				}
+				data, e := Compile(pkg, bad, true)
+				Check(data == nil && e != nil, "bad input accepted")
+				rejected++
+				check()
+				fmt.Printf("reject before=%d err=%v\n", total, e)
+			}
+			start := time.Now()
+			data, e := Compile(pkg, raw, false)
+			times = append(times, time.Since(start).Nanoseconds())
+			Must(e)
+			check()
+			total++
+			if !smoke {
+				Must(binary.Read(os.Stdin, binary.LittleEndian, &n))
+				Check(n > 0 && n < 2<<20, "invalid control length")
+				ref := make([]byte, n)
+				_, e = io.ReadFull(os.Stdin, ref)
+				Must(e)
+				if !bytes.Equal(data, ref) {
+					first := 0
+					for first < len(data) && first < len(ref) && data[first] == ref[first] {
+						first++
+					}
+					panic(fmt.Sprintf("mismatch k=%d j=%d len=%d ref=%d off=%d", k, j, len(data), len(ref), first))
+				}
+			}
+			{
+				entry := pkg + ".NewGuest"
+				m, _, err := Load(data, pkg, entry)
+				Must(err)
+				if total <= 2 || total == 256 {
+					Print(m, entry)
+				}
+				loaded++
+			}
+			fmt.Printf("archive idx=%d k=%d layout=%d sha=%x bytes=%d ns=%d\n", total, k, j, sha256.Sum256(data), len(data), times[len(times)-1])
+			if total%64 == 0 {
+				runtime.GC()
+				fmt.Printf("same pid=%d checked=%d\n", os.Getpid(), total)
+			}
+		}
+		if smoke {
+			return
+		}
+	}
+	_, e := io.ReadFull(os.Stdin, make([]byte, 1))
+	Check(e == io.EOF, "extra oracle data")
+	slices.Sort(times)
+	fmt.Printf("PASS pid=%d byte_identical=%d rejected=%d loaded=%d median_us=%.1f p95_us=%.1f\n", os.Getpid(), total, rejected, loaded, float64(times[127]+times[128])/2e3, float64(times[243])/1e3)
+}
+func main() {
+	flag.Bool("lab_host_probe", true, "host flag identity")
+	switch os.Args[1] {
+	case "sweep", "smoke":
+		runSweep(os.Args[1] == "smoke")
+	default:
+		panic("unknown action")
+	}
+}

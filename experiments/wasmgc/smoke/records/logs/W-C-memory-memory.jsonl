@@ -1,0 +1,17 @@
+{"bytes":54,"event":"input","file":"memory.wasm","limit_pages":0,"mode":"W-C","sha256":"dd9b4b467d3caa5c6e41c847951183f29628083bfd725194c3d7706c32aa30c4","task":"memory"}
+{"event":"compile","exports":1,"imports":0}
+{"event":"instantiate","instance":"memory-a","module":"*wasm.ModuleInstance"}
+{"event":"instantiate","instance":"memory-b","module":"*wasm.ModuleInstance"}
+{"event":"dispatcher","export":"grow","index":0,"instance":"memory-a","type":"*wazevo.callEngine"}
+{"delta":255,"event":"grow","instance":"memory-a","pages":256,"result":1,"want":1}
+{"delta":1,"event":"grow","instance":"memory-a","pages":257,"result":256,"want":256}
+{"delta":0,"event":"grow","instance":"memory-a","pages":257,"result":257,"want":257}
+{"bytes":16842752,"event":"memory-state","instance":"memory-a","sentinels":true}
+{"event":"dispatcher","export":"grow","index":0,"instance":"memory-b","type":"*wazevo.callEngine"}
+{"delta":255,"event":"grow","instance":"memory-b","pages":256,"result":1,"want":1}
+{"delta":1,"event":"grow","instance":"memory-b","pages":257,"result":256,"want":256}
+{"delta":0,"event":"grow","instance":"memory-b","pages":257,"result":257,"want":257}
+{"bytes":16842752,"event":"memory-state","instance":"memory-b","sentinels":true}
+{"event":"close","instance":"memory-a"}
+{"event":"close","instance":"memory-b"}
+{"compiled":true,"event":"closed","runtime":true}

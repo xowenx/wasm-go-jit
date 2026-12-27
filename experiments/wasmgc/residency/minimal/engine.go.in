@@ -1,0 +1,28 @@
+package main
+
+import (
+	"context"
+	rt "@ENGINE@"
+)
+
+func run(ctx context.Context, data []byte, n uint32, mode string) uint32 {
+	var cfg rt.RuntimeConfig
+	if mode == "i" {
+		cfg = rt.NewRuntimeConfigInterpreter()
+	} else {
+		cfg = rt.NewRuntimeConfigCompiler()
+	}
+	r := rt.NewRuntimeWithConfig(ctx, cfg)
+	defer func() { check(r.Close(ctx)) }()
+	_, err := r.NewHostModuleBuilder("env").NewFunctionBuilder().WithFunc(add).Export("add").Instantiate(ctx)
+	check(err)
+	cm, err := r.CompileModule(ctx, data)
+	check(err)
+	defer func() { check(cm.Close(ctx)) }()
+	m, err := r.InstantiateModule(ctx, cm, rt.NewModuleConfig())
+	check(err)
+	defer func() { check(m.Close(ctx)) }()
+	v, err := m.ExportedFunction("f").Call(ctx, uint64(n))
+	check(err)
+	return uint32(v[0])
+}

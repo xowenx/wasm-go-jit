@@ -1,0 +1,21 @@
+cfg := wasm.NewRuntimeConfigInterpreter()
+if mode == "compiler" {
+	cfg = wasm.NewRuntimeConfigCompiler()
+}
+/*FEATURES*/
+r := wasm.NewRuntimeWithConfig(ctx, cfg)
+defer r.Close(ctx)
+compile := func(b []byte) (wasm.CompiledModule, error) { return r.CompileModule(ctx, b) }
+instantiate := func(m wasm.CompiledModule, i int) (instance, error) {
+	v, err := r.InstantiateModule(ctx, m, wasm.NewModuleConfig().WithName(fmt.Sprintf("case%d", i)))
+	if err != nil {
+		return nil, err
+	}
+	result := instance{}
+	for _, k := range names {
+		f := v.ExportedFunction(k)
+		check(f != nil, "missing export "+k)
+		result[k] = func(x ...uint64) ([]uint64, error) { return f.Call(ctx, x...) }
+	}
+	return result, nil
+}

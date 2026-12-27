@@ -1,0 +1,16 @@
+{"file":"original.wasm","ok":true,"error":""}
+{"file":"trap.wasm","ok":true,"error":""}
+{"file":"nodes.wasm","ok":true,"error":""}
+{"file":"explicit.wasm","ok":true,"error":""}
+{"file":"dense.wasm","ok":true,"error":""}
+{"file":"handoff.wasm","ok":true,"error":""}
+{"file":"spin.wasm","ok":true,"error":""}
+{"file":"numeric.wasm","ok":true,"error":""}
+{"file":"ping.wasm","ok":true,"error":""}
+{"file":"objects.wasm","ok":true,"error":""}
+{"file":"small.wasm","ok":true,"error":""}
+{"file":"cold.wasm","ok":true,"error":""}
+{"file":"startfail.wasm","ok":true,"error":""}
+{"file":"constant.wasm","ok":true,"error":""}
+{"file":"length.wasm","ok":true,"error":""}
+{"file":"renumber.wasm","ok":true,"error":""}

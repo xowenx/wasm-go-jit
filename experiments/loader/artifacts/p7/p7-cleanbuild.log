@@ -1,0 +1,7 @@
+Go cache before
+4.0K	<lab>/cache/p7-final-clean
+BUILD memory-final elapsed_ns 60399099847 exit 0 maxrss_kib 1296520 cache <lab>/cache/p7-final-clean go build -pgo=off -o <lab>/work/test7clean cmd/compile
+39087905 work/test7clean
+cb0cd07551e88c6eac9164a2bd64f44c5228e06827a1b6de4eb0bd493ccba173  work/test7
+cb0cd07551e88c6eac9164a2bd64f44c5228e06827a1b6de4eb0bd493ccba173  work/test7clean
+231M	<lab>/cache/p7-final-clean

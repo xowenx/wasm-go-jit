@@ -1,0 +1,17 @@
+host go1.27.5 linux amd64 mode compiler
+input=A len=121 sha=5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7
+trap=A reason=dereferencing a null pointer
+trap=A reason=dereferencing a null pointer
+trap=A reason=dereferencing a null pointer
+JIT enabledBuild=true compiledDelta=3 interpretedDelta=0 instructionExitsDelta=0 refusedCumulative=map[]
+PASS A eval=42 retained=false forcedGC=true isolated=true wrap=true pause_count=3
+input=B len=125 sha=b32eccc26e0e7bae55699062c18132685a96ba519125cd89d86be1f9385a7c48
+trap=B reason=dereferencing a null pointer
+trap=B reason=dereferencing a null pointer
+JIT enabledBuild=true compiledDelta=3 interpretedDelta=0 instructionExitsDelta=0 refusedCumulative=map[]
+PASS B eval=42 retained=true forcedGC=true isolated=true wrap=true pause_count=3
+input=C len=125 sha=66e5e2f03e07f03ec692c8e548e5c2b8aa82122577e67d8cdffb1dcdb921d100
+trap=C reason=dereferencing a null pointer
+trap=C reason=dereferencing a null pointer
+JIT enabledBuild=true compiledDelta=3 interpretedDelta=0 instructionExitsDelta=0 refusedCumulative=map[]
+PASS C eval=43 retained=true forcedGC=true isolated=true wrap=true pause_count=3

@@ -1,0 +1,9 @@
+54272 execve("/workspace/scratch/wasmgc/try7/bin/w", ["/workspace/scratch/wasmgc/try7/b"..., "L-C", "contracts", "trap.wasm", "start"], 0x7fffd655f1e0 /* 6 vars */) = 0
+54272 clone(child_stack=0xc6c9b60a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xc6c9b628090) = 54273
+54272 clone(child_stack=0xc6c9b644000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xc6c9b628890) = 54274
+54272 clone(child_stack=0xc6c9b640000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xc6c9b629090) = 54275
+54274 clone(child_stack=0xc6c9b698000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xc6c9b680090) = 54276
+54273 tgkill(54272, 54272, SIGURG <unfinished ...>
+54272 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=54272, si_uid=1000} ---
+54273 <... tgkill resumed>)             = 0
+54272 exit_group(0)                     = ?

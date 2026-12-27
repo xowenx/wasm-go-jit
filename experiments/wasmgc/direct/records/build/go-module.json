@@ -1,0 +1,10 @@
+{
+	"Path": "github.com/go-quickjs/go-quickjs",
+	"Version": "v0.49.4-0.20261226130247-2bbdfa8fe13f",
+	"Info": "/workspace/scratch/wasmgc/mod/cache/download/github.com/go-quickjs/go-quickjs/@v/v0.49.4-0.20261226130247-2bbdfa8fe13f.info",
+	"GoMod": "/workspace/scratch/wasmgc/mod/cache/download/github.com/go-quickjs/go-quickjs/@v/v0.49.4-0.20261226130247-2bbdfa8fe13f.mod",
+	"Zip": "/workspace/scratch/wasmgc/mod/cache/download/github.com/go-quickjs/go-quickjs/@v/v0.49.4-0.20261226130247-2bbdfa8fe13f.zip",
+	"Dir": "/workspace/scratch/wasmgc/mod/github.com/go-quickjs/go-quickjs@v0.49.4-0.20261226130247-2bbdfa8fe13f",
+	"Sum": "h1:RNbb899iLfuu00X60jqvuaUW8KXEW5FH0KqkuzAIRgY=",
+	"GoModSum": "h1:p6lsSiR1wt+gI4tsikVU4coMCOVRFMH1v9v2xbVqHqs="
+}

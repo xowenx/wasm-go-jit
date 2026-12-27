@@ -1,0 +1,20 @@
+primary warm pairs 120 wins 120 mem_ms 5.6334795 plugin_ms 236.2299075 ratio 41.6826
+plugin link_ns share 94.401
+mem compile_ns share 80.623
+mem link+reg ms 0.8611835 ready < 10ms 113
+primary first pairs 60 wins 60 mem_ms 73.3854105 plugin_ms 255.14895 ratio 3.4899
+repeat warm pairs 120 wins 120 mem_ms 5.742571 plugin_ms 250.801571 ratio 45.0521
+plugin link_ns share 94.371
+mem compile_ns share 80.609
+mem link+reg ms 0.79409 ready < 10ms 105
+repeat first pairs 60 wins 60 mem_ms 70.6480095 plugin_ms 262.312029 ratio 3.71
+guard warm pairs 120 wins 120 mem_ms 5.2398585 plugin_ms 230.964328 ratio 43.8123
+plugin link_ns share 94.353
+mem compile_ns share 82.752
+mem link+reg ms 0.7562385 ready < 10ms 113
+guard first pairs 60 wins 60 mem_ms 70.1464885 plugin_ms 249.8662465 ratio 3.6415
+validation warm pairs 120 wins 120 mem_ms 5.7726185 plugin_ms 240.947189 ratio 41.5137
+plugin link_ns share 94.207
+mem compile_ns share 82.783
+mem link+reg ms 0.7476265 ready < 10ms 113
+validation first pairs 60 wins 60 mem_ms 72.9958675 plugin_ms 258.285686 ratio 3.5822

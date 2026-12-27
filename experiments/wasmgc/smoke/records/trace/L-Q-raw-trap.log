@@ -1,0 +1,11 @@
+30491 execve("/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/qbe", ["/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/qbe", "-mode", "L-Q", "-task", "raw", "-input", "/workspace/wasmgc/experiments/loader/next/artifacts/p14/trap.wasm"], 0x7ffd3a2ff600 /* 2 vars */) = 0
+30491 clone(child_stack=0xa84850c8000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xa84850e4090) = 30492
+30491 clone(child_stack=0xa8485100000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+30492 tgkill(30491, 30491, SIGURG)      = 0
+30491 <... clone resumed>, tls=0xa84850e4890) = 30493
+30491 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30491, si_uid=1000} ---
+30492 tgkill(30491, 30491, SIGURG)      = 0
+30491 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=30491, si_uid=1000} ---
+30491 clone(child_stack=0xa84850fc000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xa84850e5090) = 30494
+30493 clone(child_stack=0xa8485198000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xa8485180090) = 30495
+30491 exit_group(0)                     = ?

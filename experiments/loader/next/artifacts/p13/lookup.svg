@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="522" viewBox="0 0 1080 522" role="img" aria-labelledby="title description">
+<title id="title">注册粒度与末端 FuncForPC 查询耗时</title>
+<desc id="description">纵轴为对数轴。函数总数从 128 增至 10,000 时，逐函数注册的查询成本上升，整批注册的末端查询接近 12 纳秒。</desc>
+<rect width="1080" height="522" fill="#fbfcfe" rx="14"/>
+<g font-family="Inter, Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="38" y="46" font-size="28" font-weight="700" fill="#13243a" text-anchor="start">末端 FuncForPC 查询耗时</text>
+<text x="38" y="78" font-size="17" font-weight="400" fill="#435165" text-anchor="start">首轮 · 纵轴为对数刻度 · 每档 3 个进程，各取 7 次测量的中位数后再取中位数</text>
+<path d="M113 432.0H757" stroke="#dce3ed"/>
+<text x="98" y="438.0" font-size="16" font-weight="400" fill="#435165" text-anchor="end">10 ns</text>
+<path d="M113 368.0H757" stroke="#dce3ed"/>
+<text x="98" y="374.0" font-size="16" font-weight="400" fill="#435165" text-anchor="end">100 ns</text>
+<path d="M113 304.0H757" stroke="#dce3ed"/>
+<text x="98" y="310.0" font-size="16" font-weight="400" fill="#435165" text-anchor="end">1 µs</text>
+<path d="M113 240.0H757" stroke="#dce3ed"/>
+<text x="98" y="246.0" font-size="16" font-weight="400" fill="#435165" text-anchor="end">10 µs</text>
+<path d="M113 176.0H757" stroke="#dce3ed"/>
+<text x="98" y="182.0" font-size="16" font-weight="400" fill="#435165" text-anchor="end">100 µs</text>
+<path d="M113 112.0H757" stroke="#dce3ed"/>
+<text x="98" y="118.0" font-size="16" font-weight="400" fill="#435165" text-anchor="end">1 ms</text>
+<path d="M135 112V448" stroke="#dce3ed" stroke-dasharray="3 5"/>
+<text x="135" y="475" font-size="17" font-weight="400" fill="#435165" text-anchor="middle">128</text>
+<path d="M335 112V448" stroke="#dce3ed" stroke-dasharray="3 5"/>
+<text x="335" y="475" font-size="17" font-weight="400" fill="#435165" text-anchor="middle">512</text>
+<path d="M535 112V448" stroke="#dce3ed" stroke-dasharray="3 5"/>
+<text x="535" y="475" font-size="17" font-weight="400" fill="#435165" text-anchor="middle">2,048</text>
+<path d="M735 112V448" stroke="#dce3ed" stroke-dasharray="3 5"/>
+<text x="735" y="475" font-size="17" font-weight="400" fill="#435165" text-anchor="middle">10,000</text>
+<text x="435" y="506" font-size="17" font-weight="400" fill="#435165" text-anchor="middle">函数总数</text>
+<polyline points="135,344.89 335,270.64 535,231.59 735,139.99" fill="none" stroke="#b14022" stroke-width="3.5" stroke-dasharray="none"/>
+<circle cx="135" cy="344.89" r="5" fill="#b14022" stroke="white" stroke-width="1.5"><title>逐函数注册 · 128 · 229.66 ns</title></circle>
+<text x="137" y="328.89" font-size="16" font-weight="600" fill="#b14022" text-anchor="middle">229.66 ns</text>
+<circle cx="335" cy="270.64" r="5" fill="#b14022" stroke="white" stroke-width="1.5"><title>逐函数注册 · 512 · 3.32 µs</title></circle>
+<text x="337" y="254.64" font-size="16" font-weight="600" fill="#b14022" text-anchor="middle">3.32 µs</text>
+<circle cx="535" cy="231.59" r="5" fill="#b14022" stroke="white" stroke-width="1.5"><title>逐函数注册 · 2,048 · 13.53 µs</title></circle>
+<text x="537" y="215.59" font-size="16" font-weight="600" fill="#b14022" text-anchor="middle">13.53 µs</text>
+<circle cx="735" cy="139.99" r="5" fill="#b14022" stroke="white" stroke-width="1.5"><title>逐函数注册 · 10,000 · 365.36 µs</title></circle>
+<path d="M745 139.99H797" stroke="#b14022" stroke-width="1.5"/>
+<text x="811" y="133.99" font-size="18" font-weight="600" fill="#b14022" text-anchor="start">逐函数注册</text>
+<text x="811" y="161.99" font-size="22" font-weight="700" fill="#13243a" text-anchor="start">365.36 µs</text>
+<polyline points="135,414.75 335,388.3 535,343.97 735,264.66" fill="none" stroke="#1858ab" stroke-width="3.5" stroke-dasharray="10 5"/>
+<circle cx="135" cy="414.75" r="5" fill="#1858ab" stroke="white" stroke-width="1.5"><title>每 16 个函数注册 · 128 · 18.60 ns</title></circle>
+<circle cx="335" cy="388.3" r="5" fill="#1858ab" stroke="white" stroke-width="1.5"><title>每 16 个函数注册 · 512 · 48.18 ns</title></circle>
+<circle cx="535" cy="343.97" r="5" fill="#1858ab" stroke="white" stroke-width="1.5"><title>每 16 个函数注册 · 2,048 · 237.43 ns</title></circle>
+<circle cx="735" cy="264.66" r="5" fill="#1858ab" stroke="white" stroke-width="1.5"><title>每 16 个函数注册 · 10,000 · 4.12 µs</title></circle>
+<path d="M745 264.66H797" stroke="#1858ab" stroke-width="1.5"/>
+<text x="811" y="258.66" font-size="18" font-weight="600" fill="#1858ab" text-anchor="start">每 16 个函数注册</text>
+<text x="811" y="286.66" font-size="22" font-weight="700" fill="#13243a" text-anchor="start">4.12 µs</text>
+<polyline points="135,425.59 335,425.32 535,427.48 735,428.18" fill="none" stroke="#057369" stroke-width="3.5" stroke-dasharray="3 4"/>
+<circle cx="135" cy="425.59" r="5" fill="#057369" stroke="white" stroke-width="1.5"><title>全部函数一次注册 · 128 · 12.59 ns</title></circle>
+<circle cx="335" cy="425.32" r="5" fill="#057369" stroke="white" stroke-width="1.5"><title>全部函数一次注册 · 512 · 12.72 ns</title></circle>
+<circle cx="535" cy="427.48" r="5" fill="#057369" stroke="white" stroke-width="1.5"><title>全部函数一次注册 · 2,048 · 11.77 ns</title></circle>
+<circle cx="735" cy="428.18" r="5" fill="#057369" stroke="white" stroke-width="1.5"><title>全部函数一次注册 · 10,000 · 11.47 ns</title></circle>
+<path d="M745 428.18H797" stroke="#057369" stroke-width="1.5"/>
+<text x="811" y="422.18" font-size="18" font-weight="600" fill="#057369" text-anchor="start">全部函数一次注册</text>
+<text x="811" y="450.18" font-size="22" font-weight="700" fill="#13243a" text-anchor="start">11.47 ns</text>
+</g></svg>

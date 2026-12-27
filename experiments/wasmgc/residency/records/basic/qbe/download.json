@@ -1,0 +1,17 @@
+{
+	"Path": "modernc.org/jit/wasm",
+	"Version": "v0.6.0",
+	"Info": "/workspace/scratch/wasmgc/mod/cache/download/modernc.org/jit/wasm/@v/v0.6.0.info",
+	"GoMod": "/workspace/scratch/wasmgc/mod/cache/download/modernc.org/jit/wasm/@v/v0.6.0.mod",
+	"Zip": "/workspace/scratch/wasmgc/mod/cache/download/modernc.org/jit/wasm/@v/v0.6.0.zip",
+	"Dir": "/workspace/scratch/wasmgc/mod/modernc.org/jit/wasm@v0.6.0",
+	"Sum": "h1:X05eDOvbkShtdrS8euOeueN9pdT26AIe2OXhhUTCc3Q=",
+	"GoModSum": "h1:BqiinhznAvh6o1soM9FmY2yLkR+uSkotANERunUtlfc=",
+	"Origin": {
+		"VCS": "git",
+		"URL": "https://gitlab.com/cznic/jit",
+		"Subdir": "wasm",
+		"Hash": "ba35f51739f5b12e462ed8e5950e118d1fa30435",
+		"Ref": "refs/tags/wasm/v0.6.0"
+	}
+}

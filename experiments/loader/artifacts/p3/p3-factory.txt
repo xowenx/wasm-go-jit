@@ -1,0 +1,4 @@
+p3/main.go:30:10: new([257]uint64) escapes to heap in factory:
+p3/main.go:30:10: new([257]uint64) escapes to heap
+TEXT main.factory(SB) <lab>/work/lab/p3/main.go
+  main.go:30		CALL runtime.newobject(SB)

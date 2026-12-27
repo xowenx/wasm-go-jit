@@ -1,0 +1,11 @@
+43639 execve("/workspace/scratch/wasmgc/try3/bin/w", ["/workspace/scratch/wasmgc/try3/b"..., "L-I", "contracts", "trap.wasm", "start"], 0x7ffc4d4fff50 /* 6 vars */) = 0
+43639 clone(child_stack=0x31332b74000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x31332b92090) = 43640
+43639 clone(child_stack=0x31332bae000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x31332b92890) = 43641
+43640 tgkill(43639, 43639, SIGURG <unfinished ...>
+43639 clone(child_stack=0x31332baa000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+43640 <... tgkill resumed>)             = 0
+43639 <... clone resumed>, tls=0x31332b93090) = 43642
+43639 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=43639, si_uid=1000} ---
+43641 clone(child_stack=0x31332c18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x31332c00090) = 43643
+43642 clone(child_stack=0x31332c14000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x31332c00890) = 43644
+43639 exit_group(0)                     = ?

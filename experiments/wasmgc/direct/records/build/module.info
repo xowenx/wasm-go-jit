@@ -1,0 +1,9 @@
+{
+  "Version": "v0.49.4-0.20261226130247-2bbdfa8fe13f",
+  "Time": "2026-12-26T13:02:47Z",
+  "Origin": {
+    "VCS": "git",
+    "URL": "https://github.com/go-quickjs/go-quickjs",
+    "Hash": "2bbdfa8fe13f3dbfcb69ee0fd525e337501bf454"
+  }
+}

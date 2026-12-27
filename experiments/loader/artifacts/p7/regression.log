@@ -1,0 +1,15 @@
+start p1.sh
+PASS p1.sh
+start p2.sh
+PASS p2.sh
+start p3.sh
+PASS p3.sh
+start sizeprobe.sh
+PASS sizeprobe.sh
+start p4.sh
+PASS p4.sh
+start p4inside.sh
+PASS p4inside.sh
+PASS p4summary
+PASS P5
+PASS P6

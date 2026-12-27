@@ -1,0 +1,9 @@
+52105 execve("/workspace/scratch/wasmgc/try6/bin/w", ["/workspace/scratch/wasmgc/try6/b"..., "L-I", "compare", "explicit.wasm", "explicit.plan"], 0x7ffd1208d0b0 /* 5 vars */) = 0
+52105 clone(child_stack=0x27ffdbce4000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x27ffdbcfa090) = 52106
+52105 clone(child_stack=0x27ffdbd20000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x27ffdbcfa890) = 52107
+52105 clone(child_stack=0x27ffdbd1c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x27ffdbcfb090) = 52108
+52107 clone(child_stack=0x27ffdbd98000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x27ffdbd80090) = 52109
+52106 tgkill(52105, 52105, SIGURG <unfinished ...>
+52105 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=52105, si_uid=1000} ---
+52106 <... tgkill resumed>)             = 0
+52105 exit_group(0)                     = ?

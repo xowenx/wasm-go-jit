@@ -1,0 +1,42 @@
+4c5d86e405c6554b07b6a1b07457d6f3250fc1bd
+go version go1.27.5 linux/amd64
+=== RUN   TestCompileSourceAndDependency
+=== RUN   TestCompileSourceAndDependency/0
+=== PAUSE TestCompileSourceAndDependency/0
+=== RUN   TestCompileSourceAndDependency/1
+=== PAUSE TestCompileSourceAndDependency/1
+=== RUN   TestCompileSourceAndDependency/2
+=== PAUSE TestCompileSourceAndDependency/2
+=== RUN   TestCompileSourceAndDependency/3
+=== PAUSE TestCompileSourceAndDependency/3
+=== RUN   TestCompileSourceAndDependency/4
+=== PAUSE TestCompileSourceAndDependency/4
+=== RUN   TestCompileSourceAndDependency/5
+=== PAUSE TestCompileSourceAndDependency/5
+=== RUN   TestCompileSourceAndDependency/6
+=== PAUSE TestCompileSourceAndDependency/6
+=== RUN   TestCompileSourceAndDependency/7
+=== PAUSE TestCompileSourceAndDependency/7
+=== CONT  TestCompileSourceAndDependency/0
+=== CONT  TestCompileSourceAndDependency/4
+=== CONT  TestCompileSourceAndDependency/2
+=== CONT  TestCompileSourceAndDependency/3
+=== CONT  TestCompileSourceAndDependency/1
+=== CONT  TestCompileSourceAndDependency/6
+=== CONT  TestCompileSourceAndDependency/7
+=== CONT  TestCompileSourceAndDependency/5
+--- PASS: TestCompileSourceAndDependency (0.00s)
+    --- PASS: TestCompileSourceAndDependency/3 (0.14s)
+    --- PASS: TestCompileSourceAndDependency/2 (0.14s)
+    --- PASS: TestCompileSourceAndDependency/0 (0.14s)
+    --- PASS: TestCompileSourceAndDependency/4 (0.14s)
+    --- PASS: TestCompileSourceAndDependency/6 (0.14s)
+    --- PASS: TestCompileSourceAndDependency/5 (0.18s)
+    --- PASS: TestCompileSourceAndDependency/1 (0.18s)
+    --- PASS: TestCompileSourceAndDependency/7 (0.19s)
+=== RUN   TestCompileErrorsAndCancellation
+--- PASS: TestCompileErrorsAndCancellation (0.02s)
+=== RUN   TestCompileDiagnosticPosition
+--- PASS: TestCompileDiagnosticPosition (0.00s)
+PASS
+ok  	go-backend-ssa/compiler	0.370s

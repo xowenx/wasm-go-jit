@@ -1,0 +1,112 @@
+{
+  "NEXT": "/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq",
+  "build_overrides": {
+    "CGO_ENABLED": "0",
+    "GOAMD64": "v1",
+    "GODEBUG": "",
+    "GOENV": "off",
+    "GOEXPERIMENT": "",
+    "GOFLAGS": "",
+    "GOMAXPROCS": "4",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off"
+  },
+  "go": "go version go1.27.5 linux/amd64",
+  "guest": {
+    "GOMAXPROCS": "4",
+    "PATH": "/nonexistent"
+  },
+  "head": "daf5f90f8ec07d27c17c6eafa8209baba9933526dfddee9b882fc314668ee4b1",
+  "kernel": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "offline": true,
+  "p14_generator": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/wasmgc/smoke/tmp/p16-b3wrayuq/p14/cases.py"
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "source": {
+    "abi.json": {
+      "bytes": 697,
+      "sha256": "12cd06668fc598415c9e446242f4589b6141e13296be261a190b125417f091f2"
+    },
+    "bindings.go": {
+      "bytes": 7903,
+      "sha256": "9037c0667f72e0de560d7d71b7ae45740c375713ba4d8c7e61ab992102ef6ac4"
+    },
+    "bridge/evidence.go": {
+      "bytes": 1408,
+      "sha256": "9c67d3379a211bd3c59aa08382c9082b2bc1ec2306d5f0d6cbfd8cd6d3eb6075"
+    },
+    "bridge/official.go": {
+      "bytes": 1485,
+      "sha256": "41e53d7672d2db960120b81f68c3e23fb5a7017d9ab04fa9cc6f983a06634f7c"
+    },
+    "bridge/qbe.go": {
+      "bytes": 1349,
+      "sha256": "223199e831c6416b39a48dcb245d1c4438b20fe92ddd0770085ddac774264190"
+    },
+    "dispatch.go": {
+      "bytes": 855,
+      "sha256": "fffb24929d92fea9a32d6783ae1dd5451481233bf85cf9aad975258d55996dcf"
+    },
+    "dispatch_qbe.go": {
+      "bytes": 144,
+      "sha256": "e3412f8e4801b6dfc3d125cdf6b12078304957904ec158fc930f12fd2d74fbec"
+    },
+    "fixtures.py": {
+      "bytes": 3139,
+      "sha256": "ddd97992bba30fad34611d013f79aea5513df43d6e446b827dbf3bd196924393"
+    },
+    "go.mod": {
+      "bytes": 750,
+      "sha256": "32d79aba2329ffb5a8d760deea0f9e3d05cf8ec3ba6c762c5b541046930a8329"
+    },
+    "go.sum": {
+      "bytes": 4908,
+      "sha256": "77c9165d0ad712179c528ecc2606a743551daa7592c6911aa99952db8348dcfd"
+    },
+    "linear.go": {
+      "bytes": 4682,
+      "sha256": "cbe6f60847d8b38cdbd34b25b5e3013846825f08b5759ee3e924cff8eba663f2"
+    },
+    "main.go": {
+      "bytes": 4659,
+      "sha256": "bd5c74906af63da50dfce76e67010f4473a7d3857db2ae63bf00d8baab6724e5"
+    },
+    "official_test.go": {
+      "bytes": 54,
+      "sha256": "fe15bc9c895d1b39f1702d4b48b2788e8cd256c2de753a4018213ba6a9ed8acc"
+    },
+    "probe.go": {
+      "bytes": 4689,
+      "sha256": "6a92ed760e5bc821147133760d48b95ab433d8669ba98b6ed134c37ad6e3083e"
+    },
+    "qbe_test.go": {
+      "bytes": 53,
+      "sha256": "d8fceb87fe4ee9a435c0d1c7314b0a78f6f9e965314f65088c7d16bceb3d8d52"
+    },
+    "roundtrip.go": {
+      "bytes": 4057,
+      "sha256": "5c4a139184fca6d5eb40ba329814d31e3aa91cb64c35e79b9a53f3e2aec63832"
+    },
+    "run.py": {
+      "bytes": 12236,
+      "sha256": "664bcb6896e119ddfc05246eedfc15eacd8b03efa7634cb76e0efbaa967a9de5"
+    },
+    "slots.go": {
+      "bytes": 3229,
+      "sha256": "b937304fa5157d9890b777d6475fb460c63212011045ea37898a7754c84b5661"
+    },
+    "smoke_test.go": {
+      "bytes": 2541,
+      "sha256": "a32045de8215438789102fa60602c9e62d8d931747bbab12bbbf5936f0c6c840"
+    },
+    "summarize.py": {
+      "bytes": 11436,
+      "sha256": "ffaceb32814a05de996316c9f3ec6bd8997eab2ddeef7a1c3b38a28e569d3252"
+    }
+  },
+  "start": "f5fe28dd422008bf2a535fdd05d874750181c35a51c9414bbe202f2c4a8a5e29",
+  "utc": "2026-12-27T07:18:57.793171+00:00"
+}

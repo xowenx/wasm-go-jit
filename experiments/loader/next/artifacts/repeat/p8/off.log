@@ -1,0 +1,14 @@
+go1.27.5 GOMAXPROCS=1 asyncpreemptoff=1
+trial dynamic_Hold_00 entry=0x405490e0 pre=true post=false live=false identity=true release=1 answer=12215523583799551449 ns=949343855
+trial static_Hold_00 entry=0x6e3a40 pre=true post=false live=true identity=true release=1 answer=12215523583799551449 ns=1074620077
+trial dynamic_Drop_00 entry=0x405491c0 pre=false post=false live=false identity=false release=1 answer=12215523583799551449 ns=1126798037
+trial static_Drop_00 entry=0x6e3b20 pre=false post=false live=false identity=false release=1 answer=12215523583799551449 ns=1016041436
+trial dynamic_Early_00 entry=0x40549000 pre=false post=false live=false identity=false release=1 answer=12215523583799551449 ns=1005177985
+trial static_Early_00 entry=0x6e3c00 pre=false post=false live=false identity=false release=1 answer=12215523583799551449 ns=1064366655
+trial static_Hold_01 entry=0x6e3a40 pre=true post=false live=false identity=true release=1 answer=7180828263034897372 ns=1107809880
+trial dynamic_Hold_01 entry=0x405490e0 pre=true post=false live=false identity=true release=1 answer=7180828263034897372 ns=1127633799
+trial static_Drop_01 entry=0x6e3b20 pre=false post=false live=false identity=false release=1 answer=7180828263034897372 ns=1012332640
+trial dynamic_Drop_01 entry=0x405491c0 pre=false post=false live=false identity=false release=1 answer=7180828263034897372 ns=965462475
+trial static_Early_01 entry=0x6e3c00 pre=false post=false live=false identity=false release=1 answer=7180828263034897372 ns=991648469
+trial dynamic_Early_01 entry=0x40549000 pre=false post=false live=false identity=false release=1 answer=7180828263034897372 ns=1189299213
+PASS values identity release

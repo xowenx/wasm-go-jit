@@ -1,0 +1,6 @@
+=== RUN   TestOperand
+--- PASS: TestOperand (0.00s)
+=== RUN   TestModel
+--- PASS: TestModel (0.00s)
+PASS
+ok  	example.org/wasmgc/residency	0.003s

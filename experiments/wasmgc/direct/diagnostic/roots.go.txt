@@ -1,0 +1,127 @@
+package engine
+
+import "weak"
+
+// Observer installed only in a single-threaded diagnostic guest driver.
+// A collected object can never be resurrected by a saved snapshot.
+var P15Watch func(stage string, g P15Graph)
+
+type P15Object struct {
+	Kind   ObjKind
+	First  int32
+	Edges  []int
+	Length int
+	Weak   weak.Pointer[byte]
+}
+
+type P15Graph struct {
+	Owner      weak.Pointer[exec]
+	Active     int
+	Slots      []int
+	Objects    []P15Object
+	PoolUnused int
+}
+
+func (g *P15Graph) add(r Ref) int {
+	if r.IsNull() || r.IsI31() || (r.Kind() != ObjStruct && r.Kind() != ObjArray) {
+		return -1
+	}
+	key := weak.Make((*byte)(r.Pointer()))
+	for i, o := range g.Objects {
+		if o.Weak == key {
+			return i
+		}
+	}
+	id := len(g.Objects)
+	obj := P15Object{Weak: key, Kind: r.Kind()}
+	g.Objects = append(g.Objects, obj)
+	if obj.Kind == ObjStruct {
+		if fields := structCells(r.p)[1:]; len(fields) > 0 {
+			obj.First = int32(fields[0].i)
+		}
+	} else {
+		obj.Length = asArray(r).n
+	}
+	objectSize(r, func(edge Ref) {
+		if j := g.add(edge); j >= 0 {
+			obj.Edges = append(obj.Edges, j)
+		}
+	})
+	g.Objects[id] = obj
+	return id
+}
+
+func (g *P15Graph) root(r Ref) {
+	if j := g.add(r); j >= 0 {
+		g.Slots = append(g.Slots, j)
+	}
+}
+
+// Count logical non-null frame slots separately from full rchunk backing
+// stores. A shorter slice does not make stale pointers invisible to Go GC.
+func p15Watch(x *exec, stage string) {
+	if P15Watch == nil {
+		return
+	}
+	var g P15Graph
+	g.Owner = weak.Make(x)
+	x.visitFrames(func(r Ref) {
+		if !r.IsNull() && !r.IsI31() {
+			g.Active++
+		}
+	})
+	for _, chunk := range x.rchunks {
+		for _, r := range chunk {
+			g.root(r)
+		}
+	}
+	P15Watch(stage, g)
+}
+
+// Called only on a quiescent instance, never concurrently with its guest.
+func P15Globals(inst *Instance) P15Graph {
+	var g P15Graph
+	inst.visitRoots(g.root)
+	g.Active = len(g.Slots)
+	inst.pools.mu.Lock()
+	for _, p := range inst.pools.free {
+		for _, pool := range p.set.all {
+			g.PoolUnused += int(pool.n)
+		}
+	}
+	inst.pools.mu.Unlock()
+	return g
+}
+
+func P15Meter(b *Budget) (used int64, counts uint64) {
+	if b != nil {
+		return b.Used(), b.counts.Load()
+	}
+	return
+}
+
+// Read existing function states only. Code.get would prepare a new record.
+func P15Resident(c *Code) (out []uint32) {
+	if cj := c.jit.Load(); cj != nil {
+		cj.mu.Lock()
+		defer cj.mu.Unlock()
+		for i, f := range cj.fns {
+			if f != nil && f.native.Load() != nil {
+				out = append(out, uint32(i))
+			}
+		}
+	}
+	return
+}
+
+// Values of the last charging events in the serial guest process. The
+// engine's optimizer and the supervising GC goroutine do not run guests.
+type P15Charge struct {
+	At           uint32
+	Batch        int
+	Each, Denied int64
+}
+
+var p15Mem P15Charge
+
+func P15LastCharge() P15Charge { return p15Mem }

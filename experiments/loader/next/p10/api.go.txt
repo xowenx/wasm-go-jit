@@ -1,0 +1,32 @@
+// Package jitlab exposes a closed experiment for three trusted fixtures.
+package jitlab
+
+import (
+	"cmd/labloader/common"
+	"crypto/sha256"
+	"errors"
+)
+
+type Engine struct{ e *engine }
+
+func New() (*Engine, error) {
+	if err := common.Init(); err != nil {
+		return nil, err
+	}
+	return &Engine{newEngine(false)}, nil
+}
+
+// Instantiate requires a single writer. The compiler and module table are process-global.
+func (e *Engine) Instantiate(label string, raw []byte) (func(int32) int32, func() int32, error) {
+	if d, ok := digests[label]; !ok || sha256.Sum256(raw) != d {
+		return nil, nil, errors.New("unsupported fixture")
+	}
+	guest, _ := e.e.acquire(label, raw, &phase{})
+	eval, read := guest.newGuest(noOp)
+	return eval, read, nil
+}
+
+// Diagnostic entry points retain the original P5 and P7 assertions.
+func Sweep()                      { runSweep(false) }
+func CheckFixtures(noinline bool) { checkP7(noinline) }
+func Bench(order string)          { benchP7(order) }

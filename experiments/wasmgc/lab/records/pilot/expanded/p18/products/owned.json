@@ -1,0 +1,207 @@
+{
+  "InputSHA": "24ab1dbd85f5e2cc409eef123aac1568e6119e7d7de21dded50792cb59e6039a",
+  "OutputSHA": "c967dacd3f10c90976a31d4227a98fc57674e624a2dc4a65bf36fe0c25952b7c",
+  "ManifestSHA": "37ffad7302fa70756851a51e782fde80c437cb78f72704c526c2e4520bb58bc5",
+  "Manifest": {
+    "Canonical": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "Version": "wasmgc-lab/1",
+    "Imports": [
+      {
+        "Module": "env",
+        "Name": "phase",
+        "Operation": "phase",
+        "Type": -1,
+        "Field": -1,
+        "In": 1,
+        "Out": 0
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "new_2",
+        "Operation": "new",
+        "Type": 2,
+        "Field": -1,
+        "In": 2,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "global_write_0",
+        "Operation": "global_write",
+        "Type": -1,
+        "Field": 0,
+        "In": 2,
+        "Out": 0
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "drop",
+        "Operation": "drop",
+        "Type": -1,
+        "Field": -1,
+        "In": 2,
+        "Out": 0
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "copy",
+        "Operation": "copy",
+        "Type": -1,
+        "Field": -1,
+        "In": 2,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "get_2_0",
+        "Operation": "get",
+        "Type": 2,
+        "Field": 0,
+        "In": 2,
+        "Out": 1
+      }
+    ],
+    "Types": [
+      {
+        "Kind": 96,
+        "Fields": null
+      },
+      {
+        "Kind": 96,
+        "Fields": null
+      },
+      {
+        "Kind": 95,
+        "Fields": [
+          {
+            "T": "i32",
+            "Mutable": true
+          }
+        ]
+      },
+      {
+        "Kind": 96,
+        "Fields": null
+      }
+    ],
+    "Globals": [
+      "ref null 2"
+    ]
+  },
+  "Types": [
+    0,
+    1,
+    -1,
+    2
+  ],
+  "Functions": [
+    0,
+    6,
+    7
+  ],
+  "Positions": [
+    {
+      "Source": 76,
+      "End": 78,
+      "StartPC": 175,
+      "EndPC": 177,
+      "Function": 1
+    },
+    {
+      "Source": 78,
+      "End": 81,
+      "StartPC": 177,
+      "EndPC": 182,
+      "Function": 1
+    },
+    {
+      "Source": 81,
+      "End": 83,
+      "StartPC": 182,
+      "EndPC": 187,
+      "Function": 1
+    },
+    {
+      "Source": 83,
+      "End": 84,
+      "StartPC": 187,
+      "EndPC": 195,
+      "Function": 1
+    },
+    {
+      "Source": 89,
+      "End": 91,
+      "StartPC": 199,
+      "EndPC": 201,
+      "Function": 2
+    },
+    {
+      "Source": 91,
+      "End": 94,
+      "StartPC": 201,
+      "EndPC": 206,
+      "Function": 2
+    },
+    {
+      "Source": 94,
+      "End": 96,
+      "StartPC": 206,
+      "EndPC": 215,
+      "Function": 2
+    },
+    {
+      "Source": 96,
+      "End": 98,
+      "StartPC": 215,
+      "EndPC": 217,
+      "Function": 2
+    },
+    {
+      "Source": 98,
+      "End": 100,
+      "StartPC": 217,
+      "EndPC": 219,
+      "Function": 2
+    },
+    {
+      "Source": 100,
+      "End": 102,
+      "StartPC": 219,
+      "EndPC": 221,
+      "Function": 2
+    },
+    {
+      "Source": 102,
+      "End": 104,
+      "StartPC": 221,
+      "EndPC": 223,
+      "Function": 2
+    },
+    {
+      "Source": 104,
+      "End": 106,
+      "StartPC": 223,
+      "EndPC": 230,
+      "Function": 2
+    },
+    {
+      "Source": 106,
+      "End": 110,
+      "StartPC": 230,
+      "EndPC": 235,
+      "Function": 2
+    },
+    {
+      "Source": 110,
+      "End": 111,
+      "StartPC": 235,
+      "EndPC": 243,
+      "Function": 2
+    }
+  ]
+}

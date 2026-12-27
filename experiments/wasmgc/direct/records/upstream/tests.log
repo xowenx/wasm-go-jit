@@ -1,0 +1,24 @@
+=== RUN   TestJITReferences
+--- PASS: TestJITReferences (0.00s)
+=== RUN   TestJITSameWorkWhileMarking
+=== RUN   TestJITSameWorkWhileMarking/refs/marking
+=== RUN   TestJITSameWorkWhileMarking/refs/clobbered
+=== RUN   TestJITSameWorkWhileMarking/refs/opt/marking
+=== RUN   TestJITSameWorkWhileMarking/refs/opt/clobbered
+=== RUN   TestJITSameWorkWhileMarking/gc/marking
+=== RUN   TestJITSameWorkWhileMarking/gc/clobbered
+=== RUN   TestJITSameWorkWhileMarking/gc/opt/marking
+=== RUN   TestJITSameWorkWhileMarking/gc/opt/clobbered
+--- PASS: TestJITSameWorkWhileMarking (0.04s)
+    --- PASS: TestJITSameWorkWhileMarking/refs/marking (0.00s)
+    --- PASS: TestJITSameWorkWhileMarking/refs/clobbered (0.00s)
+    --- PASS: TestJITSameWorkWhileMarking/refs/opt/marking (0.01s)
+    --- PASS: TestJITSameWorkWhileMarking/refs/opt/clobbered (0.00s)
+    --- PASS: TestJITSameWorkWhileMarking/gc/marking (0.01s)
+    --- PASS: TestJITSameWorkWhileMarking/gc/clobbered (0.01s)
+    --- PASS: TestJITSameWorkWhileMarking/gc/opt/marking (0.00s)
+    --- PASS: TestJITSameWorkWhileMarking/gc/opt/clobbered (0.00s)
+=== RUN   TestJITReferencesUnderCollection
+--- PASS: TestJITReferencesUnderCollection (0.13s)
+PASS
+ok  	github.com/go-quickjs/go-quickjs/wasm/internal/engine	0.194s

@@ -1,0 +1,5 @@
+///|
+#export_name("trap_access")
+pub fn trap_access(i : Int32) -> Int32 {
+  book.used[i]
+}

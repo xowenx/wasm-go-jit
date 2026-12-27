@@ -1,0 +1,9 @@
+119670 execve("/app", ["/app", "sweep"], 0x559ab2aecb30 /* 4 vars */) = 0
+119670 openat(AT_FDCWD, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = -1 ENOENT (No such file or directory)
+119670 openat(AT_FDCWD, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3
+119670 openat(AT_FDCWD, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3
+119675 readlinkat(AT_FDCWD, "/proc/self/exe", "/app", 128) = 4
+119675 openat(AT_FDCWD, "/app", O_RDONLY|O_CLOEXEC) = 3
+119670 openat(AT_FDCWD, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 3
+119673 openat(AT_FDCWD, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 3
+119675 openat(AT_FDCWD, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 3

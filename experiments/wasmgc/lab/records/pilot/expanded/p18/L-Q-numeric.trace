@@ -1,0 +1,11 @@
+51163 execve("/workspace/scratch/wasmgc/try6/bin/q", ["/workspace/scratch/wasmgc/try6/b"..., "L-Q", "numeric", "numeric.wasm"], 0x7ffe57248138 /* 6 vars */) = 0
+51163 clone(child_stack=0x312299e30000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x312299e4e090) = 51164
+51163 clone(child_stack=0x312299e6a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x312299e4e890) = 51165
+51164 tgkill(51163, 51163, SIGURG <unfinished ...>
+51163 clone(child_stack=0x312299e66000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+51164 <... tgkill resumed>)             = 0
+51163 <... clone resumed>, tls=0x312299e4f090) = 51166
+51163 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51163, si_uid=1000} ---
+51165 clone(child_stack=0x312299e98000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x312299e80090) = 51167
+51163 --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_ACCERR, si_addr=0x7f55d2680000} ---
+51163 exit_group(0)                     = ?

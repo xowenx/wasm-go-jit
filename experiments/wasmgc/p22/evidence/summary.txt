@@ -1,0 +1,30 @@
+j-engine 7 top-level tests, 10 pass events including subtests
+j-api 1 top-level tests, 4 pass events including subtests
+w-lifetime 1 top-level tests, 1 pass events including subtests
+w-api 1 top-level tests, 8 pass events including subtests
+w-reload 1 top-level tests, 3 pass events including subtests
+j-flag 1 top-level tests, 1 pass events including subtests
+j-flag-confirm 1 top-level tests, 1 pass events including subtests
+j-wb.log compiler write barrier sites confirmed ssacode.go:630
+l-wb.log compiler write barrier sites confirmed roots.go:73 roots.go:165 roots.go:170 roots.go:189
+nodes 247 -> 467 bytes, import sites by function {1: 0, 2: 27}
+P19 L-C imports, normal/trap/total 27 8 4150
+J-I P15-J 512 traps, backing targets [0, 1]
+J-C P15-J 512 traps, backing targets [0, 1, 0, 1]
+J-C P20 522 actions, 521 probe calls
+L-C P20 522 actions, 521 probe calls
+original 442 -> 602 bytes, import sites by function {0: 0, 1: 8, 2: 16, 3: 3}
+original adjacent global_read/nonnull/get, offsets in used and reserve [[173, 190], [219, 258, 295, 312]]
+dense 294 -> 645 bytes, import sites by function {0: 27, 1: 7, 2: 0, 3: 1, 4: 2}
+records/final/p21 L-C callbacks -> point count {11: 8, 24587: 6, 102412: 1}
+records/replication/p21 L-C callbacks -> point count {11: 8, 24587: 6, 102412: 1}
+P22 paired source and output spans checked 14 products per side
+L-C sites [0, 8, 16, 3] pilot P 1 GC completed during 4 of 4
+L-C sites [0, 8, 16, 3] pilot P 4 GC completed during 4 of 4
+fused sites [0, 2, 4, 3] pilot P 1 GC completed during 0 of 4
+fused sites [0, 2, 4, 3] pilot P 4 GC completed during 4 of 4
+calibration diagnostic False matched actions 9262 traps 524
+calibration diagnostic True matched actions 9262 traps 524
+records diagnostic False matched actions 9262 traps 524
+records diagnostic True matched actions 9262 traps 524
+P22 distinct process entry timestamps 1104

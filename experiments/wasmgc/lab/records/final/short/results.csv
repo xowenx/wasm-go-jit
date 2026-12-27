@@ -1,0 +1,64 @@
+mode,n,status,closed,rebuilt,error,returned
+I,0,PASS,True,True,,module closed with context canceled
+I,1,PASS,True,True,,module closed with context canceled
+I,64,PASS,True,True,,module closed with context canceled
+I,998,PASS,True,True,,module closed with context canceled
+I,999,PASS,True,True,,module closed with context canceled
+I,1000,PASS,True,True,,module closed with context canceled
+I,1001,PASS,True,True,,module closed with context canceled
+I,2000,PASS,True,True,,module closed with context canceled
+I,4096,PASS,True,True,,module closed with context canceled
+J-I,0,FAIL,False,True,pre-canceled call completed,<nil>
+J-I,1,FAIL,False,True,pre-canceled call completed,<nil>
+J-I,64,FAIL,False,True,pre-canceled call completed,<nil>
+J-I,998,FAIL,False,True,pre-canceled call completed,<nil>
+J-I,999,FAIL,False,True,pre-canceled call completed,<nil>
+J-I,1000,FAIL,False,True,pre-canceled call completed,<nil>
+J-I,1001,FAIL,False,True,pre-canceled call completed,<nil>
+J-I,2000,FAIL,False,True,pre-canceled call completed,<nil>
+J-I,4096,PASS,True,True,,module closed with context canceled
+J-C,0,FAIL,False,True,pre-canceled call completed,<nil>
+J-C,1,FAIL,False,True,pre-canceled call completed,<nil>
+J-C,64,FAIL,False,True,pre-canceled call completed,<nil>
+J-C,998,FAIL,False,True,pre-canceled call completed,<nil>
+J-C,999,FAIL,False,True,pre-canceled call completed,<nil>
+J-C,1000,FAIL,False,True,pre-canceled call completed,<nil>
+J-C,1001,FAIL,False,True,pre-canceled call completed,<nil>
+J-C,2000,FAIL,False,True,pre-canceled call completed,<nil>
+J-C,4096,PASS,True,True,,module closed with context canceled
+W-C,0,PASS,True,True,,module closed with context canceled
+W-C,1,PASS,True,True,,module closed with context canceled
+W-C,64,PASS,True,True,,module closed with context canceled
+W-C,998,PASS,True,True,,module closed with context canceled
+W-C,999,PASS,True,True,,module closed with context canceled
+W-C,1000,PASS,True,True,,module closed with context canceled
+W-C,1001,PASS,True,True,,module closed with context canceled
+W-C,2000,PASS,True,True,,module closed with context canceled
+W-C,4096,PASS,True,True,,module closed with context canceled
+L-I,0,PASS,True,True,,module closed with context canceled
+L-I,1,PASS,True,True,,module closed with context canceled
+L-I,64,PASS,True,True,,module closed with context canceled
+L-I,998,PASS,True,True,,module closed with context canceled
+L-I,999,PASS,True,True,,module closed with context canceled
+L-I,1000,PASS,True,True,,module closed with context canceled
+L-I,1001,PASS,True,True,,module closed with context canceled
+L-I,2000,PASS,True,True,,module closed with context canceled
+L-I,4096,PASS,True,True,,module closed with context canceled
+L-C,0,PASS,True,True,,module closed with context canceled
+L-C,1,PASS,True,True,,module closed with context canceled
+L-C,64,PASS,True,True,,module closed with context canceled
+L-C,998,PASS,True,True,,module closed with context canceled
+L-C,999,PASS,True,True,,module closed with context canceled
+L-C,1000,PASS,True,True,,module closed with context canceled
+L-C,1001,PASS,True,True,,module closed with context canceled
+L-C,2000,PASS,True,True,,module closed with context canceled
+L-C,4096,PASS,True,True,,module closed with context canceled
+L-Q,0,FAIL,False,True,pre-canceled call completed,<nil>
+L-Q,1,FAIL,False,True,pre-canceled call completed,<nil>
+L-Q,64,FAIL,False,True,pre-canceled call completed,<nil>
+L-Q,998,FAIL,False,True,pre-canceled call completed,<nil>
+L-Q,999,PASS,True,True,,module closed with context canceled
+L-Q,1000,PASS,True,True,,module closed with context canceled
+L-Q,1001,PASS,True,True,,module closed with context canceled
+L-Q,2000,PASS,True,True,,module closed with context canceled
+L-Q,4096,PASS,True,True,,module closed with context canceled

@@ -1,0 +1,69 @@
+Hold dynamic and static loop offsets [53,88)
+  0 CMPQ	SP, 16(R14)
+  4 JLS	166
+ 10 PUSHQ	BP
+ 11 MOVQ	SP, BP
+ 14 SUBQ	$32, SP
+ 18 MOVQ	BX, dyn/live.same+56(SP)
+ 23 MOVQ	CX, dyn/live.seed+64(SP)
+ 28 MOVQ	DI, dyn/live.n+72(SP)
+ 33 MOVQ	(AX), CX
+ 36 MOVQ	AX, DX
+ 39 CALL	CX
+ 41 MOVQ	dyn/live.seed+64(SP), CX
+ 46 MOVQ	dyn/live.n+72(SP), BX
+ 51 JMP	83
+ 53 MOVQ	$6364136223846793005, SI
+ 63 IMULQ	SI, CX
+ 67 MOVQ	$1442695040888963407, DI
+ 77 ADDQ	DI, CX
+ 80 DECQ	BX
+ 83 TESTQ	BX, BX
+ 86 JHI	53
+ 88 MOVQ	AX, dyn/live.p+24(SP)
+
+Drop dynamic and static loop offsets [57,92)
+  0 CMPQ	SP, 16(R14)
+  4 JLS	94
+  6 PUSHQ	BP
+  7 MOVQ	SP, BP
+ 10 MOVQ	CX, dyn/live.seed+32(SP)
+ 15 MOVQ	DI, dyn/live.n+40(SP)
+ 20 MOVQ	(AX), CX
+ 23 MOVQ	AX, DX
+ 26 CALL	CX
+ 28 MOVQ	(AX), BX
+ 31 XORQ	640(AX), BX
+ 38 XORQ	2048(AX), BX
+ 45 MOVQ	dyn/live.seed+32(SP), AX
+ 50 MOVQ	dyn/live.n+40(SP), CX
+ 55 JMP	87
+ 57 MOVQ	$6364136223846793005, DX
+ 67 IMULQ	DX, AX
+ 71 MOVQ	$1442695040888963407, SI
+ 81 ADDQ	SI, AX
+ 84 DECQ	CX
+ 87 TESTQ	CX, CX
+ 90 JHI	57
+ 92 POPQ	BP
+
+Early dynamic and static loop offsets [41,76)
+  0 CMPQ	SP, 16(R14)
+  4 JLS	88
+  6 PUSHQ	BP
+  7 MOVQ	SP, BP
+ 10 SUBQ	$8, SP
+ 14 MOVQ	CX, dyn/live.seed+40(SP)
+ 19 MOVQ	DI, dyn/live.n+48(SP)
+ 24 CALL	dyn/live.payload(SB)
+ 29 MOVQ	dyn/live.seed+40(SP), CX
+ 34 MOVQ	dyn/live.n+48(SP), DX
+ 39 JMP	71
+ 41 MOVQ	$6364136223846793005, SI
+ 51 IMULQ	SI, CX
+ 55 MOVQ	$1442695040888963407, DI
+ 65 ADDQ	DI, CX
+ 68 DECQ	DX
+ 71 TESTQ	DX, DX
+ 74 JHI	41
+ 76 MOVQ	AX, BX

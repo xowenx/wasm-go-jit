@@ -1,0 +1,18 @@
+ready pid=124243 go=go1.27.5 inline=true setup_ns=56112958
+fixture=A bytes=121 sha256=5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7
+Read label=A deferreturn=0x0 openDeferSlot=0xffffffff typedescBytes=680
+load label=A hit=false
+check label=A result=42 allocs_per_eval=0 retained=false isolated=true null_trap=true wrap=true
+fixture=B bytes=125 sha256=b32eccc26e0e7bae55699062c18132685a96ba519125cd89d86be1f9385a7c48
+Read label=B deferreturn=0x0 openDeferSlot=0xffffffff typedescBytes=680
+load label=B hit=false
+check label=B result=42 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+paused=B in_import=true gc=true
+fixture=C bytes=125 sha256=66e5e2f03e07f03ec692c8e548e5c2b8aa82122577e67d8cdffb1dcdb921d100
+Read label=C deferreturn=0x0 openDeferSlot=0xffffffff typedescBytes=680
+load label=C hit=false
+publish old_inflight_B=42 new_C=43 old_held=17 new_held=88
+check label=C result=43 allocs_per_eval=1 retained=true isolated=true null_trap=true wrap=true
+fixture=A bytes=121 sha256=5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7
+load label=A hit=true
+done pid=124243 compiled=3 cache_hits=1 result=42 PASS

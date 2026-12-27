@@ -1,0 +1,30 @@
+cmp repo=limit.wasm target=wasm bytes= 2086 sha256= d237829c15962b74120af91574acd11593d41507dd11e3f12b29fcd4cdecfe2d
+== v8-default
+V8 v24.22.3 13.6.233.17-node.63 linear check 2086 d237829c15962b74120af91574acd11593d41507dd11e3f12b29fcd4cdecfe2d
+PASS cases=1602 independent_instances=true
+== quick-compiler
+mode=compiler name=linear action=check len=2086 sha256=d237829c15962b74120af91574acd11593d41507dd11e3f12b29fcd4cdecfe2d
+jit stage=first available=true compiled=21 optimized=0 interpreted=0 instr_exits=0 osr=0 refused=map[]
+jit stage=checked available=true compiled=23 optimized=1 interpreted=0 instr_exits=0 osr=0 refused=map[]
+PASS cases=1602 independent_instances=true
+== quick-interpreter
+mode=interpreter name=linear action=check len=2086 sha256=d237829c15962b74120af91574acd11593d41507dd11e3f12b29fcd4cdecfe2d
+jit stage=first available=true compiled=0 optimized=0 interpreted=21 instr_exits=0 osr=0 refused=map[]
+jit stage=checked available=true compiled=0 optimized=0 interpreted=23 instr_exits=0 osr=0 refused=map[]
+PASS cases=1602 independent_instances=true
+== wgc-interpreter
+mode=interpreter name=linear action=check len=2086 sha256=d237829c15962b74120af91574acd11593d41507dd11e3f12b29fcd4cdecfe2d
+PASS cases=1602 independent_instances=true
+== wgc-compiler
+mode=compiler name=linear action=check len=2086 sha256=d237829c15962b74120af91574acd11593d41507dd11e3f12b29fcd4cdecfe2d
+PASS cases=1602 independent_instances=true
+== wazero-interpreter
+mode=interpreter name=linear action=check len=2086 sha256=d237829c15962b74120af91574acd11593d41507dd11e3f12b29fcd4cdecfe2d
+PASS cases=1602 independent_instances=true
+== wazero-compiler
+mode=compiler name=linear action=check len=2086 sha256=d237829c15962b74120af91574acd11593d41507dd11e3f12b29fcd4cdecfe2d
+PASS cases=1602 independent_instances=true
+== wago-native
+mode=native name=linear action=check len=2086 sha256=d237829c15962b74120af91574acd11593d41507dd11e3f12b29fcd4cdecfe2d
+code_bytes=7443 roots={Required:false Exact:false Reason:module does not require exact native GC roots Safepoints:0 Callsites:0 MaximumRoots:0 MetadataBytes:0}
+PASS cases=1602 independent_instances=true

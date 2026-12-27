@@ -1,0 +1,8 @@
+{"Time":"2026-12-27T22:44:53.508232886+08:00","Action":"start","Package":"github.com/tetratelabs/wazero/internal/engine/wazevo"}
+{"Time":"2026-12-27T22:44:53.541988546+08:00","Action":"run","Package":"github.com/tetratelabs/wazero/internal/engine/wazevo","Test":"TestEngine_WasmModulesShareCompiledModule"}
+{"Time":"2026-12-27T22:44:53.54209211+08:00","Action":"output","Package":"github.com/tetratelabs/wazero/internal/engine/wazevo","Test":"TestEngine_WasmModulesShareCompiledModule","Output":"=== RUN   TestEngine_WasmModulesShareCompiledModule\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:53.542420787+08:00","Action":"output","Package":"github.com/tetratelabs/wazero/internal/engine/wazevo","Test":"TestEngine_WasmModulesShareCompiledModule","Output":"--- PASS: TestEngine_WasmModulesShareCompiledModule (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:53.542560549+08:00","Action":"pass","Package":"github.com/tetratelabs/wazero/internal/engine/wazevo","Test":"TestEngine_WasmModulesShareCompiledModule","Elapsed":0}
+{"Time":"2026-12-27T22:44:53.542621776+08:00","Action":"output","Package":"github.com/tetratelabs/wazero/internal/engine/wazevo","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:53.542889723+08:00","Action":"output","Package":"github.com/tetratelabs/wazero/internal/engine/wazevo","Output":"ok  \tgithub.com/tetratelabs/wazero/internal/engine/wazevo\t0.034s\n"}
+{"Time":"2026-12-27T22:44:53.542940093+08:00","Action":"pass","Package":"github.com/tetratelabs/wazero/internal/engine/wazevo","Elapsed":0.035}

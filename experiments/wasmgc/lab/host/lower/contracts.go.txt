@@ -1,0 +1,85 @@
+package main
+
+import (
+	"context"
+	"lab.local/backend/api"
+	"lab.local/wasmgc/front"
+	"slices"
+)
+
+// Use the actual adapter cache, seeded by the good binding, before the first
+// host registration. Keep the real backend's view of imports as a second check.
+func checkBindings(s *session, c front.Cache, p *front.Product) {
+	m := p.Manifest
+	key := m.CacheKey(p.OutputSHA)
+	_, hit, err := c.Bind(p, m)
+	check(err)
+	require(hit && len(c) == 1, "missing positive hit")
+	s.row["cache_key"] = key
+	var rows []fields
+	test := func(name string, edit func(*front.Manifest)) {
+		v := m
+		v.Imports = slices.Clone(m.Imports)
+		edit(&v)
+		changed := v.CacheKey(p.OutputSHA)
+		_, hit, err := c.Bind(p, v)
+		require(!hit && err != nil && len(c) == 1 && key != changed && s.callbacks == 0, "%s: hit %v err %v", name, hit, err)
+		rows = append(rows, fields{"case": name, "error": err.Error(), "key": changed, "hit": hit, "callbacks": s.callbacks})
+		s.row["rejections"] = rows
+	}
+	test("version", func(v *front.Manifest) { v.Version += "-next" })
+	if len(m.Imports) > 0 {
+		test("missing", func(v *front.Manifest) { v.Imports = v.Imports[1:] })
+		test("namespace", func(v *front.Manifest) { v.Imports[0].Module += "_wrong" })
+		test("name", func(v *front.Manifest) { v.Imports[0].Name += "_wrong" })
+		test("parameters", func(v *front.Manifest) { v.Imports[0].In++ })
+		test("results", func(v *front.Manifest) { v.Imports[0].Out++ })
+		test("operation", func(v *front.Manifest) { v.Imports[0].Operation = "wrong" })
+		paired := false
+		for i, b := range m.Imports {
+			for j, d := range m.Imports[:i] {
+				if b.Module == front.Private && d.Module == front.Private && b.In == d.In && b.Out == d.Out {
+					test("same_signature", func(v *front.Manifest) {
+						// Keep the two names and the wire signatures intact.
+						v.Imports[i], v.Imports[j] = d, b
+						v.Imports[i].Name = b.Name
+						v.Imports[j].Name = d.Name
+					})
+					paired = true
+					break
+				}
+			}
+			if paired {
+				break
+			}
+		}
+	}
+	items, hit, err := c.Bind(p, m)
+	check(err)
+	require(hit && slices.Equal(items, m.Imports), "stale binding")
+	s.row["cache_hit"] = hit
+}
+
+func init() {
+	commands["contracts"] = func(s *session, args []string) {
+		s.testBindings = true
+		s.phase = func(context.Context, api.Module, uint32) {}
+		s.load(false)
+		s.row["callbacks_before_start"] = s.callbacks
+		require(s.callbacks == 0, "early callback")
+		if len(args) > 0 {
+			g := s.instantiate("probe")
+			s.row["callbacks_after_start"] = s.callbacks
+			switch args[0] {
+			case "start":
+				require(s.callbacks > 0 && g.one("used", 0) == 0, "start did not initialize state")
+			case "phase":
+				require(g.one("probe", 1, 0) == 42 && s.callbacks > 0, "probe result")
+			default:
+				panic("unknown contract check")
+			}
+			g.clear()
+		}
+		s.row["callbacks"] = s.callbacks
+	}
+}

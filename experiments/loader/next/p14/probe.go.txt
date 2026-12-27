@@ -1,0 +1,149 @@
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"os"
+	"runtime"
+	"strings"
+	"time"
+	// ENGINE IMPORTS
+)
+
+type call func(...uint64) ([]uint64, error)
+type instance map[string]call
+type test struct {
+	Instance int
+	Name     string
+	Args     []int32
+	Want     int32
+}
+type plan struct {
+	Cases   []test
+	Worksum int64
+}
+
+func check(v bool, s string) {
+	if !v {
+		panic(s)
+	}
+}
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+func one(f call, x ...uint64) int32 {
+	v, e := f(x...)
+	must(e)
+	check(len(v) == 1, "arity")
+	return int32(v[0])
+}
+func firstLine(e error) string { return strings.Split(e.Error(), "\n")[0] }
+func stats(stage string) {
+	/*STATS*/
+}
+func main() {
+	mode, name, action := os.Args[1], os.Args[2], os.Args[3]
+	ctx := context.Background()
+	raw, e := os.ReadFile(name + ".wasm")
+	must(e)
+	fmt.Printf("mode=%s name=%s action=%s len=%d sha256=%x\n", mode, name, action, len(raw), sha256.Sum256(raw))
+	planData, e := os.ReadFile("cases.json")
+	must(e)
+	var p plan
+	must(json.Unmarshal(planData, &p))
+	names := []string{"reserve", "used", "work"}
+	if name == "trap" {
+		names = append(names, "trap_access")
+	}
+	/*ENGINE*/
+	start := time.Now()
+	mod, e := compile(raw)
+	if e != nil {
+		fmt.Printf("REJECT compile %s\n", firstLine(e))
+		return
+	}
+	compiled := time.Now()
+	m, e := instantiate(mod, 0)
+	if e != nil {
+		fmt.Printf("REJECT instantiate %s\n", firstLine(e))
+		return
+	}
+	ready := time.Now()
+	check(one(m["used"], 0) == 0, "book start")
+	first := time.Now()
+	/*NATIVE*/
+	stats("first")
+	if action == "check" {
+		second, err := instantiate(mod, 1)
+		must(err)
+		instances := [2]instance{m, second}
+		for i, t := range p.Cases {
+			args := make([]uint64, len(t.Args))
+			for j, v := range t.Args {
+				args[j] = uint64(uint32(v))
+			}
+			result := one(instances[t.Instance][t.Name], args...)
+			if result != t.Want {
+				panic(fmt.Sprintf("case %d %s %v expected %d got %d", i, t.Name, t.Args, t.Want, result))
+			}
+			if i == 12 || i%256 == 255 {
+				runtime.GC()
+			}
+		}
+		stats("checked")
+		if name == "trap" {
+			before, last := one(second["used"], 1), one(second["used"], 31)
+			check(one(second["trap_access"], 1) == before && one(second["trap_access"], 31) == last, "valid access")
+			for _, a := range []uint64{32, 0xffffffff} {
+				_, err := second["trap_access"](a)
+				check(err != nil, "array bounds accepted")
+				reason := firstLine(err)
+				/*TRAPCHECK*/
+				fmt.Printf("trap %d %s\n", int32(a), reason)
+			}
+			check(one(second["used"], 1) == before && one(second["trap_access"], 1) == before, "trap recovery")
+			check(one(second["used"], 31) == last && one(second["trap_access"], 31) == last, "trap last")
+			stats("after_traps")
+		}
+		fmt.Printf("PASS cases=%d independent_instances=true\n", len(p.Cases))
+		return
+	}
+	// Warm each operation separately and keep the timed instance pristine.
+	warm, err := instantiate(mod, 1)
+	must(err)
+	for i := 0; i < 256; i++ {
+		check(one(warm["used"], 0) == 0, "used warm")
+	}
+	stats("used")
+	for i := 0; i < 256; i++ {
+		check(one(warm["reserve"], 0, 1, 1000) == int32(i+1), "reserve warm")
+	}
+	stats("reserve")
+	for i := 0; i < 256; i++ {
+		_ = one(warm["work"], 64, uint64(i))
+	}
+	stats("work")
+	reserve, used, work := m["reserve"], m["used"], m["work"]
+	var sum, worksum int64
+	t := time.Now()
+	for i := 0; i < 8192; i++ {
+		a := uint64(i & 31)
+		sum += int64(one(reserve, a, 1, 1000)) + int64(one(used, a))
+	}
+	state := time.Since(t)
+	check(sum == 32*256*257, "state sum")
+	stats("state_timed")
+	t = time.Now()
+	for i := 0; i < 32; i++ {
+		worksum += int64(one(work, 4096, uint64(i+57)))
+	}
+	math := time.Since(t)
+	check(worksum == p.Worksum, "work sum")
+	stats("work_timed")
+	fmt.Printf("TIME %d %d %d %d %d %d\n", compiled.Sub(start).Nanoseconds(), ready.Sub(compiled).Nanoseconds(), first.Sub(ready).Nanoseconds(), first.Sub(start).Nanoseconds(), state.Nanoseconds(), math.Nanoseconds())
+	fmt.Println("PASS")
+}

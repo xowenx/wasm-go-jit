@@ -1,0 +1,7 @@
+sweep sha256_crosscheck 256 failures {'unsupported Wasm fixture': 4, 'truncated fixture': 4, 'unsupported i32.const': 4, 'trailing Wasm bytes': 4, 'bad local index': 4, 'stack underflow': 4}
+PASS pid=<pid> byte_identical=256 rejected=24 loaded=256 median_us=4849.4 p95_us=9567.2
+traced sha256_crosscheck 256 failures {'unsupported Wasm fixture': 4, 'truncated fixture': 4, 'unsupported i32.const': 4, 'trailing Wasm bytes': 4, 'bad local index': 4, 'stack underflow': 4}
+PASS pid=<pid> byte_identical=256 rejected=24 loaded=256 median_us=6416.1 p95_us=17102.0
+exec/fork count=1 (testlab)
+clone calls 6 nonthread 0
+file calls 9

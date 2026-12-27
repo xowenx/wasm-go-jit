@@ -1,0 +1,8 @@
+node v24.22.3 v8 13.6.233.17-node.63
+V8 PASS label=A bytes=121 answer=42 retained=false trap=true wrap=true isolated=true
+V8 PASS label=B bytes=125 answer=42 retained=true trap=true wrap=true isolated=true
+V8 PASS label=C bytes=125 answer=43 retained=true trap=true wrap=true isolated=true
+Node v24.22.3 V8 13.6.233.17-node.63
+PASS forcedGC A 5a4f278182cc671089a089ce0e3f142dbf900fa4169fddc7dacf575ff8dc7fd7 42 trap 3
+PASS forcedGC B b32eccc26e0e7bae55699062c18132685a96ba519125cd89d86be1f9385a7c48 42 17 3
+PASS forcedGC C 66e5e2f03e07f03ec692c8e548e5c2b8aa82122577e67d8cdffb1dcdb921d100 43 17 3

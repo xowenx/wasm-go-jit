@@ -1,0 +1,17 @@
+{
+	"Path": "modernc.org/jit/qbe",
+	"Version": "v0.7.0",
+	"Info": "/workspace/scratch/wasmgc/mod/cache/download/modernc.org/jit/qbe/@v/v0.7.0.info",
+	"GoMod": "/workspace/scratch/wasmgc/mod/cache/download/modernc.org/jit/qbe/@v/v0.7.0.mod",
+	"Zip": "/workspace/scratch/wasmgc/mod/cache/download/modernc.org/jit/qbe/@v/v0.7.0.zip",
+	"Dir": "/workspace/scratch/wasmgc/mod/modernc.org/jit/qbe@v0.7.0",
+	"Sum": "h1:Y/BF6lt9LtDUQGueu/KUEU2bn8UyXtGKU0LQFceD2VA=",
+	"GoModSum": "h1:BS1RQWF9bPXJJgEE07tjK3MuIcvVTGAl18rWgtwWl00=",
+	"Origin": {
+		"VCS": "git",
+		"URL": "https://gitlab.com/cznic/jit",
+		"Subdir": "qbe",
+		"Hash": "da6d29e9650fbd3ea67deb444059d5118811a8bc",
+		"Ref": "refs/tags/qbe/v0.7.0"
+	}
+}

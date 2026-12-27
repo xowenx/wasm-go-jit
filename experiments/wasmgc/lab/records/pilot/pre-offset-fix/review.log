@@ -1,0 +1,34 @@
+block_ok : OK  /  OK 0061736d01000000010401600000030201000a0701050002400b0b
+block32 : OK  /  OK 0061736d010000000105016000017f030201000a09010700027f41000b0b
+block64 : OK  /  OK 0061736d010000000105016000017e030201000a09010700027e42000b0b
+block_pad : OK  /  OK 0061736d01000000010401600000030201000a0801060002c07f0b0b
+block_pad32 : WebAssembly.Module(): Compiling function #0 failed: invalid value type 0xff @+25  /  OK 0061736d010000000105016000017f030201000a0a01080002ff7f41000b0b
+block_pad64 : WebAssembly.Module(): Compiling function #0 failed: invalid value type 0xfe @+25  /  OK 0061736d010000000105016000017e030201000a0a01080002fe7f42000b0b
+block_idx : OK  /  OK 0061736d01000000010401600000030201000a080106000280000b0b
+ref_none : OK  /  OK 0061736d01000000010401600000030201000a07010500d0711a0b
+ref_pad : OK  /  OK 0061736d01000000010401600000030201000a08010600d0f17f1a0b
+eq_struct : OK  /  {"Category":"invalid","Offset":37,"Detail":"expected ref null 1, got ref 0"} 0061736d01000000010d035f017f005f017f006000017f030201020a0d010b004103fb0000fb0201000b
+eq_arr : OK  /  {"Category":"invalid","Offset":39,"Detail":"expected ref null 1, got ref 0"} 0061736d01000000010b035e7f015e7f016000017f030201020a10010e0041034101fb06004100fb0b010b
+neq_struct : WebAssembly.Module(): Compiling function #0 failed: struct.get[0] expected type (ref null 1), found struct.new of type (ref 0) @+34  /  {"Category":"invalid","Offset":37,"Detail":"expected ref null 1, got ref 0"} 0061736d01000000010d035f017f005f017f016000017f030201020a0d010b004103fb0000fb0201000b
+eq_self_rec : OK  /  {"Category":"invalid","Offset":40,"Detail":"expected ref null 1, got ref 0"} 0061736d010000000110035f016300004e015f01630100600000030201020a0e010c00d000fb0000fb0201001a0b
+eq_glob : OK  /  {"Category":"invalid","Offset":22,"Detail":"global initializer ref null 0, expected ref null 1"} 0061736d010000000105025f005f00060701630100d0000b
+eq_short : OK  /  {"Category":"invalid","Offset":31,"Detail":"expected ref null 1, got ref null 0"} 0061736d01000000010a035f005f006000016301030201020a06010400d0000b
+neq_short : WebAssembly.Module(): Compiling function #0 failed: type error in fallthru[0] (expected (ref null 1), got (ref null 0)) @+33  /  {"Category":"invalid","Offset":33,"Detail":"expected ref null 1, got ref null 0"} 0061736d01000000010c035f005f017f006000016301030201020a06010400d0000b
+mem : OK  /  OK 0061736d010000000105016000017f0302010005030100010a0901070041002802000b
+memidx_badalign : WebAssembly.Module(): Compiling function #0 failed: invalid alignment; expected maximum alignment is 2, actual alignment is 3 @+32  /  {"Category":"invalid","Offset":31,"Detail":"overaligned memory access"} 0061736d010000000105016000017f0302010005030100010a0a0108004100284300000b
+memidx_badidx : WebAssembly.Module(): Compiling function #0 failed: memory index 1 exceeds number of declared memories (1) @+32  /  {"Category":"invalid","Offset":31,"Detail":"overaligned memory access"} 0061736d010000000105016000017f0302010005030100010a0a0108004100284201000b
+memidx_badflag : WebAssembly.Module(): Compiling function #0 failed: invalid alignment; expected maximum alignment is 2, actual alignment is 130 @+32  /  {"Category":"invalid","Offset":31,"Detail":"overaligned memory access"} 0061736d010000000105016000017f0302010005030100010a0a0108004100288201000b
+memidx : OK  /  {"Category":"invalid","Offset":31,"Detail":"overaligned memory access"} 0061736d010000000105016000017f0302010005030100010a0a0108004100284200000b
+no_ref : OK  /  OK 0061736d01000000010401600000030201000a0801060000d4451a0b
+no_ref_select : OK  /  OK 0061736d01000000010401600000030201000a08010600001bd11a0b
+no_ref_eq : OK  /  OK 0061736d01000000010401600000030201000a0801060000d4d11a0b
+no_ref_bottom : OK  /  OK 0061736d01000000010401600000030201000a0701050000d41a0b
+data_missing : WebAssembly.Module(): data segments count 0 mismatch (1 expected) @+11  /  {"Category":"unsupported","Offset":8,"Detail":"nonzero data count"} 0061736d010000000c0101
+import_kind_bad : WebAssembly.Module(): unknown import kind 0x7f @+11  /  {"Category":"unsupported","Offset":13,"Detail":"non-function import"} 0061736d0100000002050100007f00
+val_bad : WebAssembly.Module(): invalid value type 0x78 @+13  /  {"Category":"unsupported","Offset":13,"Detail":"storage/value type 0x78"} 0061736d0100000001050160017800
+count_missing : WebAssembly.Module(): reached end while decoding flag @+11  /  {"Category":"unsupported","Offset":8,"Detail":"nonempty section 11"} 0061736d010000000b0101
+else_bad : WebAssembly.Module(): Compiling function #0 failed: else does not match an if @+24  /  {"Category":"invalid","Offset":24,"Detail":"empty operand stack, expected i32"} 0061736d010000000105016000017f030201000a05010300050b
+opcode_unknown : WebAssembly.Module(): Compiling function #0 failed: Invalid opcode 0x1d @+23  /  {"Category":"unsupported","Offset":23,"Detail":"opcode 0x1d"} 0061736d01000000010401600000030201000a050103001d0b
+heap_unsupported : OK  /  {"Category":"unsupported","Offset":23,"Detail":"abstract heap type -18"} 0061736d01000000010401600000030201000a07010500d06e1a0b
+garbage : WebAssembly.Module(): Compiling function #0 failed: block type index 11 is not a signature definition @+24  /  {"Category":"unsupported","Offset":23,"Detail":"opcode 0x1f"} 0061736d01000000010401600000030201000a050103001f0b
+bad_type : WebAssembly.Module(): Compiling function #0 failed: Unknown heap type -1 @+24  /  {"Category":"unsupported","Offset":23,"Detail":"abstract heap type -1"} 0061736d01000000010401600000030201000a07010500d07f1a0b

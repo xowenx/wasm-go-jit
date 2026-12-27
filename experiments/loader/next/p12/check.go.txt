@@ -1,0 +1,184 @@
+package main
+
+import (
+	"bytes"
+	"cmd/compile/internal/ssagen"
+	. "cmd/labloader/common"
+	"cmd/labloader/link"
+	loader "cmd/labloader/obj"
+	"crypto/sha256"
+	"encoding/binary"
+	"fmt"
+	"io"
+	"os"
+	"runtime"
+	"time"
+)
+
+var labDirect bool
+
+type sample12 struct {
+	compile, emit, parse, register, instance     int64
+	compBytes, compAllocs, loadBytes, loadAllocs uint64
+}
+
+func input12(i int) ([]byte, string, int32) {
+	b := bytes.Clone([][]byte{aBytes, bBytes}[i%2])
+	p := bytes.Index(b, []byte{0x41, 0x19, 0x6a})
+	Check(p >= 0, "missing constant")
+	b[p+1] = byte(i / 2)
+	return b, fmt.Sprintf("example.org/wasmjitlab/s%x", sha256.Sum256(b)), int32(int8(byte(i/2)<<1) >> 1)
+}
+func failures12(raw []byte, pkg string, variant int) {
+	for k := 0; k < 6; k++ {
+		bad := bytes.Clone(raw)
+		i := bytes.Index([][]byte{aBytes, bBytes}[variant%2], []byte{0x41, 0x19, 0x6a})
+		j := bytes.Index(bad, []byte{0x20, 0, 0xfb, 0})
+		Check(i >= 0 && j >= 0 && bad[i] == 0x41 && bad[i+1] == byte(variant/2) && bad[i+2] == 0x6a, "fixture")
+		switch k {
+		case 0:
+			bad[1] = 0xff
+		case 1:
+			bad = bad[:len(bad)-1]
+		case 2:
+			bad[i+1] = 0x80
+		case 3:
+			bad = append(bad, 1)
+		case 4:
+			bad[j+1] = 0x7f
+		case 5:
+			bad[j] = 0x6a
+		}
+		before := link.LabCount()
+		a, x, _, err := packet(pkg, bad, true, labDirect)
+		Check(err != nil && a == nil && x == nil && link.LabCount() == before, "failure published output")
+		checkClean()
+		fmt.Printf("reject %d %v\n", k, err)
+	}
+}
+
+func runP12(action string) {
+	verify, alloc := action == "verify12", action == "allocation12"
+	n := 32
+	if verify {
+		n = 256
+	}
+	Must(Init())
+	if !verify {
+		for i := 232; i < 240; i++ {
+			raw, pkg, _ := input12(i)
+			_, _, _, err := packet(pkg, raw, false, labDirect)
+			Must(err)
+			checkClean()
+		}
+	}
+	stats := make([]sample12, n)
+	var sums [5]int
+	var before, mid, after, start, end runtime.MemStats
+	runtime.GC()
+	hits := ssagen.LabHits
+	runtime.ReadMemStats(&start)
+	old := make([]func(int32) int32, n)
+	for i := 0; i < n; i++ {
+		var ref []byte
+		raw, pkg, add := input12(i)
+		if verify {
+			if i%64 == 8 {
+				failures12(raw, pkg, i)
+			}
+			var size uint32
+			Must(binary.Read(os.Stdin, binary.LittleEndian, &size))
+			Check(size > 0 && size < 2<<20, "oracle length")
+			ref = make([]byte, size)
+			_, err := io.ReadFull(os.Stdin, ref)
+			Must(err)
+		}
+		if alloc {
+			runtime.ReadMemStats(&before)
+		}
+		t := time.Now()
+		a, x, emit, err := packet(pkg, raw, false, labDirect)
+		compiled := time.Now()
+		Must(err)
+		if alloc {
+			runtime.ReadMemStats(&mid)
+		}
+		Check((x != nil) == labDirect && (a == nil) == labDirect, "format")
+		if verify {
+			checkClean()
+			if labDirect {
+				counts, e := loader.LabCompare(pkg, ref, x)
+				if e != nil {
+					panic(fmt.Sprintf("variant=%d: %v", i, e))
+				}
+				for j, k := range counts {
+					Check(k > 0, "empty comparison")
+					sums[j] += k
+				}
+			} else {
+				Check(bytes.Equal(a, ref), "archive not byte-identical")
+			}
+		}
+		entry := pkg + ".NewGuest"
+		m, _, e := LoadPacket(a, x, pkg, entry, nil)
+		loaded := time.Now()
+		Must(e)
+		fn, read := Func[factory](m, entry)(noOp)
+		ready := time.Now()
+		if alloc {
+			runtime.ReadMemStats(&after)
+		}
+		Check(fn(17) == 17+add, "result")
+		old[i] = fn
+		if verify {
+			if i%2 == 1 {
+				Check(read() == 17, "retained state")
+			} else {
+				Check(nullTrap(read), "null trap")
+			}
+			if i%64 == 63 {
+				runtime.GC()
+				for j, prior := range old[:i+1] {
+					// The first variant adds 0. Signed one-byte LEBs 64..127 stand for -64..-1.
+					addend := int32(j / 2)
+					if addend >= 64 {
+						addend -= 128
+					}
+					Check(prior(-73) == -73+addend, "old variant changed")
+				}
+			}
+		}
+		stats[i] = sample12{compiled.Sub(t).Nanoseconds(), emit, LabParseNS,
+			loaded.Sub(compiled).Nanoseconds() - LabParseNS, ready.Sub(loaded).Nanoseconds(),
+			mid.TotalAlloc - before.TotalAlloc, mid.Mallocs - before.Mallocs,
+			after.TotalAlloc - mid.TotalAlloc, after.Mallocs - mid.Mallocs}
+	}
+	runtime.ReadMemStats(&end)
+	checkClean()
+	if verify {
+		_, err := io.ReadFull(os.Stdin, make([]byte, 1))
+		Check(err == io.EOF, "extra reference")
+		fmt.Printf("verify archives=%d images=%d symbols=%d relocations=%d functions=%d pcdata_slots=%d funcdata_slots=%d rejected=24\n",
+			map[bool]int{false: n}[labDirect], map[bool]int{true: n}[labDirect], sums[0], sums[1], sums[2], sums[3], sums[4])
+	} else {
+		for i, v := range stats {
+			fmt.Printf("row %d %d %d %d %d %d %d %d %d %d\n", i, v.compile, v.emit, v.parse, v.register, v.instance, v.compBytes, v.compAllocs, v.loadBytes, v.loadAllocs)
+		}
+	}
+	Check(link.LabCount() == n, "missing module")
+	for j, prior := range old {
+		addend := int32(j / 2)
+		if addend >= 64 {
+			addend -= 128
+		}
+		Check(prior(91) == 91+addend, "old variant mismatch")
+	}
+	reused := ssagen.LabHits - hits
+	if ssagen.LabReuse {
+		Check(reused > 0, "no reuse")
+	} else {
+		Check(reused == 0, "unexpected reuse")
+	}
+	fmt.Printf("PASS mode=%s direct=%v reuse=%v reused=%d activated=%d bytes=%d allocs=%d gc_count=%d pause_ns=%d heap_end=%d\n",
+		action, labDirect, ssagen.LabReuse, reused, n, end.TotalAlloc-start.TotalAlloc, end.Mallocs-start.Mallocs, end.NumGC-start.NumGC, end.PauseTotalNs-start.PauseTotalNs, end.HeapAlloc)
+}

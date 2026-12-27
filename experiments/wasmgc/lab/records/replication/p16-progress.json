@@ -1,0 +1,19 @@
+{
+  "end": "2026-12-27T11:16:37+00:00",
+  "mode": "p16",
+  "scope": "Driver completion only. FAIL and REJECT trials remain in the per-suite tables.",
+  "start": "2026-12-27T11:15:27+00:00",
+  "steps": {
+    "audit-smoke": "completed",
+    "build-w": "completed",
+    "check-residency": "completed",
+    "i-default": "completed",
+    "i-stress": "completed",
+    "inputs": "completed",
+    "residency": "completed",
+    "schedule": "completed",
+    "schedule-table": "completed",
+    "smoke": "completed",
+    "unit": "completed"
+  }
+}

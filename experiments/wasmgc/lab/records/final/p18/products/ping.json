@@ -1,0 +1,121 @@
+{
+  "InputSHA": "00faf44d858836dc84c75f200a93563f3c8cd87b62b5505fb407656df512b8dd",
+  "OutputSHA": "00faf44d858836dc84c75f200a93563f3c8cd87b62b5505fb407656df512b8dd",
+  "ManifestSHA": "a750dbe5c063bd1dd3034e61e2be7e50fcb5fa7f70d5fc26bcc325ce6f637cb0",
+  "Manifest": {
+    "Canonical": [
+      0,
+      1
+    ],
+    "Version": "wasmgc-lab/1",
+    "Imports": [
+      {
+        "Module": "env",
+        "Name": "phase",
+        "Operation": "phase",
+        "Type": -1,
+        "Field": -1,
+        "In": 1,
+        "Out": 0
+      }
+    ],
+    "Types": [
+      {
+        "Kind": 96,
+        "Fields": null
+      },
+      {
+        "Kind": 96,
+        "Fields": null
+      }
+    ],
+    "Globals": null
+  },
+  "Types": [
+    0,
+    1
+  ],
+  "Functions": [
+    0,
+    1
+  ],
+  "Positions": [
+    {
+      "Source": 54,
+      "End": 56,
+      "StartPC": 54,
+      "EndPC": 56,
+      "Function": 1
+    },
+    {
+      "Source": 56,
+      "End": 58,
+      "StartPC": 56,
+      "EndPC": 58,
+      "Function": 1
+    },
+    {
+      "Source": 58,
+      "End": 60,
+      "StartPC": 58,
+      "EndPC": 60,
+      "Function": 1
+    },
+    {
+      "Source": 60,
+      "End": 62,
+      "StartPC": 60,
+      "EndPC": 62,
+      "Function": 1
+    },
+    {
+      "Source": 62,
+      "End": 64,
+      "StartPC": 62,
+      "EndPC": 64,
+      "Function": 1
+    },
+    {
+      "Source": 64,
+      "End": 65,
+      "StartPC": 64,
+      "EndPC": 65,
+      "Function": 1
+    },
+    {
+      "Source": 65,
+      "End": 67,
+      "StartPC": 65,
+      "EndPC": 67,
+      "Function": 1
+    },
+    {
+      "Source": 67,
+      "End": 69,
+      "StartPC": 67,
+      "EndPC": 69,
+      "Function": 1
+    },
+    {
+      "Source": 69,
+      "End": 70,
+      "StartPC": 69,
+      "EndPC": 70,
+      "Function": 1
+    },
+    {
+      "Source": 70,
+      "End": 72,
+      "StartPC": 70,
+      "EndPC": 72,
+      "Function": 1
+    },
+    {
+      "Source": 72,
+      "End": 73,
+      "StartPC": 72,
+      "EndPC": 73,
+      "Function": 1
+    }
+  ]
+}

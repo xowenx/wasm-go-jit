@@ -1,0 +1,22 @@
+[
+  {
+    "file": "github.com/tetratelabs/wazero/internal/engine/interpreter/interpreter.go",
+    "before": "e7f9ea310905ecb670859732817dbb044872262a9ca372b4a38f4eb10795f8d4",
+    "after": "1664f4d4875f1e3eaea7fe99f18880370710ef848c6679272c4fd71a2cd596e1"
+  },
+  {
+    "file": "github.com/tetratelabs/wazero/internal/engine/wazevo/engine.go",
+    "before": "cd4e8e6905227826cee8c34848ee79329174009f036c901cc02837760aaa14a3",
+    "after": "946535b3f7708eccf6b35f389a9e91eca451f3044a0e9f318125fd024dbd6421"
+  },
+  {
+    "file": "github.com/tetratelabs/wazero/internal/engine/wazevo/engine_cache.go",
+    "before": "1343db8fa2553954f0b2e0cdcb51032e94b4adb4c7fa22eac6d818edc8595ac8",
+    "after": "03495e2fa49e71f6da2614f047616f309229e099429f0dc322b47d66d4a00b9a"
+  },
+  {
+    "file": "github.com/tetratelabs/wazero/internal/platform/platform.go",
+    "before": "f4a581dc876ddb8ab856191207edf32615103725d8ad4893899969cf87f03dfe",
+    "after": "bb4da705f4749795f4201dca71fe6e95bc1bd7574525c9e2e154753b1d4453ab"
+  }
+]

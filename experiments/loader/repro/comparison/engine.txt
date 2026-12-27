@@ -1,0 +1,159 @@
+// Shared between the two independently built hosts. Only the compiler/linker
+// implementation changes. Statements marked FIXTURE are copied from the repo.
+type code struct{ newGuest factory }
+type live struct{ eval func(int32) int32 }
+type engine struct {
+	tmp, linker string
+	compile     func([]string, string)
+	cache       map[[32]byte]*code
+	active      atomic.Pointer[live]
+	noinline    bool
+	started     time.Time
+	initNs      int64
+	mapped      int
+	pcln        int
+	slots       int
+	/*QUOTA*/
+}
+type phase struct {
+	label                          string
+	start, compiled, linked, ready time.Time
+	first                          time.Duration
+	archive                        int
+}
+
+func (e *engine) load(label string, raw []byte) *code {
+	r := phase{label: label, start: time.Now()}
+	c, hit := e.acquire(label, raw, &r)
+	fmt.Printf("load label=%s hit=%v\n", label, hit)
+	return c
+}
+func (e *engine) acquire(label string, raw []byte, r *phase) (*code, bool) {
+	h := sha256.Sum256(raw)
+	expected, ok := digests[label]
+	check(ok && h == expected, "unsupported input")
+	if c, ok := e.cache[h]; ok {
+		return c, true
+	}
+	pkg := fmt.Sprintf("example.org/wasmjitlab/m%x", h)
+	c := e.build(raw, pkg, r)
+	e.cache[h] = c
+	return c, false
+}
+
+var digests = func() map[string][32]byte {
+	m := make(map[string][32]byte)
+	for k, v := range allowed {
+		b, err := hex.DecodeString(v)
+		must(err)
+		check(len(b) == 32, "bad fixture hash")
+		m[k] = [32]byte(b)
+	}
+	return m
+}()
+
+func fixture(label string) []byte {
+	switch label {
+	case "A":
+		return aBytes
+	case "B":
+		return bBytes
+	case "C":
+		return cBytes
+	}
+	panic("unknown fixture")
+}
+func newEngine(noinline bool) *engine {
+	t := time.Now()
+	e := &engine{cache: make(map[[32]byte]*code), noinline: noinline, started: t}
+	e.initPlatform()
+	e.initNs = time.Since(t).Nanoseconds()
+	return e
+}
+func checkP7(noinline bool) {
+	e := newEngine(noinline)
+	pid := os.Getpid()
+	fmt.Printf("ready pid=%d go=%s inline=%v setup_ns=%d\n", pid, runtime.Version(), !noinline, e.initNs)
+	get := func(label string) *code {
+		raw := fixture(label)
+		fmt.Printf("fixture=%s bytes=%d sha256=%x\n", label, len(raw), sha256.Sum256(raw))
+		return e.load(label, raw)
+	}
+	// FIXTURE: original checks, including pause, swap, wrapping and allocations.
+	/*MAIN-CHECK*/
+}
+
+// The same process measures first load, two further misses, and separate hits.
+func benchP7(order string) {
+	e := newEngine(false)
+	var phases [3]phase
+	var calls [3]func(int32) int32
+	var later [3]int64
+	var hits [3][101]int64
+	for i, ch := range order {
+		label := string(ch)
+		raw := fixture(label)
+		want := int32(42)
+		if label == "C" {
+			want = 43
+		}
+		r := &phases[i]
+		r.label = label
+		r.start = time.Now()
+		c, hit := e.acquire(label, raw, r)
+		check(!hit, "unexpected hit")
+		f, _ := c.newGuest(noOp)
+		e.publish(f)
+		r.ready = time.Now()
+		answer := e.call(17)
+		r.first = time.Since(r.ready)
+		check(answer == want, "bad first value")
+		if i == 0 {
+			fmt.Printf("FIRST %s %d\n", label, answer)
+		}
+		calls[i] = f
+	}
+	check(e.slots == 3 && len(e.cache) == 3, "unexpected module count")
+	for i, r := range phases {
+		f := calls[i]
+		want := int32(42)
+		if r.label == "C" {
+			want = 43
+		}
+		// Direct repeated invocation through the same published function value.
+		e.publish(f)
+		t := time.Now()
+		var sum int64
+		for n := 0; n < 10000; n++ {
+			sum += int64(e.call(17))
+		}
+		later[i] = time.Since(t).Nanoseconds()
+		check(sum == 10000*int64(want), "bad repeated value")
+		raw := fixture(r.label)
+		for j := range hits[i] {
+			h := time.Now()
+			c, ok := e.acquire(r.label, raw, &phase{})
+			f, _ := c.newGuest(noOp)
+			e.publish(f)
+			hits[i][j] = time.Since(h).Nanoseconds()
+			check(ok && e.call(17) == want, "bad cache hit")
+		}
+	}
+	fmt.Printf("INIT %d\n", e.initNs)
+	for i, r := range phases {
+		fmt.Printf("MISS %s %d %d %d %d %d %d %d\n", r.label, r.compiled.Sub(r.start).Nanoseconds(), r.linked.Sub(r.compiled).Nanoseconds(), r.ready.Sub(r.linked).Nanoseconds(), r.ready.Sub(r.start).Nanoseconds(), r.first.Nanoseconds(), later[i], r.archive)
+		fmt.Print("HIT ", r.label)
+		for _, n := range hits[i] {
+			fmt.Print(" ", n)
+		}
+		fmt.Println()
+	}
+	e.active.Store(nil)
+	debug.FreeOSMemory()
+	var m runtime.MemStats
+	runtime.ReadMemStats(&m)
+	cur, peak := rss()
+	fmt.Printf("MEM %d %d %d %d %d\n", cur, peak, m.HeapAlloc, e.mappingBytes(), e.pcln)
+	runtime.KeepAlive(e)
+	fmt.Println("PASS")
+}

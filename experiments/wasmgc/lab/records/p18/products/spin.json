@@ -1,0 +1,252 @@
+{
+  "InputSHA": "0a237268c355da7770abff37f2cad038b3d99fecd78fc616a2e5d8b904301c6c",
+  "OutputSHA": "f997444c14530493681abfc377df558223231df99c7fce253a2ba7322c834903",
+  "ManifestSHA": "669bb09da0b6728c5117fb98d4c8674546044098809bd2bdd51795641a2ff841",
+  "Manifest": {
+    "Canonical": [
+      0,
+      1,
+      2
+    ],
+    "Version": "wasmgc-lab/1",
+    "Imports": [
+      {
+        "Module": "env",
+        "Name": "phase",
+        "Operation": "phase",
+        "Type": -1,
+        "Field": -1,
+        "In": 1,
+        "Out": 0
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "new_0",
+        "Operation": "new",
+        "Type": 0,
+        "Field": -1,
+        "In": 2,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "drop",
+        "Operation": "drop",
+        "Type": -1,
+        "Field": -1,
+        "In": 2,
+        "Out": 0
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "copy",
+        "Operation": "copy",
+        "Type": -1,
+        "Field": -1,
+        "In": 2,
+        "Out": 1
+      },
+      {
+        "Module": "__gc_lab",
+        "Name": "get_0_0",
+        "Operation": "get",
+        "Type": 0,
+        "Field": 0,
+        "In": 2,
+        "Out": 1
+      }
+    ],
+    "Types": [
+      {
+        "Kind": 95,
+        "Fields": [
+          {
+            "T": "i32",
+            "Mutable": false
+          }
+        ]
+      },
+      {
+        "Kind": 96,
+        "Fields": null
+      },
+      {
+        "Kind": 96,
+        "Fields": null
+      }
+    ],
+    "Globals": null
+  },
+  "Types": [
+    -1,
+    0,
+    1
+  ],
+  "Functions": [
+    0,
+    5
+  ],
+  "Positions": [
+    {
+      "Source": 63,
+      "End": 65,
+      "StartPC": 137,
+      "EndPC": 139,
+      "Function": 1
+    },
+    {
+      "Source": 65,
+      "End": 68,
+      "StartPC": 139,
+      "EndPC": 144,
+      "Function": 1
+    },
+    {
+      "Source": 68,
+      "End": 70,
+      "StartPC": 144,
+      "EndPC": 153,
+      "Function": 1
+    },
+    {
+      "Source": 70,
+      "End": 72,
+      "StartPC": 153,
+      "EndPC": 155,
+      "Function": 1
+    },
+    {
+      "Source": 72,
+      "End": 74,
+      "StartPC": 155,
+      "EndPC": 157,
+      "Function": 1
+    },
+    {
+      "Source": 74,
+      "End": 76,
+      "StartPC": 157,
+      "EndPC": 164,
+      "Function": 1
+    },
+    {
+      "Source": 76,
+      "End": 80,
+      "StartPC": 164,
+      "EndPC": 169,
+      "Function": 1
+    },
+    {
+      "Source": 80,
+      "End": 82,
+      "StartPC": 169,
+      "EndPC": 171,
+      "Function": 1
+    },
+    {
+      "Source": 82,
+      "End": 84,
+      "StartPC": 171,
+      "EndPC": 173,
+      "Function": 1
+    },
+    {
+      "Source": 84,
+      "End": 86,
+      "StartPC": 173,
+      "EndPC": 182,
+      "Function": 1
+    },
+    {
+      "Source": 86,
+      "End": 88,
+      "StartPC": 182,
+      "EndPC": 184,
+      "Function": 1
+    },
+    {
+      "Source": 88,
+      "End": 90,
+      "StartPC": 184,
+      "EndPC": 186,
+      "Function": 1
+    },
+    {
+      "Source": 90,
+      "End": 92,
+      "StartPC": 186,
+      "EndPC": 188,
+      "Function": 1
+    },
+    {
+      "Source": 92,
+      "End": 94,
+      "StartPC": 188,
+      "EndPC": 190,
+      "Function": 1
+    },
+    {
+      "Source": 94,
+      "End": 96,
+      "StartPC": 190,
+      "EndPC": 192,
+      "Function": 1
+    },
+    {
+      "Source": 96,
+      "End": 97,
+      "StartPC": 192,
+      "EndPC": 193,
+      "Function": 1
+    },
+    {
+      "Source": 97,
+      "End": 99,
+      "StartPC": 193,
+      "EndPC": 195,
+      "Function": 1
+    },
+    {
+      "Source": 99,
+      "End": 101,
+      "StartPC": 195,
+      "EndPC": 197,
+      "Function": 1
+    },
+    {
+      "Source": 101,
+      "End": 102,
+      "StartPC": 197,
+      "EndPC": 198,
+      "Function": 1
+    },
+    {
+      "Source": 102,
+      "End": 104,
+      "StartPC": 198,
+      "EndPC": 200,
+      "Function": 1
+    },
+    {
+      "Source": 104,
+      "End": 106,
+      "StartPC": 200,
+      "EndPC": 202,
+      "Function": 1
+    },
+    {
+      "Source": 106,
+      "End": 108,
+      "StartPC": 202,
+      "EndPC": 204,
+      "Function": 1
+    },
+    {
+      "Source": 108,
+      "End": 109,
+      "StartPC": 204,
+      "EndPC": 212,
+      "Function": 1
+    }
+  ]
+}

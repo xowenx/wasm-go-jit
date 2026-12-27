@@ -1,0 +1,5 @@
+load label=B hit=false
+input=original.wasm hash=62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a admission="unsupported input" compiler="Wasm IR: unsupported Wasm fixture" first_fixture_diff=9 expected=0x17 observed=0x22 type_count=7 first_type=0x5e old=42
+input=trap.wasm hash=698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a admission="unsupported input" compiler="Wasm IR: unsupported Wasm fixture" first_fixture_diff=9 expected=0x17 observed=0x22 type_count=7 first_type=0x5e old=42
+load label=C hit=false
+PASS rejected=2 old=42 new=43

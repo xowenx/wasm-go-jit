@@ -1,0 +1,8 @@
+{"Time":"2026-12-27T22:49:43.004582676+08:00","Action":"start","Package":"github.com/go-quickjs/go-quickjs/internal/jit"}
+{"Time":"2026-12-27T22:49:43.008345374+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/internal/jit","Test":"TestWriteBarrierFlag"}
+{"Time":"2026-12-27T22:49:43.008401615+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/internal/jit","Test":"TestWriteBarrierFlag","Output":"=== RUN   TestWriteBarrierFlag\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:49:43.207718914+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/internal/jit","Test":"TestWriteBarrierFlag","Output":"--- PASS: TestWriteBarrierFlag (0.20s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:49:43.20783455+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/internal/jit","Test":"TestWriteBarrierFlag","Elapsed":0.2}
+{"Time":"2026-12-27T22:49:43.207857997+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/internal/jit","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:49:43.208533863+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/internal/jit","Output":"ok  \tgithub.com/go-quickjs/go-quickjs/internal/jit\t0.204s\n"}
+{"Time":"2026-12-27T22:49:43.208589031+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/internal/jit","Elapsed":0.204}

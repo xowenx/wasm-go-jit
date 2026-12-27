@@ -1,0 +1,300 @@
+example.org/wasmjitlab/s393f2e9380cd6b6a148c3bbed87c9280bbe8a08c6a66bae557e4186ef234352d.NewGuest pc=0x412341c0 code=[0x41234000,0x412342c0) codeMap=4096 dataMap=4096 pclntab=1772 mapping=41234000-41235000 r-xp 00000000 00:00 0
+archive idx=1 k=0 layout=0 sha=22fe1eecdfb9e3303b30ff3b613ac58648b874645405ad5db1df8af75a34317a bytes=22708 ns=15325815
+example.org/wasmjitlab/sea7d68bcc28a30d9b3c754b8faa8fffd76d2353b9e70d4668941926eb0c0e128.NewGuest pc=0x41044240 code=[0x41044000,0x41044340) codeMap=4096 dataMap=4096 pclntab=1812 mapping=41044000-41045000 r-xp 00000000 00:00 0
+archive idx=2 k=0 layout=1 sha=6776e72ee04523ab064286ecc34777dadb75a8416d01f58c7dc200ade05107ed bytes=23368 ns=6580633
+archive idx=3 k=1 layout=0 sha=5b969a672e819ab2e5a162b549e5ae4a95820b812c113237e0c9933bde6fd91f bytes=22716 ns=11489062
+archive idx=4 k=1 layout=1 sha=a3d7cb634dc067090fbc3663b7b68cac175733db618fa4465c16af71ff9d9281 bytes=23370 ns=10621939
+archive idx=5 k=2 layout=0 sha=ad0033772886d60c566869b5632fbe0fd67ffc50bd2b6d79079e7cbbd4772bb4 bytes=22716 ns=6326133
+archive idx=6 k=2 layout=1 sha=41566b49f6527c88175c11e767baf92ffe9b704aee1b5510becf531addec6d0c bytes=23370 ns=8584645
+archive idx=7 k=3 layout=0 sha=33b96de9a9d9d60a624ae9904edaf539a239f5d40bca9945dba619a0d6a0f5d5 bytes=22716 ns=4527537
+archive idx=8 k=3 layout=1 sha=ac9cf07fc779825d0e838f3880c894c281baa38ae6cce746fd7bf7c8cbb5fa28 bytes=23370 ns=5443432
+reject before=8 err=Wasm IR: unsupported Wasm fixture
+archive idx=9 k=4 layout=0 sha=958250ebb0e5ab1c95df09daba9ee92df3b7e9019bc0a36411332a5e75d7d0d7 bytes=22716 ns=5685009
+archive idx=10 k=4 layout=1 sha=f37857cdeb89a90f44426a7be6ff68de41956dfea1c5d08234e23cd8bd0f8516 bytes=23370 ns=7377843
+archive idx=11 k=5 layout=0 sha=a482d246d0ac4b81de115a42fda3f94fe8765ce31d5b69a5c7c0145193848460 bytes=22716 ns=4687850
+archive idx=12 k=5 layout=1 sha=704ccd019c640c736a40aa7e2376dff23cec85f35a7623d20be535fbc5a3931a bytes=23370 ns=4325102
+archive idx=13 k=6 layout=0 sha=e4a8aa31cb479f2b9a0f747e67654bdabc6b3a13200a463b320a4c0c439a3c0e bytes=22716 ns=8363032
+archive idx=14 k=6 layout=1 sha=f7092e039ce4275f8c063a2c5d6d479aff6afb910c5f204c6d9b2d617727af79 bytes=23370 ns=4062712
+archive idx=15 k=7 layout=0 sha=c5a11105a98e3c05dd1aabf3493f3a23f21820c597b73e6e6737818c7242ab07 bytes=22716 ns=4143712
+archive idx=16 k=7 layout=1 sha=2b26ea76d4b71e273bcc8a4115a1a8b5c4a3fdc4b36a9c92b0aab1fa4502e3f9 bytes=23370 ns=9510495
+archive idx=17 k=8 layout=0 sha=4e5611c949a900401fe42d1815cf3d927b5d7ec58703c62f7ae0122395f9e728 bytes=22716 ns=4499695
+archive idx=18 k=8 layout=1 sha=3d6f52c803737b77d8f42bf7b98db03951906060d328e977b7385209f40b1f70 bytes=23370 ns=6031279
+reject before=18 err=Wasm IR: truncated fixture
+archive idx=19 k=9 layout=0 sha=8edf7e3fd9fbb6caae8f3c296b369bc44a34eee166475b85955f8001501bc1fc bytes=22716 ns=10235816
+archive idx=20 k=9 layout=1 sha=d69033a0945d49906ccd7fd721410f0129a962f34da1956b2cd16b2bfdd6bf43 bytes=23370 ns=4291751
+archive idx=21 k=10 layout=0 sha=a7594b4ab2541596d68736ec293d9667f008f92101e4a139838f806a47e60d92 bytes=22716 ns=4583070
+archive idx=22 k=10 layout=1 sha=bcbcb9fa336fb08796ba1e0365fd0ecbf8c13f10f62c91e3349242d77eefe265 bytes=23370 ns=5329087
+archive idx=23 k=11 layout=0 sha=fe4d39b67775b4ef02e622d6f362d04e5ddc383ee47527f76e4be8bad1fc78fe bytes=22716 ns=7698178
+archive idx=24 k=11 layout=1 sha=e91dce55fa29424c3d25641a9ab689df4eda0cbfea0208e41fbf82a195d6144d bytes=23370 ns=4493675
+archive idx=25 k=12 layout=0 sha=dacec5f851e48ad82f3b765e5f600146f203bbfac1894937a4dbdab8bd5a8197 bytes=22716 ns=3925560
+archive idx=26 k=12 layout=1 sha=cc3afab97075a0bebeb1c065137b19471fac5e710c7e5956e9a1f12c82e60621 bytes=23370 ns=7924079
+archive idx=27 k=13 layout=0 sha=6377eff544d1ae86046de46c1f4d4476c80896ac5b7d1c7bd31d8578d24a8b32 bytes=22716 ns=3870492
+archive idx=28 k=13 layout=1 sha=ce8d73c4ee0632cc9be0241d3839174bb11cf91c9ed38e4f60d23342f6627f7a bytes=23370 ns=4002379
+****** panic traversed funcBody of Eval
+reject before=28 err=Wasm IR: unsupported i32.const
+archive idx=29 k=14 layout=0 sha=f9367ab73de973cd5614f2846b6064c88cbfaa0a5208c7e96f869a734d6719ff bytes=22716 ns=4652486
+archive idx=30 k=14 layout=1 sha=0840a320ab5057ea8459ef7838a240734a2499973d7070af7e4ba278142badb2 bytes=23370 ns=4346279
+archive idx=31 k=15 layout=0 sha=b4713dd691f7b20e15cfa79bf39a1964d20f32a8f509ffb041f4bf6d74641a1e bytes=22716 ns=6838543
+archive idx=32 k=15 layout=1 sha=7a3d9bbd57dacc91ada30aee7dce006fb6a2901bb75142c92a87312739522460 bytes=23370 ns=5546910
+archive idx=33 k=16 layout=0 sha=b6c3c40bd47aecc68eb1baec0fbd77937e647805fe82c116b92f3b9b37c02dc7 bytes=22716 ns=5113771
+archive idx=34 k=16 layout=1 sha=5561a134ef208156884ad9caf8b43dd49f4681ed63ef332e4b6bfb88afa86170 bytes=23370 ns=4972833
+archive idx=35 k=17 layout=0 sha=e18a2f58ada5d1af542e5169ac0d24a447eb0ab2292eb6d6019b2771ffa2935b bytes=22716 ns=4364112
+archive idx=36 k=17 layout=1 sha=4ee3d9c3963c741e975c54c6ee547eaf7901b075aade01a46974a57d8893c324 bytes=23370 ns=5452023
+archive idx=37 k=18 layout=0 sha=6fba921fb7f45b5f726712cbff9d225166acdf80fb39b9f4b7b7025f59f49406 bytes=22716 ns=4570473
+archive idx=38 k=18 layout=1 sha=97ab106d0d06b803b5543823b51ff48b480bac6fd28fdef83216ac68f8be9e09 bytes=23370 ns=9494125
+reject before=38 err=Wasm IR: trailing Wasm bytes
+archive idx=39 k=19 layout=0 sha=17398865bda0125afabc9642a6c639991303e66262a741ae6f81353a6b2368a8 bytes=22716 ns=4560766
+archive idx=40 k=19 layout=1 sha=1a4f3c6e2dfc803bc5e702b44f0cd976fd686c1a875e2c2bbc5ce5213a2b5cc7 bytes=23370 ns=11862728
+archive idx=41 k=20 layout=0 sha=f294d992c622d472e150b40f6f0f082d73c3009086e336f40c523998fdaa6d5e bytes=22716 ns=4479933
+archive idx=42 k=20 layout=1 sha=3b87d64a2e7d135d6c307b07a550f3d5923b6e29d3e897f7f9b0204b21454c60 bytes=23370 ns=3763809
+archive idx=43 k=21 layout=0 sha=aa0ad72d30d4daf534a65a88e66cee34e59a532e5f583ed637fc0d74442b1f24 bytes=22716 ns=4378658
+archive idx=44 k=21 layout=1 sha=875cb4b3df4d9d5c4bbb5b4218a751720b303fdff2944c52754429882e46a351 bytes=23370 ns=10760521
+archive idx=45 k=22 layout=0 sha=d2b1373d62c235a9361f53040bb22dc462a83e9e301b0132549298748eb2e36f bytes=22716 ns=4125533
+archive idx=46 k=22 layout=1 sha=9cb247c806479a50a66c07e612c6ad19970ec776423bbfeb5ca7bf804662f463 bytes=23370 ns=4879331
+archive idx=47 k=23 layout=0 sha=89b56340a2ad470f30c45110f813accd6c4b7f516003d538714dc9fbcf298634 bytes=22716 ns=8639085
+archive idx=48 k=23 layout=1 sha=1358d71119de44aebd8b3c22c539e83f2abbfd0a2cbe32f363175a88fb8de70f bytes=23370 ns=3949735
+****** panic traversed funcBody of Eval
+reject before=48 err=Wasm IR: bad local index
+archive idx=49 k=24 layout=0 sha=21d20360a74ec23b18090601eb8cab2faad401c9a0c09615d1f0e231ef04872a bytes=22716 ns=4004040
+archive idx=50 k=24 layout=1 sha=004c22ac6302d1c9be5e4f154591117606af29b2088be7642c494f9c0cf110fb bytes=23370 ns=7647326
+archive idx=51 k=25 layout=0 sha=e2910d6a09ef674434fbed0e7ed2fb3357bb9f447c9c1153b2f9ece29423e335 bytes=22716 ns=5107550
+archive idx=52 k=25 layout=1 sha=a81c8fe202e06a9eef1fe9a0406ea87f3f2f7d66306a3d1b9411c441cfe15065 bytes=23370 ns=4609055
+archive idx=53 k=26 layout=0 sha=be98965fd54ab976e785e1d33409fb26b44e09cd88bd80ac92f770f94f0dce99 bytes=22716 ns=6275497
+archive idx=54 k=26 layout=1 sha=a9b85f9efdb47576a146d1f2f296695578ac51c6bedac76cef0ffb8220b1408a bytes=23370 ns=4165382
+archive idx=55 k=27 layout=0 sha=a5924ae3218bf3723196cb56ba9299fcb50fa5599ea35afc3c1cbf5072582229 bytes=22716 ns=4114079
+archive idx=56 k=27 layout=1 sha=85e186631151a136456b91a526fd7d5bd8d4adeb43ca5efb1dc2881dd8617464 bytes=23370 ns=4140502
+archive idx=57 k=28 layout=0 sha=b5dd9bcab3e923a56d8b8de2da6dd7e03928507c40d21850e419ecb253277ad3 bytes=22716 ns=11973588
+archive idx=58 k=28 layout=1 sha=42eaa8f6f48280092fa6549be3530400f20a76cd7165f6cfe8f0b39cfdeda0e4 bytes=23370 ns=4179169
+****** panic traversed funcBody of Eval
+reject before=58 err=Wasm IR: stack underflow
+archive idx=59 k=29 layout=0 sha=39596cc6623dd7d362c7e8c81fb51ef57aa754bb66cf8f139715dc332785f497 bytes=22716 ns=4006979
+archive idx=60 k=29 layout=1 sha=450f5c8abf1f7fd5a7ede298623fa971e1b6598a66fef7b3937ebc75fd3f4a37 bytes=23370 ns=8581888
+archive idx=61 k=30 layout=0 sha=a2a4ac1e4c7ff3f455ca6dfb39bd7623f879a8b04304ac9b1e3706f63a9a0fba bytes=22716 ns=4276914
+archive idx=62 k=30 layout=1 sha=d98719d2ebb1fd26ce58f38b81e4cb80cddd7fb6ae1441d41be89db99c556b02 bytes=23370 ns=4668083
+archive idx=63 k=31 layout=0 sha=4358076d8ff8b70c59c013c32dab1a5e539aa0da9f5181c26d9624a245d6feef bytes=22716 ns=8819716
+archive idx=64 k=31 layout=1 sha=30d8ee20f71910c805248656f5b45451a98f3cbffbebd35ef0f9c78668f81f78 bytes=23370 ns=4049242
+same pid=2 checked=64
+archive idx=65 k=32 layout=0 sha=c852601f7141e00f74a511d8f8363aad2f4ddaf77c12e056f76621b8f79d8289 bytes=22716 ns=4579545
+archive idx=66 k=32 layout=1 sha=47b9a7d4b0c61dc028e548c6c007fb5ce35570681695995a49af970201bd1223 bytes=23370 ns=4789426
+archive idx=67 k=33 layout=0 sha=338abdd25c98ec896f92af4fe96cbd53f462a1f0bb2aae0bb5a278b97263d9c2 bytes=22716 ns=11004035
+archive idx=68 k=33 layout=1 sha=0424901f72432e621a8c0144c3fcc60235e22ff4d7dbb8ef8079be331c98f333 bytes=23370 ns=4665942
+reject before=68 err=Wasm IR: unsupported Wasm fixture
+archive idx=69 k=34 layout=0 sha=5a21c1796c87a16d4c311faa9a1c64e653f50538e4b114edecf38dab03c73671 bytes=22716 ns=4902931
+archive idx=70 k=34 layout=1 sha=9449020f6856489ff6391a0f8e6567483d1d2a724d351263003d93f77be34331 bytes=23370 ns=15370634
+archive idx=71 k=35 layout=0 sha=584fafa2d7bc8f050c789e5accbf271ee7d679778a49e07f1bbdabc454fd1279 bytes=22716 ns=4479651
+archive idx=72 k=35 layout=1 sha=5b90a18037770a6dfd6304ff28d9beaf9d6d6cf02c45edf0d58dc49ceeb8caee bytes=23370 ns=3840621
+archive idx=73 k=36 layout=0 sha=b43be610cc0aa2f19dbd4043a8e3761c1a7bac7dc071b8e6874310788403cd7e bytes=22716 ns=8790090
+archive idx=74 k=36 layout=1 sha=a20f45a473667478df9d5f356245702b21233562fde83c21b092f6de18f24783 bytes=23370 ns=4176030
+archive idx=75 k=37 layout=0 sha=5608f1ce10c957780095458052f1dabb1559b5cc893a6948bcb840117a0451f1 bytes=22716 ns=4013919
+archive idx=76 k=37 layout=1 sha=80add1f76c66124cb123b7de6b69a501bc5967c546eebe820f68275b0cf4a40f bytes=23370 ns=8797550
+archive idx=77 k=38 layout=0 sha=31868ae172a07e94d454adb68e365969fcd5aa81dc5a00049d8a407e57827a53 bytes=22716 ns=4997309
+archive idx=78 k=38 layout=1 sha=38ae17d0175fa80fa759d3df7591ffbd42d71ac24c0125575567552a504548ac bytes=23370 ns=4469042
+reject before=78 err=Wasm IR: truncated fixture
+archive idx=79 k=39 layout=0 sha=ee4d086dd768d2ed65fb8a4231ad63ac64b7460a436c5a06759a87409fea088c bytes=22716 ns=8081553
+archive idx=80 k=39 layout=1 sha=1397b88c1075fa72762942319b249b9bfaea7552131d47af4cadcbd9e0382a12 bytes=23370 ns=4173763
+archive idx=81 k=40 layout=0 sha=9bb9a12f955a46c6643d27f3c5c2d0b77e36edbb9d1339a2c5192c3246f7d76c bytes=22716 ns=4335834
+archive idx=82 k=40 layout=1 sha=6b5bdb00fb68978673423191c3df4f8ad736f0f7eb84f19b78f56007a88795ce bytes=23370 ns=6483487
+archive idx=83 k=41 layout=0 sha=bca9f4951ec174cab68750e436b5c700fd15a50d17be3027baaad87887d9e6ce bytes=22716 ns=4777142
+archive idx=84 k=41 layout=1 sha=20e1b6d79453aa0ff1a81248fe4f436972bae8a8ee9b87d42c804ce6ba7b9305 bytes=23370 ns=4957015
+archive idx=85 k=42 layout=0 sha=9fd8c3093fcf9929327e5ec1a96ba535d72221b66d33a6907f49901f297a036b bytes=22716 ns=5546177
+archive idx=86 k=42 layout=1 sha=391a5f7c51e0f2557803706368de0105b36a37de62ca30fb13efa00341fdb378 bytes=23370 ns=9847572
+archive idx=87 k=43 layout=0 sha=04db07aee455894754e19f4e4e8c8f95c5e707de36423224e42b12b0ed177039 bytes=22716 ns=3975227
+archive idx=88 k=43 layout=1 sha=b84328d33fa4432257f0135e3804bfee63b267fef00be5df7cae31b661e7072a bytes=23370 ns=4914021
+****** panic traversed funcBody of Eval
+reject before=88 err=Wasm IR: unsupported i32.const
+archive idx=89 k=44 layout=0 sha=b9380e0f3444d0c02294823b92bed5094ea10ae6566814169af93ff154964c02 bytes=22716 ns=3943949
+archive idx=90 k=44 layout=1 sha=9072ea9cf25b12541f4397ff678f72e5c981eaf4c6f3493d941a9272a21b4a0c bytes=23370 ns=4804439
+archive idx=91 k=45 layout=0 sha=40f63e82c95d920e497b2710e45cca008782051d461efb06976c748778edfb19 bytes=22716 ns=4198098
+archive idx=92 k=45 layout=1 sha=b71e50c8d8b6d8083425f6f6784e06e4d16ed47b9139531d6ec36213fd123ae8 bytes=23370 ns=9396650
+archive idx=93 k=46 layout=0 sha=f720d540286a1f781abba7ccff41d4abea1a7222914425e8e3048e487418fc95 bytes=22716 ns=4788235
+archive idx=94 k=46 layout=1 sha=518b29af432f8b6b82e5b06afeee2885f9d6a2e948c1da079d403ed0dc515144 bytes=23370 ns=4009612
+archive idx=95 k=47 layout=0 sha=56033ee58976caea53c6b89a658faf91949431aa87bfea7dd221b97892923c46 bytes=22716 ns=10506613
+archive idx=96 k=47 layout=1 sha=e0af0afd830b0523fffb474b9152e7cfb7564e71321a94330cb97259b5246023 bytes=23370 ns=5097532
+archive idx=97 k=48 layout=0 sha=947d3b8d09c26d200d1568373c3f3e88fdadcfeed3e0310b8f37ddc3ac201f9b bytes=22716 ns=5381308
+archive idx=98 k=48 layout=1 sha=9c0ac72f5c7737072fa41b592009afd60ce3bf8349263ea0c37773614a1ec255 bytes=23370 ns=10523341
+reject before=98 err=Wasm IR: trailing Wasm bytes
+archive idx=99 k=49 layout=0 sha=e83bb58e6734f58bd652fd9995179c604d5736a5e9f27aa40bb2d63419f89cba bytes=22716 ns=4553593
+archive idx=100 k=49 layout=1 sha=78d5e282ad0c42130711d04e5bc91a50c965a89ea27a4ee89d40d4f92b56b392 bytes=23370 ns=5501246
+archive idx=101 k=50 layout=0 sha=f5d3929d5df22a3ac233b10d3b9c346572d155652946bba2257aa835d787ce4b bytes=22716 ns=9071898
+archive idx=102 k=50 layout=1 sha=b281285d98e0c7f395d2820b3a325f2a5fad9aa85a8b231ca709941d534b3859 bytes=23370 ns=4582400
+archive idx=103 k=51 layout=0 sha=e4c45d4e353471d079e364e7064340ed6c99a3e048f8099bef6e4e0bb89a98bc bytes=22716 ns=5236974
+archive idx=104 k=51 layout=1 sha=d7d305556ab8dcf3e67f9260906a7daee5be1d94e73e60e99c9f185d2babcff0 bytes=23370 ns=8305632
+archive idx=105 k=52 layout=0 sha=f86271081f21992a3b888499133dab4c04d4e09a9f66c50be1c049d67f931710 bytes=22716 ns=4404601
+archive idx=106 k=52 layout=1 sha=bc0033fa4127377d1d231a9543cf66b4610b4d1c1651e16101741d563278e34d bytes=23370 ns=4713249
+archive idx=107 k=53 layout=0 sha=f728a3be64e9b295d388b8d7d7cea6567840776dd6e28f265dd674e2348a3702 bytes=22716 ns=4514181
+archive idx=108 k=53 layout=1 sha=651c087f26f3d9378a5883fe373051fcf4f35d15272e25a6b52b25859fbb3ce1 bytes=23370 ns=8209911
+****** panic traversed funcBody of Eval
+reject before=108 err=Wasm IR: bad local index
+archive idx=109 k=54 layout=0 sha=bdb288f982fb0aa0c67a4311727687685a327ba0d1b274b4f9fc947d2646d872 bytes=22716 ns=5417801
+archive idx=110 k=54 layout=1 sha=6f3736ba1631b90f1150e72db4702e2d5b2f06f1f4b253a4e8100e847bf993ea bytes=23370 ns=12017491
+archive idx=111 k=55 layout=0 sha=af5f97bdfaed937cfd4ed498dfc5e6237dd94de3d0491650ca05058cb9737de2 bytes=22716 ns=3992274
+archive idx=112 k=55 layout=1 sha=fbdd5242309a9b773e020f72fc182f5bb7af820c0fd796a2892d4c11756fbfc0 bytes=23370 ns=3966632
+archive idx=113 k=56 layout=0 sha=585dadd29c02dcc29d94bb6de630585b4f677f5d91181dc52fac23a3e8c1d3ab bytes=22716 ns=8621030
+archive idx=114 k=56 layout=1 sha=0524ddb038b84eed59e2098ec8880cf2442ee5ca2616a534dfc9e681681ae4f0 bytes=23370 ns=4415915
+archive idx=115 k=57 layout=0 sha=22b94379189bab3f0ae341afdab679829400aec341aeb58bc8a7ebaa67eacf9c bytes=22716 ns=4116862
+archive idx=116 k=57 layout=1 sha=f2351f2b646170a468d85cb15eb1ce94f51d35c8aeeb352b4ff7a97fd3ca7612 bytes=23370 ns=10113836
+archive idx=117 k=58 layout=0 sha=999d96edb49b457306d31e6529a2b5dccc11abd2bdda4c7e9f5f22dcd3426cf0 bytes=22716 ns=4619974
+archive idx=118 k=58 layout=1 sha=94c1ef22729a0873d0fa5235b649534b127050e359ec42829f055103cd23322d bytes=23370 ns=4346727
+****** panic traversed funcBody of Eval
+reject before=118 err=Wasm IR: stack underflow
+archive idx=119 k=59 layout=0 sha=382fe00e3270b3002179b1be01982026bce3a3c20c76ba0cc3661c25510eea6a bytes=22716 ns=6427944
+archive idx=120 k=59 layout=1 sha=6dbed05de3c20c8b2c0cc4f8bd0b91935743edb5a169ea68cf5e4d2776fba702 bytes=23370 ns=7296493
+archive idx=121 k=60 layout=0 sha=c7525e2b0d614cdd0785de061bd1574c9048b552a09a2d236f39d2d93ae7b5f5 bytes=22716 ns=10402551
+archive idx=122 k=60 layout=1 sha=ee9d44395731f22c78ed4fd103ba786063831b47e4b152bc2d33f61e31405ead bytes=23370 ns=4878945
+archive idx=123 k=61 layout=0 sha=8cf9896094fcd7072615d4433e95f8689d4940c52989155a2b30e099cafe0830 bytes=22716 ns=8650144
+archive idx=124 k=61 layout=1 sha=82e801e792094b5000692501f556c81ff5613d79e945bb4928df60a382ac285b bytes=23370 ns=4266926
+archive idx=125 k=62 layout=0 sha=6f55204362371c7c77361088a10dbd37d33cdbb37f4b43c58aaec192d8c4494f bytes=22716 ns=3720103
+archive idx=126 k=62 layout=1 sha=408645947ba3374609e16a092ce09344d89b4e8334088f2d7ec5695859697fde bytes=23370 ns=4113222
+archive idx=127 k=63 layout=0 sha=e0430e6a562585308df3010044d2f42943155bc77fa3399b3bac096242135023 bytes=22716 ns=7800410
+archive idx=128 k=63 layout=1 sha=9f6f8117f7a7166af44857d48e0d399ceba5589cede4a5d685f1c87c118186d5 bytes=23370 ns=4080328
+same pid=2 checked=128
+reject before=128 err=Wasm IR: unsupported Wasm fixture
+archive idx=129 k=64 layout=0 sha=f7343777cdcae8fcc903993daf1462d2294456161adafa4520e2e5b4b439df47 bytes=22716 ns=4519776
+archive idx=130 k=64 layout=1 sha=6ab5586c9c62bc5583d6b6d69f1184f345295d76e833892a394ff732a00321ff bytes=23370 ns=4624352
+archive idx=131 k=65 layout=0 sha=3a3cd75ea9c0d61702e977d243d9e087b6f07d6623e11a76553fad2c9598ee0c bytes=22716 ns=10148785
+archive idx=132 k=65 layout=1 sha=4260c960cb76b99d7985034b0ae7757e034bc8743493d84f644b07d1f5718b05 bytes=23370 ns=6050969
+archive idx=133 k=66 layout=0 sha=4f36652b6e43b802a9ceecdee5ddc62774e97c6f51ab6041158020fe47bc9ff5 bytes=22716 ns=4878664
+archive idx=134 k=66 layout=1 sha=8bf0918338f473e53e1839cafdd5d4b5b43dc363d255e9efafe3e17cda61868c bytes=23370 ns=6453079
+archive idx=135 k=67 layout=0 sha=75166aabce01fc53f254dafca624faad1080260e420d8c0744387cb582a4cee2 bytes=22716 ns=13385114
+archive idx=136 k=67 layout=1 sha=0fb0f67be706473e23e8b1ddea767f770784c9f38760d2ec48ae7efba6e9fe6e bytes=23370 ns=4101060
+archive idx=137 k=68 layout=0 sha=53083376b2f2a0390738ef445b386fb3fe3d5de393f924aeb18ea594d7c9daa3 bytes=22716 ns=4034203
+archive idx=138 k=68 layout=1 sha=44881f6d3d764744f4a51a780f8e31bb81d70fa23946c8d89df79324e1bb99de bytes=23370 ns=8415714
+reject before=138 err=Wasm IR: truncated fixture
+archive idx=139 k=69 layout=0 sha=9f227f1b193ccab6e5ee1b42b355f72f9da4ecee124b06b855fe5325e9199472 bytes=22716 ns=3937843
+archive idx=140 k=69 layout=1 sha=54b3f767cd50f632bca70f633356619d73210ba4c1e17cd3e8fab1ac5d17f126 bytes=23370 ns=4229652
+archive idx=141 k=70 layout=0 sha=b045a62461de9463567d12678b099c2cbd7b21d13053ea0552757e81fc753673 bytes=22716 ns=11515215
+archive idx=142 k=70 layout=1 sha=7a7f72598a8c7ebfe55a5868273af8e938de6dcd10a59c62cdebe1f1bdbb1bd5 bytes=23370 ns=3840042
+archive idx=143 k=71 layout=0 sha=36c5e18d10f0af8000dc322c2485235a5dfd28f1a925640a28b73acde8c137fd bytes=22716 ns=5413982
+archive idx=144 k=71 layout=1 sha=71b914dc981e4deb07189686f87f1027638660a793d62ffb00c0f33eb692b1e7 bytes=23370 ns=9998119
+archive idx=145 k=72 layout=0 sha=d22afc5b8bee09ab47ad48fa8721129167e4d988bdf481b456842ac6410ae902 bytes=22716 ns=5014985
+archive idx=146 k=72 layout=1 sha=caec36262c3e0aa79c5647028ad35b92797577c1c6ca54faa06534d6188d5a47 bytes=23370 ns=6271134
+archive idx=147 k=73 layout=0 sha=c5004558b8011ea0a5dc411afefbd40820e463de3914dde8babf6d4ad7792b95 bytes=22716 ns=10094502
+archive idx=148 k=73 layout=1 sha=4e1bef6ff0fc0585d3119d80cd39f752ac7e933bbc7ad87958b91ea714ad0d83 bytes=23370 ns=5768098
+****** panic traversed funcBody of Eval
+reject before=148 err=Wasm IR: unsupported i32.const
+archive idx=149 k=74 layout=0 sha=16497120dee071496ef2a4f337d12883341ceff4be43a04b32898f6895f299d1 bytes=22716 ns=4319497
+archive idx=150 k=74 layout=1 sha=f7c8f3d6ff9f30e08e73405f6fa077e90db60197bf2e1d6ef3a92049b4acc5ee bytes=23370 ns=5554652
+archive idx=151 k=75 layout=0 sha=c2cacb509d650e83d0f41d92bd3c793b5198ec33f6fdca8b17cdcc21469c8264 bytes=22716 ns=4817526
+archive idx=152 k=75 layout=1 sha=fce79f97502e057bbab369488d727402e95085d1f041bea423b65dfaed75f1f7 bytes=23370 ns=3646104
+archive idx=153 k=76 layout=0 sha=0aa92092908a1d3afd997d6b30ec3b33791954eb7660eac7ae0827cdc9930b21 bytes=22716 ns=9659324
+archive idx=154 k=76 layout=1 sha=4aaef19f1e5465367464b8066857083bec219776dc972c192e7b1cf5f798b462 bytes=23370 ns=4924232
+archive idx=155 k=77 layout=0 sha=fd32a6329bcb8f29ed74f3aa681da4a45dfe6b315b9c0e6315ec8d2e3ba2f24d bytes=22716 ns=4595540
+archive idx=156 k=77 layout=1 sha=6667189c4164e04191e59944b680a2f6f4f0bb9f8b38032d09476bc52b7f97cd bytes=23370 ns=6519951
+archive idx=157 k=78 layout=0 sha=c7ce791897f1f83155a5b5a968cdecd1bd3e594119d469d5e12a057fb66e744e bytes=22716 ns=4529400
+archive idx=158 k=78 layout=1 sha=1410023f6adb637e10460dc88b0c9ad037520cb6bf41d5f0ea79b7f7575b84d4 bytes=23370 ns=4844225
+reject before=158 err=Wasm IR: trailing Wasm bytes
+archive idx=159 k=79 layout=0 sha=c956f45d8ffd644ad54b32a2dbc36caa3088e55417fa0af665d9fa67d5e10dfd bytes=22716 ns=8180213
+archive idx=160 k=79 layout=1 sha=f20aee4e449f3d100e698311193c73df672c4f26547c82fcc9f9d7ca48d6308d bytes=23370 ns=5947912
+archive idx=161 k=80 layout=0 sha=861304247e5f803183d952e7618347b8ee64def6c27a824e8197360ecfe96d9e bytes=22716 ns=6625645
+archive idx=162 k=80 layout=1 sha=e54b4d219a8ad1eda72e35ec24d43fcf4083b860de1faafd80a9b480076adb20 bytes=23370 ns=5268636
+archive idx=163 k=81 layout=0 sha=db0fb09e77788e4c463ea0596e449795a7c7421707cbb8ca714773f6996f3531 bytes=22716 ns=13721837
+archive idx=164 k=81 layout=1 sha=566f1967ebacac3a9c344f9483804806da0c6daf684a128a60103f25555cd264 bytes=23370 ns=6951247
+archive idx=165 k=82 layout=0 sha=2ca9dfac1256c81a0c3c5e978844659031b07e42681c153947858b45b5babd76 bytes=22716 ns=6536323
+archive idx=166 k=82 layout=1 sha=1b343e2d8b3a8c987afda07afc2252ca2e815e1e0e466cdb6b1cc71355f02d83 bytes=23370 ns=4320868
+archive idx=167 k=83 layout=0 sha=430d8f83f30128f256439ab38f641cccd52394774d52395017b4e4e01c5b7f15 bytes=22716 ns=8897482
+archive idx=168 k=83 layout=1 sha=ea6ef39d5121c5efb6d21b53cc16459e6d74841624b78b7d2a939bbaa969aba5 bytes=23370 ns=5360278
+****** panic traversed funcBody of Eval
+reject before=168 err=Wasm IR: bad local index
+archive idx=169 k=84 layout=0 sha=763d580e9fbe1a5c663ffdbcf38922c9a712d7546981f254ad97d123327f9150 bytes=22716 ns=11917684
+archive idx=170 k=84 layout=1 sha=b6064d355babea2a3daeb9ef242b54bd89d3af1b172e38b70bb0de146ea6d67b bytes=23370 ns=6637087
+archive idx=171 k=85 layout=0 sha=ffad7dadacfb29febb8dec5a0f7d09a933a02e8d3696c3352623c174ab05e083 bytes=22716 ns=21092091
+archive idx=172 k=85 layout=1 sha=94baae79a2d1d46ec00577a838b7215bfadfbfa905cc7c03f85320c56230650d bytes=23370 ns=38443471
+archive idx=173 k=86 layout=0 sha=fdbb367a535451aa3198c4c1c6481ca4bad937800df61b2ef5ddc559488cad64 bytes=22716 ns=9427032
+archive idx=174 k=86 layout=1 sha=7691f133fcead19c5eacea3195c0109120bd96f407a397fd73e3567e397e75c1 bytes=23370 ns=5007934
+archive idx=175 k=87 layout=0 sha=4c259ced68b2d13521ee3c083bc43555d4a30e60563a22ea712f0686c81d7a69 bytes=22716 ns=8103862
+archive idx=176 k=87 layout=1 sha=c6c9fe91f66af2ae4fc95331a4a356736e56ccfd7e00d56f9a1fe5e92ab6a512 bytes=23370 ns=5793388
+archive idx=177 k=88 layout=0 sha=b6bd583bff8cd782d3583d2b4d1fb3acb5d7fa15c65e4b84e2287df87cee4a86 bytes=22716 ns=6681592
+archive idx=178 k=88 layout=1 sha=3682237f57436c97e10d76d1ec5bbcdcea0691b3cfb07f71e86ca0af872e2db0 bytes=23370 ns=7409423
+****** panic traversed funcBody of Eval
+reject before=178 err=Wasm IR: stack underflow
+archive idx=179 k=89 layout=0 sha=9eccbaf9a337cc84e6eb74ca071d5148549c8a1fa425f3db72142991eb472575 bytes=22716 ns=5744173
+archive idx=180 k=89 layout=1 sha=71f0d395a5e42d3d9942c4c8f5401038d05e684bc05c4572b9416607df49f64c bytes=23370 ns=4557771
+archive idx=181 k=90 layout=0 sha=f66bfc562b6ceba67bdd2627f9172c462d8780a639620294b399905b73da6734 bytes=22716 ns=4753206
+archive idx=182 k=90 layout=1 sha=cb056ff6d5a9f6dd95e059139ba587ba286b4cbc8b42058c87ef206edaa241d5 bytes=23370 ns=13615384
+archive idx=183 k=91 layout=0 sha=6bec2c19c01e06cfd8c79899ba26734ff9a14cbcbaad614ba48b78949a8e5a29 bytes=22716 ns=4365382
+archive idx=184 k=91 layout=1 sha=6f24698e25bf43887c48eff5a256f98100d88e6f420dbdf37da04e15f7fa6675 bytes=23370 ns=4423748
+archive idx=185 k=92 layout=0 sha=2a3e5bc15e6e7a30ec652238aadc31f707c9d839f2e6f1d3d981f3402033abaf bytes=22716 ns=10719633
+archive idx=186 k=92 layout=1 sha=f2a8e8b03373c47d5ebfee7c694a57105d0435c62744e8e4e99a7eee8358ad5c bytes=23370 ns=11887495
+archive idx=187 k=93 layout=0 sha=297adfdbb7f4a1e391f187875345a11084470b71017a23b2ece229802b298dbf bytes=22716 ns=4686635
+archive idx=188 k=93 layout=1 sha=b472628adfbafa403908f4252182165d8f375a55a55ade823bef24570096a82d bytes=23370 ns=12829713
+reject before=188 err=Wasm IR: unsupported Wasm fixture
+archive idx=189 k=94 layout=0 sha=7fba27aa8f3dbb0cf059b3d4e633bac5161e3f8e71b52412b75d2b76af47bd9d bytes=22716 ns=4456779
+archive idx=190 k=94 layout=1 sha=67e4acd7b1b93af06febc3084c74390e78da9af1a02c763c73f4882730fa5856 bytes=23370 ns=5266686
+archive idx=191 k=95 layout=0 sha=198852eeffd1b9b3240b005195aa7f75414b373a253fa33a5e19f616e6139df5 bytes=22716 ns=9294043
+archive idx=192 k=95 layout=1 sha=ec9aaa180a051017c83524c6ac825b85074cf7d87e057508ae2a3674eb57bf32 bytes=23370 ns=4325975
+same pid=2 checked=192
+archive idx=193 k=96 layout=0 sha=291930739ed15931812fd632f1b18cdf7aabe49ba7361b6e6c1babf6baaae1f4 bytes=22716 ns=4539797
+archive idx=194 k=96 layout=1 sha=74cc37b7ba0113f2f39eb729a7b46c41343e7b0b400cbda420ec19c9a000609c bytes=23370 ns=6043966
+archive idx=195 k=97 layout=0 sha=a5b9cc40e74fe78c110c5fba83446a526d71df0e5c2ad401fe48253fbc484391 bytes=22716 ns=10438207
+archive idx=196 k=97 layout=1 sha=a161c6b1443d68c0c44b9457eb1512bcb5db1105d846544f0d90cdbebaf8543c bytes=23370 ns=4867954
+archive idx=197 k=98 layout=0 sha=6d956fc418a2c86083f9f08e118c5b5d0b20fd39de6fa523d07993af4f8edf6d bytes=22716 ns=4300476
+archive idx=198 k=98 layout=1 sha=8ce820fe31121eb67bdd661c60d43452c5499dbaf7f16d22a45b23472cbd2db9 bytes=23370 ns=8376904
+reject before=198 err=Wasm IR: truncated fixture
+archive idx=199 k=99 layout=0 sha=f95df14bad74ffab162eb8381acb7df774c90b801118da60d3b211f17b1b9cab bytes=22716 ns=6184189
+archive idx=200 k=99 layout=1 sha=f5697b1fa0d842bf7fed06e04a9456656086c5bdaab21e78c887f8e5ceb1ca7f bytes=23370 ns=5416855
+archive idx=201 k=100 layout=0 sha=b0131cf278efb39649a1de57dce44f499b62f93200a78bdedd2a6e68a12afdda bytes=22716 ns=10817581
+archive idx=202 k=100 layout=1 sha=5c1ae64c49791031d048a21282aa4ca2fb91f8f3181238c5c8553712cddfc65a bytes=23370 ns=3907291
+archive idx=203 k=101 layout=0 sha=c111bbbb4b0b32b69abf05fb14fd941a63f2f747a4e9c2a30e4f3f2f4042ab12 bytes=22716 ns=6088198
+archive idx=204 k=101 layout=1 sha=299feb40295eb08de8cb055f8aa2adc7d45bfc408a34f0381ad1fde80befd2b0 bytes=23370 ns=9628378
+archive idx=205 k=102 layout=0 sha=b2dd1ce1668e4440fe61a907a6cf977d823b6749acf6c65c8fd0fa07abf13b5e bytes=22716 ns=13072234
+archive idx=206 k=102 layout=1 sha=307635e043da297cbe7f1d05c947f634282fe2c1f2261dc9dd3117af56aafcb0 bytes=23370 ns=7863449
+archive idx=207 k=103 layout=0 sha=4d9a06e67a71f4bbc317447bd7c115e79c95637e07ecc116f41ed4e0af1e7dca bytes=22716 ns=3857577
+archive idx=208 k=103 layout=1 sha=8a1c9bc38b3cff2b65268c4294b0550b9d68af14513d4095f2a15ab324df9576 bytes=23370 ns=9042025
+****** panic traversed funcBody of Eval
+reject before=208 err=Wasm IR: unsupported i32.const
+archive idx=209 k=104 layout=0 sha=7491a97838b27235aba2ca9b640605d83278ed1442433946bed74a6f83204987 bytes=22716 ns=4535594
+archive idx=210 k=104 layout=1 sha=9a2bb91fa8b453519492bf7c872b837750443fcf492daf00e6c871ed478e7b24 bytes=23370 ns=4724337
+archive idx=211 k=105 layout=0 sha=657306fa78d021798d0b67b9fa8b354d1ca36f3426fe85fa29f4519ae1366f70 bytes=22716 ns=4157300
+archive idx=212 k=105 layout=1 sha=f75d9f429ed869e6240802b78e091ed5f06746f687fbc678933d1c16045bf947 bytes=23370 ns=9070135
+archive idx=213 k=106 layout=0 sha=949c2ed38e9b2020a5a2fb95ce2a8db26e1d7fc469f874385040757b3130ddde bytes=22716 ns=5566780
+archive idx=214 k=106 layout=1 sha=69cc239cf1485899313d7a46012eb669ce5847b486b6eb1f2621a0d03b846c50 bytes=23370 ns=5164384
+archive idx=215 k=107 layout=0 sha=a0be5d6e6734def71f98a6cdc6d85f3ebc5091cb08b69d7cf7e9d580c0cc240a bytes=22716 ns=9952160
+archive idx=216 k=107 layout=1 sha=72ad065ab86ac1ff3c92e26b095ca9820d972f674a87d805163f27d7054b2c34 bytes=23370 ns=4671867
+archive idx=217 k=108 layout=0 sha=b5331f2f41288dfb19e6a89d4fed2c2f34ab120bbae3dc70f7c46aa19c8e4fd9 bytes=22716 ns=4212111
+archive idx=218 k=108 layout=1 sha=9c9143175d9222e4292cfc20559b1d0faef613e613ca73c1b10d357500ffd9b0 bytes=23370 ns=11576994
+reject before=218 err=Wasm IR: trailing Wasm bytes
+archive idx=219 k=109 layout=0 sha=9f94b889426e02d89a5b7a4401b87b59c24a45c137ce7eb9951d6ed7e0023de2 bytes=22716 ns=4765688
+archive idx=220 k=109 layout=1 sha=9ce615de0e46f0d6492b155f218cacaf2732a906d3c2aa5e530650ff229fc083 bytes=23370 ns=5964462
+archive idx=221 k=110 layout=0 sha=f01ecd0961c2ad9be7271add2fcb0ffca63ad3b40ed9be58a6ff07391b1266bc bytes=22716 ns=13180363
+archive idx=222 k=110 layout=1 sha=ab82a4b3cae9a1188c740cfec602eaec1a284ae0d030d55bb6fd6d45b3c0e03b bytes=23370 ns=4571922
+archive idx=223 k=111 layout=0 sha=d0e5d6bcb367200b0fe5d97b300e600ab7b6fc1b2d6461f6dceb1ca511a9a2ff bytes=22716 ns=4185779
+archive idx=224 k=111 layout=1 sha=cfa13b782d9cd8e842ad73b339bbf02ec4268ea733c05b9335bd9440009788ff bytes=23370 ns=8404190
+archive idx=225 k=112 layout=0 sha=3ec24ce961f39f5fb51e7026d03ed4c7e0533db35526adc22a5d3159c42ea264 bytes=22716 ns=4222851
+archive idx=226 k=112 layout=1 sha=b3db3cc0649a4b74899f95abf2d0834f24a8efa2c1684991b05e844f4c95f2b6 bytes=23370 ns=4106488
+archive idx=227 k=113 layout=0 sha=3a84cd73b1a88a7115d8ac53d2b8a59fedb2bc15ba10e2f3501dc876fe5bd7b7 bytes=22716 ns=12405560
+archive idx=228 k=113 layout=1 sha=c29f928e866e518c4305acfc3e79b6a3a768b8ac312c4eb8ca9aafc98013b086 bytes=23370 ns=5367443
+****** panic traversed funcBody of Eval
+reject before=228 err=Wasm IR: bad local index
+archive idx=229 k=114 layout=0 sha=7c89ef5eb17edf208d74efc88378589c4d43fd47b4480f91b067fa4e2fa8e03f bytes=22716 ns=4179522
+archive idx=230 k=114 layout=1 sha=182fec07b1d381a4658490aaa5409f3e2cf5d3ed1e11bba78cd72fff71fabe52 bytes=23370 ns=9082060
+archive idx=231 k=115 layout=0 sha=6d1bf139d18899b7da0620d526eaabfd11f48ba6004730da79d071caed5e3adc bytes=22716 ns=6326264
+archive idx=232 k=115 layout=1 sha=f15c9d7babe5af6098f08a042bb1087686dd8607037b84f896f6aa884be130db bytes=23370 ns=4443677
+archive idx=233 k=116 layout=0 sha=58489050e3befa19b34b8533a02ea75c5495c1ddef9a339ba880289619d38e28 bytes=22716 ns=5682658
+archive idx=234 k=116 layout=1 sha=bbad83525d1df0b8e1b9bdd81910df0b7844d81f6f9ce40a3cd72383aec879b0 bytes=23370 ns=7930733
+archive idx=235 k=117 layout=0 sha=d9fd0feb2d60d967d9f21ede0eb98a0b66383c49154eef63bcefb1435e0c1bf8 bytes=22716 ns=3990765
+archive idx=236 k=117 layout=1 sha=35d18af448e1e90980f209da670c41be39471387a2145d67055d9edd27dec347 bytes=23370 ns=4264419
+archive idx=237 k=118 layout=0 sha=9efd4ee7e060d4624725bcff7aa043e61d44f060b12d29e55642fdc641bb30b5 bytes=22716 ns=5805386
+archive idx=238 k=118 layout=1 sha=efabd5d20090dd777ec39f8bf2557f68481ee0ac3395a37f0a6f86867876da5a bytes=23370 ns=5688918
+****** panic traversed funcBody of Eval
+reject before=238 err=Wasm IR: stack underflow
+archive idx=239 k=119 layout=0 sha=c6d75653dabd420b3f0318e8bb462c3fa317966e4867ff64443621f1e02ca60c bytes=22716 ns=4960555
+archive idx=240 k=119 layout=1 sha=a1dcf75c7ce18b95bdfa7cf9837fe8e0301017945c6ebb413fb9dab76a2f5c14 bytes=23370 ns=11155013
+archive idx=241 k=120 layout=0 sha=4ed0e17105710f038cf57c7380fa2449f0fc50593f29ae5ab9bc875d5f63ac64 bytes=22716 ns=4804022
+archive idx=242 k=120 layout=1 sha=8e5e181c98965e19c13c833f26ed39bd51f93cdec1374e1e5bdabe915a04a0d8 bytes=23370 ns=4763725
+archive idx=243 k=121 layout=0 sha=7194d674d1e61d5eb96bc14f207767b28b0dcb48beea7d9dbc0c0a192dffa0b2 bytes=22716 ns=11475526
+archive idx=244 k=121 layout=1 sha=26185e9ba1b268d032d7f8cb5b85d07086ded4e773579fc1b47de7904bd31233 bytes=23370 ns=5223404
+archive idx=245 k=122 layout=0 sha=173e83f4f7d16870f05f931455fbe40a66abdb650ffdb47527b7f4aeac50a9f2 bytes=22716 ns=5500624
+archive idx=246 k=122 layout=1 sha=443dedff846b9812cd0752caaddeac98d69f35fc00dbbf72b46cdd0b8638c571 bytes=23370 ns=9047100
+archive idx=247 k=123 layout=0 sha=4210df9f9e995983bc8265279d8dcb6d38439b2dc6facd7f1f89114889c2040c bytes=22716 ns=4168093
+archive idx=248 k=123 layout=1 sha=a12cedf95c70915b53e96ba3d6bdcf6cd43899e00e2321046599011cb1b1a939 bytes=23370 ns=3975484
+archive idx=249 k=124 layout=0 sha=8ffe14a317f97a5976a27c7825e42cf7f45bb7e98e1625e0b573406afa1fad68 bytes=22716 ns=8448924
+archive idx=250 k=124 layout=1 sha=2b89ba57461f5b481bd89b7b78e827c95d2f036c8df969877594f2efd5bd2e94 bytes=23370 ns=4697338
+archive idx=251 k=125 layout=0 sha=2a3e35ce876e5e80f1e4c8706d5c9216bc2161bb5c5e9971fdc9d7bd40902290 bytes=22716 ns=4941833
+archive idx=252 k=125 layout=1 sha=fcd437e962ce5d278be54527fb4e7fea67a56aa0da32090534a4fc00c2f797eb bytes=23370 ns=4673568
+archive idx=253 k=126 layout=0 sha=5f0b995b408743da4e52424a442bf74e5049d575d7f7ef2b8fb4efae3e2642e5 bytes=22716 ns=6569600
+archive idx=254 k=126 layout=1 sha=6877aff57c3b9a718096aaff7d318b8d0adfe1dd66941c6bde396fc120d172aa bytes=23370 ns=35248315
+archive idx=255 k=127 layout=0 sha=917a926a4fa102213745555a110bdea9e81abebe1198380fbb11b0ba1e6a29a2 bytes=22716 ns=6758809
+example.org/wasmjitlab/s8b5440b30f55c31039c6def909e314cee4fcf38e8dd3cfb30d2d65e3dee9290e.NewGuest pc=0x40afe240 code=[0x40afe000,0x40afe340) codeMap=4096 dataMap=4096 pclntab=1812 mapping=40afe000-40aff000 r-xp 00000000 00:00 0
+archive idx=256 k=127 layout=1 sha=884d5acd6991c712e169b31bd60e8fffe08fa36a117e87ecff5d1d3ed5d8529e bytes=23370 ns=21465609
+same pid=2 checked=256
+PASS pid=2 byte_identical=256 rejected=24 loaded=256 median_us=5230.2 p95_us=12405.6

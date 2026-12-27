@@ -1,0 +1,17 @@
+51992 execve("/workspace/scratch/wasmgc/try6/bin/w", ["/workspace/scratch/wasmgc/try6/b"..., "L-I", "compare", "original.wasm", "original.plan"], 0x7ffc9bd4bef0 /* 5 vars */) = 0
+51992 clone(child_stack=0x35db3194c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x35db3196a090) = 51993
+51992 clone(child_stack=0x35db31988000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x35db3196a890) = 51994
+51992 clone(child_stack=0x35db31984000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x35db3196b090) = 51995
+51994 clone(child_stack=0x35db31a18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x35db31a00090) = 51996
+51993 tgkill(51992, 51992, SIGURG <unfinished ...>
+51992 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51992, si_uid=1000} ---
+51993 <... tgkill resumed>)             = 0
+51993 tgkill(51992, 51992, SIGURG)      = 0
+51992 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51992, si_uid=1000} ---
+51996 tgkill(51992, 51994, SIGURG)      = 0
+51994 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51992, si_uid=1000} ---
+51996 tgkill(51992, 51994, SIGURG)      = 0
+51994 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51992, si_uid=1000} ---
+51996 tgkill(51992, 51992, SIGURG)      = 0
+51992 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=51992, si_uid=1000} ---
+51995 exit_group(0)                     = ?

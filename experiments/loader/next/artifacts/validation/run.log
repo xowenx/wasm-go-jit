@@ -1,0 +1,65 @@
+bash experiments/loader/next/run.sh
+P8-P14 replay directory: /tmp/wasm-go-next.618A8LqD
+Preparing a complete P0-P7 baseline
+Loader replay directory: /tmp/wasm-go-loader.mBAitfcW
+compiler_plugin.go.txt: OK
+control.mjs: OK
+cursor.go.txt: OK
+fixtures/A.wasm: OK
+fixtures/B.wasm: OK
+fixtures/C.wasm: OK
+frontend.go.txt: OK
+go.mod: OK
+guest.go.txt: OK
+host/main.go: OK
+overlay.py: OK
+Setup · pinned repositories and Go 1.27.5
+From https://github.com/bytedance/sonic
+ * branch            02863a8a9d090946eff1370497963cbb2959c905 -> FETCH_HEAD
+02863a8a9d090946eff1370497963cbb2959c905 2026-10-20T17:22:44+08:00 test: skip unicode error check on stdlib fallback
+From https://github.com/pkujhd/goloader
+ * branch            597f583be1faa4efd9ed8df8d12a56630838af1a -> FETCH_HEAD
+597f583be1faa4efd9ed8df8d12a56630838af1a 2026-12-25T09:57:49+08:00 add a method to detect extended XMM registers
+From https://github.com/eh-steve/goloader
+ * branch            90ff3cfdae399da8dd0c3291ec791113d297953f -> FETCH_HEAD
+90ff3cfdae399da8dd0c3291ec791113d297953f 2024-01-11T19:34:54Z Bump go.mod
+From https://github.com/hamdiwanis/hotgraft
+ * branch            886d4d69ef60d8c220b189aab8f1fc27a137ba8c -> FETCH_HEAD
+886d4d69ef60d8c220b189aab8f1fc27a137ba8c 2026-12-26T18:20:34Z Release v0.7.0
+From https://github.com/zhouguangyuan0718/go-backend-ssa
+ * branch            4c5d86e405c6554b07b6a1b07457d6f3250fc1bd -> FETCH_HEAD
+4c5d86e405c6554b07b6a1b07457d6f3250fc1bd 2026-10-01T12:10:32+08:00 docs: record compiler replacement qualification and support scope
+tools/go1.27.5.linux-amd64.tar.gz: OK
+go version go1.27.5 linux/amd64
+P0 · upstream baselines
+P1 · memory loading
+P2 · stack growth and recovery
+P3 · GC roots and barriers
+P4 · preemption
+P5 · in-process compiler and 256 archives
+P6 · version and memory limits
+P7 · controls and memory host
+P7 · semantics and process traces
+P7 · 60 pairs
+P7 · community controls
+Validated P0–P7 records and independent controls.
+Completed. Read logs/p7-summary.log, logs/p6-summary.log and the community logs.
+Results and build inputs retained in /tmp/wasm-go-loader.mBAitfcW
+Using baseline: /tmp/wasm-go-loader.mBAitfcW
+P8 2026-12-26T21:51:55Z
+P9 2026-12-26T21:53:10Z
+P10 2026-12-26T21:53:20Z
+P11 2026-12-26T21:54:23Z
+P12 2026-12-26T21:55:42Z
+P13 2026-12-26T21:57:11Z
+P14 2026-12-26T21:58:55Z
+P8 default dynamic Hold windows 5 / 5 live_in_windows 5 preempt_before,during,after 5 90 167 in_mark 5 max_release_rounds 1 | 66 trials, four trace hashes
+P9 quota failure, recovery, 4 stop conditions, 288 page mappings
+P10 overlay inventory, isolated app, A/B/C, 2 x 256 references and 48 rejections
+P11 180 hosts, init breakdown, 13 index rejections and PIE address controls
+P12 4 x 256 activations, 96 rejections, 128 processes, 4096 samples
+P13 12 boundary controls, 42 hosts, 588 stack growth observations
+P14 source and binary hashes, 1602 calls, 10 WasmGC passes, 6 rejections, 8 linear passes, 150 measured hosts
+P8-P14 records verified
+P8 trace, disassembly, 66 windows and summaries reproduced
+Results: /tmp/wasm-go-next.618A8LqD/tree/experiments/loader/next/artifacts

@@ -1,0 +1,40 @@
+package main
+
+import (
+	. "cmd/labloader/common"
+	"cmd/labloader/link"
+	"errors"
+	"fmt"
+	"os"
+	"strings"
+	"syscall"
+)
+
+// Only compiled into the fault-injection binary. No test doubles for loader calls.
+func lostProof(stage string) {
+	Must(Init())
+	p := &publisher{history: map[[32]byte]bool{}}
+	old, err := p.install(bBytes, nil, false)
+	Must(err)
+	TestFault = stage
+	if stage == "registered" || stage == "lostpin" {
+		_, e := p.install(cBytes, nil, false)
+		Check(e != nil && strings.Contains(e.Error(), "test interruption after registration"), "post-link failure")
+		Check(p.slots[1].module == link.LabPin(1) && p.slots[1].eval == nil && link.LabCount() == 2, "lost retained module")
+	} else {
+		link.TestShortUnmap = stage == "short"
+		data, e := os.ReadFile(os.Args[2])
+		Must(e)
+		_, r, e := p.loadVersion(data, "dyn/missing", "dyn/missing.Eval")
+		Check(e != nil && strings.Contains(e.Error(), "dyn/missing.Absent") && !r.Cleared, "unexpected result")
+		if stage == "short" {
+			Check(errors.Is(e, syscall.EINVAL) && Mapping(r.Code) == "" && strings.Contains(Mapping(r.Data), " rw-p "), "unmap control")
+			fmt.Println("unmap EINVAL code_absent=true data_still_mapped=true")
+		}
+		Check(p.slots[1] == nil && p.quarantine[1] == 8192 && link.LabCount() == 1, "lost uncertain charge")
+	}
+	p.snap("uncertain")
+	_, err = p.install(aBytes, nil, false)
+	Check(p.blocked && err == full && p.used == 2 && p.bytes == 16384 && p.active.Load() == old && old.eval(17) == 42, "admission did not stop")
+	fmt.Printf("PASS stage=%s charged=%d bytes=%d blocked=true B=42\n", stage, p.used, p.bytes)
+}

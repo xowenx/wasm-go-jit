@@ -1,0 +1,16 @@
+# lab.local/wasmgc/roots
+lab.local/wasmgc/roots/roots.go:38:19: write barrier
+lab.local/wasmgc/roots/roots.go:38:35: write barrier
+lab.local/wasmgc/roots/roots.go:44:16: write barrier
+lab.local/wasmgc/roots/roots.go:44:26: write barrier
+lab.local/wasmgc/roots/roots.go:46:37: write barrier
+lab.local/wasmgc/roots/roots.go:73:21: write barrier
+lab.local/wasmgc/roots/roots.go:165:28: write barrier
+lab.local/wasmgc/roots/roots.go:170:16: write barrier
+lab.local/wasmgc/roots/roots.go:189:21: write barrier
+lab.local/wasmgc/roots/roots.go:199:14: write barrier
+lab.local/wasmgc/roots/roots.go:152:16: write barrier
+lab.local/wasmgc/roots/roots.go:163:16: write barrier
+lab.local/wasmgc/roots/roots.go:175:16: write barrier
+lab.local/wasmgc/roots/roots.go:179:17: write barrier
+lab.local/wasmgc/roots/roots.go:205:16: write barrier

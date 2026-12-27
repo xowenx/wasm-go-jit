@@ -1,0 +1,83 @@
+== v8-default original
+V8 v24.22.3 13.6.233.17-node.63 original check 442 62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a
+Compiled function 0x457f1bb0#3 using Liftoff, took 0 ms and 16272 bytes; bodysize 14 codesize 292
+Compiled function 0x457f1bb0#1 using Liftoff, took 0 ms and 16600 bytes; bodysize 43 codesize 280
+Compiled function 0x457f1bb0#2 using Liftoff, took 0 ms and 18264 bytes; bodysize 121 codesize 588
+Compiled function 0x457f1bb0#0 using Liftoff, took 0 ms and 16152 bytes; bodysize 47 codesize 204
+Compiled function 0x457f1bb0#0 using TurboFan, took 7 ms and 53912 / 129400 max/total bytes; bodysize 47 codesize 232 name wasm-function#0
+PASS cases=1602 independent_instances=true
+== v8-default trap
+V8 v24.22.3 13.6.233.17-node.63 trap check 472 698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a
+Compiled function 0xea42a90#4 using Liftoff, took 0 ms and 16272 bytes; bodysize 14 codesize 292
+Compiled function 0xea42a90#1 using Liftoff, took 0 ms and 16600 bytes; bodysize 43 codesize 280
+Compiled function 0xea42a90#2 using Liftoff, took 0 ms and 18264 bytes; bodysize 121 codesize 588
+Compiled function 0xea42a90#0 using Liftoff, took 0 ms and 16152 bytes; bodysize 47 codesize 204
+Compiled function 0xea42a90#0 using TurboFan, took 3 ms and 53912 / 129400 max/total bytes; bodysize 47 codesize 232 name wasm-function#0
+Compiled function 0xea42a90#3 using Liftoff, took 0 ms and 15792 bytes; bodysize 14 codesize 160
+trap 32 array element access out of bounds
+trap -1 array element access out of bounds
+PASS cases=1602 independent_instances=true
+== quick-compiler original
+mode=compiler name=original action=check len=442 sha256=62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a
+jit stage=first available=true compiled=2 optimized=0 interpreted=0 instr_exits=0 osr=0 refused=map[]
+jit stage=checked available=true compiled=4 optimized=1 interpreted=0 instr_exits=0 osr=0 refused=map[]
+PASS cases=1602 independent_instances=true
+== quick-compiler trap
+mode=compiler name=trap action=check len=472 sha256=698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a
+jit stage=first available=true compiled=2 optimized=0 interpreted=0 instr_exits=0 osr=0 refused=map[]
+jit stage=checked available=true compiled=4 optimized=1 interpreted=0 instr_exits=0 osr=0 refused=map[]
+trap 32 array element access out of bounds
+trap -1 array element access out of bounds
+jit stage=after_traps available=true compiled=5 optimized=1 interpreted=0 instr_exits=0 osr=0 refused=map[]
+PASS cases=1602 independent_instances=true
+== quick-interpreter original
+mode=interpreter name=original action=check len=442 sha256=62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a
+jit stage=first available=true compiled=0 optimized=0 interpreted=2 instr_exits=0 osr=0 refused=map[]
+jit stage=checked available=true compiled=0 optimized=0 interpreted=4 instr_exits=0 osr=0 refused=map[]
+PASS cases=1602 independent_instances=true
+== quick-interpreter trap
+mode=interpreter name=trap action=check len=472 sha256=698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a
+jit stage=first available=true compiled=0 optimized=0 interpreted=2 instr_exits=0 osr=0 refused=map[]
+jit stage=checked available=true compiled=0 optimized=0 interpreted=4 instr_exits=0 osr=0 refused=map[]
+trap 32 array element access out of bounds
+trap -1 array element access out of bounds
+jit stage=after_traps available=true compiled=0 optimized=0 interpreted=5 instr_exits=0 osr=0 refused=map[]
+PASS cases=1602 independent_instances=true
+== wgc-interpreter original
+mode=interpreter name=original action=check len=442 sha256=62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a
+PASS cases=1602 independent_instances=true
+== wgc-interpreter trap
+mode=interpreter name=trap action=check len=472 sha256=698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a
+trap 32 wasm error: out of bounds memory access
+trap -1 wasm error: out of bounds memory access
+PASS cases=1602 independent_instances=true
+== wago-native original
+mode=native name=original action=check len=442 sha256=62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a
+code_bytes=3028 roots={Required:true Exact:true Reason: Safepoints:2 Callsites:0 MaximumRoots:0 MetadataBytes:25}
+PASS cases=1602 independent_instances=true
+== wago-native trap
+mode=native name=trap action=check len=472 sha256=698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a
+code_bytes=3444 roots={Required:true Exact:true Reason: Safepoints:2 Callsites:0 MaximumRoots:0 MetadataBytes:25}
+typed=TrapBuiltin specific_bounds_message= false
+trap 32 wasm trap: builtin.trap executed
+typed=TrapBuiltin specific_bounds_message= false
+trap -1 wasm trap: builtin.trap executed
+PASS cases=1602 independent_instances=true
+== wgc-compiler original
+mode=compiler name=original action=check len=442 sha256=62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a
+REJECT compile wasm-gc modules (struct/array types) are not supported by the optimizing compiler; use the interpreter
+== wgc-compiler trap
+mode=compiler name=trap action=check len=472 sha256=698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a
+REJECT compile wasm-gc modules (struct/array types) are not supported by the optimizing compiler; use the interpreter
+== wazero-interpreter original
+mode=interpreter name=original action=check len=442 sha256=62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a
+REJECT compile section type: read 0-th type: invalid byte: 0x5e != 0x60
+== wazero-interpreter trap
+mode=interpreter name=trap action=check len=472 sha256=698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a
+REJECT compile section type: read 0-th type: invalid byte: 0x5e != 0x60
+== wazero-compiler original
+mode=compiler name=original action=check len=442 sha256=62654fabed8da8f73e235c2c20891a5f02e74ac496ebfb21a1988b5c7da30b7a
+REJECT compile section type: read 0-th type: invalid byte: 0x5e != 0x60
+== wazero-compiler trap
+mode=compiler name=trap action=check len=472 sha256=698a2e405211b4ec8a387c11692d648538690c3110b8680add2f1fc0209e930a
+REJECT compile section type: read 0-th type: invalid byte: 0x5e != 0x60

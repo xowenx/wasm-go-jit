@@ -1,0 +1,13 @@
+wazero-normal: go1.27.5
+	path	example.org/wasmgc/residency/minimal
+	mod	example.org/wasmgc/residency	(devel)	
+	dep	github.com/tetratelabs/wazero	v1.12.0	h1:DuWcpNu/FzgEXgGBDp8J1Spc+CWOvvtvVyjKlaZopYU=
+	dep	golang.org/x/sys	v0.44.0	h1:ildZl3J4uzeKP07r2F++Op7E9B29JRUy+a27EibtBTQ=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-tags=quickjs_jit
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
