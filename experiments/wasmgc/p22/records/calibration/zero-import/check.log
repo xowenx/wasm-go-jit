@@ -1,0 +1,16 @@
+w 9113687 3d85ba0b85fb2de3de4ef8e720e91048ecb3013a2a7d1f05ec25ee4b0e69f6bb
+j 9971070 6647b0524c3c85c93c5da10302531dbecf7aab5489e5b36134d780d9df689e1a
+jd 9981507 cdae0df82c33257f280dec23605b26816a2cf9445967ce244d4eed664a1a06b5
+patching file front/emit.go
+patching file roots/roots.go
+w 9123892 b9269fb175234970b1b33ace4346103454b005af38218cb3f1e02c52daca35a0
+Traceback (most recent call last):
+  File "$FUSION/run.py", line 627, in <module>
+    gates(root, out)
+  File "$FUSION/run.py", line 397, in gates
+    print(side, validate_semantics(out, side, prods), flush=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$FUSION/run.py", line 255, in validate_semantics
+    assert g["root_summary"]["counts"]["After"] == 0
+           ~^^^^^^^^^^^^^^^^
+KeyError: 'root_summary'

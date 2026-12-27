@@ -1,0 +1,32 @@
+?   	lab.local/wasmgc/cmd/inspect	[no test files]
+?   	lab.local/wasmgc/cmd/products	[no test files]
+=== RUN   TestLowerMaps
+=== RUN   TestLowerMaps/../../../loader/next/artifacts/p14/original.wasm
+=== RUN   TestLowerMaps/../../../shadow-stack/nodes.wasm
+=== RUN   TestLowerMaps/../fixtures/handoff.wasm
+=== RUN   TestLowerMaps/../fixtures/numeric.wasm
+=== RUN   TestLowerMaps/../fixtures/dense.wasm
+--- PASS: TestLowerMaps (0.01s)
+    --- PASS: TestLowerMaps/../../../loader/next/artifacts/p14/original.wasm (0.00s)
+    --- PASS: TestLowerMaps/../../../shadow-stack/nodes.wasm (0.00s)
+    --- PASS: TestLowerMaps/../fixtures/handoff.wasm (0.00s)
+    --- PASS: TestLowerMaps/../fixtures/numeric.wasm (0.00s)
+    --- PASS: TestLowerMaps/../fixtures/dense.wasm (0.00s)
+=== RUN   TestCache
+--- PASS: TestCache (0.00s)
+=== RUN   TestVariants
+--- PASS: TestVariants (0.00s)
+=== RUN   TestTypes
+--- PASS: TestTypes (0.00s)
+=== RUN   TestEncodings
+--- PASS: TestEncodings (0.00s)
+=== RUN   TestTruncation
+--- PASS: TestTruncation (0.01s)
+PASS
+ok  	lab.local/wasmgc/front	0.024s
+=== RUN   TestScopes
+--- PASS: TestScopes (0.00s)
+=== RUN   TestGraph
+--- PASS: TestGraph (0.00s)
+PASS
+ok  	lab.local/wasmgc/roots	0.004s

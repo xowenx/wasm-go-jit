@@ -1,0 +1,15 @@
+w 9113687 3d85ba0b85fb2de3de4ef8e720e91048ecb3013a2a7d1f05ec25ee4b0e69f6bb
+j 9971070 6647b0524c3c85c93c5da10302531dbecf7aab5489e5b36134d780d9df689e1a
+jd 9981507 a0ca44b1c58a081baa4574e42c79a44e54632649aed285805cc2be595a40f113
+patching file front/emit.go
+patching file roots/roots.go
+w 9123892 77505d4df2624970fd67f7ac963893478bbeb292938d0ed5d237e71284c3ad89
+L-C [{'side': 'L-C', 'case': 'original', 'actions': 1742, 'starts': 3, 'paths': 3538, 'callbacks': 14161}, {'side': 'L-C', 'case': 'trap', 'actions': 1746, 'starts': 3, 'paths': 3542, 'callbacks': 14177}, {'side': 'L-C', 'case': 'constant', 'actions': 1742, 'starts': 3, 'paths': 3538, 'callbacks': 14161}, {'side': 'L-C', 'case': 'length', 'actions': 1742, 'starts': 3, 'paths': 2678, 'callbacks': 10721}, {'side': 'L-C', 'case': 'renumber', 'actions': 1742, 'starts': 3, 'paths': 3538, 'callbacks': 14161}]
+L-C GC/cancel cases 20
+fused [{'side': 'fused', 'case': 'original', 'actions': 1742, 'starts': 3, 'paths': 3538, 'callbacks': 3547}, {'side': 'fused', 'case': 'trap', 'actions': 1746, 'starts': 3, 'paths': 3542, 'callbacks': 3551}, {'side': 'fused', 'case': 'constant', 'actions': 1742, 'starts': 3, 'paths': 3538, 'callbacks': 3547}, {'side': 'fused', 'case': 'length', 'actions': 1742, 'starts': 3, 'paths': 2678, 'callbacks': 2687}, {'side': 'fused', 'case': 'renumber', 'actions': 1742, 'starts': 3, 'paths': 3538, 'callbacks': 3547}]
+fused GC/cancel cases 20
+first diagnostics passed
+first pairs checked
+second diagnostics passed
+second pairs checked
+P22 verified: products, semantics, scheduling, diagnostics, both paired rounds

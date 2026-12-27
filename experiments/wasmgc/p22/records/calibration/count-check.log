@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "$FUSION/run.py", line 322, in check_schedule
+    assert extra == INC * unit, (side, count, extra)
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: ('L-C', 4194823, 4194305)

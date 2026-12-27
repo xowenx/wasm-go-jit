@@ -1,0 +1,13 @@
+side,job,tasks,observed,callbacks,balance,checksum
+fused,warm,64,wazevo,6341,35840,-2422467040
+fused,timed,0,wazevo,6149,33792,0
+fused,timed,128,wazevo,6149,33792,-1556595648
+L-C,warm,64,wazevo,25355,35840,-2422467040
+L-C,timed,0,wazevo,24587,33792,0
+L-C,timed,128,wazevo,24587,33792,-1556595648
+J-C,warm,64,native,,35840,-2422467040
+J-C,timed,0,native,,33792,0
+J-C,timed,128,native,,33792,-1556595648
+J-I,warm,64,interpreter,,35840,-2422467040
+J-I,timed,0,interpreter,,33792,0
+J-I,timed,128,interpreter,,33792,-1556595648

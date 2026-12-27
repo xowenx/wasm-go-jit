@@ -1,0 +1,24 @@
+2026-12-27T14:44:20Z
+9e7d61765036ded897679e087561dc545b9d23fbf8c2a1784847cf029b38d6de
+go version go1.27.5 linux/amd64
+{
+	"CGO_ENABLED": "0",
+	"GOAMD64": "v1",
+	"GOARCH": "amd64",
+	"GOEXPERIMENT": "",
+	"GOFLAGS": "",
+	"GOOS": "linux"
+}
+GOMAXPROCS=4
+1fcdb0e285e56e390b52bbea138df3d61db8da3212600b172896302e42cf543c  go.mod
+1a44ab56b1fd479e70001bad993d28090b61c7b9825afc4c5bf6f5a43fd0d5df  go.sum
+2e4f5e87127ad3e5de7ba1d8a6e2a78d5ec21aca00e5144e8cebf92b67113a88  wasm/internal/engine/jit_test.go
+5a816d46520799deee9851843b90d08abefad450e13e8695a71b9ac75deeb281  wasm/internal/engine/jit_gc_test.go
+008e68edf6d6607b53daf88ad5130d8b60fdb6b3a8f608e5a0687de7ca9862f9  wasm/internal/engine/jitopt_gc_test.go
+3f8ffe6302d1ff5382642c360d9aeec7cdc8af14934f071bf35b2659ff91a63c  wasm/internal/engine/jitbudget_test.go
+9a066095a7abb1dc455df07aaa25dd2df43decffa6e0e9d6c8a5afc5cfaf8d92  wasm/reentry_test.go
+b3f66757e2f84bfc66ad7d5132c620a2392bd9c39c9d5401e253ff52895ceedc  go.mod
+8636998393adc6606e3d7fcff44b7be8b73925f3ef8d2cd17339dd02adbbcc17  go.sum
+815d6be73a62c7b546487139175740473271f272fa666359198e49a0f480e91a  internal/engine/wazevo/engine_test.go
+33dcbd5ba4480fcba318d3b67a5ff2257cf3e609ff7e06d7741888a16fae227b  internal/integration_test/engine/adhoc_test.go
+a8638ac18cfd72fdc35c4f8910582f7ac503f4729ffb2c8d5628b8117161ecb6  internal/integration_test/engine/hammer_test.go

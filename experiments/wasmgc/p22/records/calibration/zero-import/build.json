@@ -1,0 +1,23 @@
+{
+  "env": {
+    "CGO_ENABLED": "0",
+    "GOAMD64": "v1",
+    "GOENV": "off",
+    "GOEXPERIMENT": "",
+    "GOFLAGS": "",
+    "GOMAXPROCS": "4",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off"
+  },
+  "go": "go version go1.27.5 linux/amd64",
+  "node": "v24.22.3",
+  "python": "3.12.14",
+  "sources": {
+    "contract_test.go.txt": "7d0d724715902b5d186c4d218555810ff7882e6750c1ae3007f4dca3ce3165bc",
+    "path.patch": "79cb25eec16bc871c72600872c815b982825c25386727bb4a17d54554e440842",
+    "run.py": "e750cdcbfadfa1ee847fee1e4973b9b4e67e348b269efca8e5554a61d272da9e",
+    "witness.mjs": "de1072a4aa2f02d474e1b91b8f7ca80676815173426920474a16423480d94046",
+    "witness.py": "3c62f9677d8a1c348e10962e65632deb4768b0c6eef29cefbf1ab038e8a4f77b"
+  },
+  "time": "2026-12-27T15:09:02.776759+00:00"
+}

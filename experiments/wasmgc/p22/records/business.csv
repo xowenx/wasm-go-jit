@@ -1,0 +1,11 @@
+side,case,actions,starts,paths,callbacks
+L-C,original,1742,3,3538,14161
+L-C,trap,1746,3,3542,14177
+L-C,constant,1742,3,3538,14161
+L-C,length,1742,3,2678,10721
+L-C,renumber,1742,3,3538,14161
+fused,original,1742,3,3538,3547
+fused,trap,1746,3,3542,3551
+fused,constant,1742,3,3538,3547
+fused,length,1742,3,2678,2687
+fused,renumber,1742,3,3538,3547

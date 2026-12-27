@@ -1,0 +1,104 @@
+--- a/front/emit.go
++++ b/front/emit.go
+@@ -11 +11 @@
+-const ABI = "wasmgc-lab/1"
++const ABI = "wasmgc-lab/p22-path-1"
+@@ -156,0 +157 @@
++	paths := e.paths(b)
+@@ -161,0 +163,3 @@
++		if emit := paths[i]; emit != nil {
++			emit(&w)
++		} else {
+@@ -238,0 +243 @@
++		}
+@@ -441,0 +447,53 @@
++
++// paths is called for each of the encoder's two passes, after validation.
++// Keep one nonempty source span per op, including the three deferred checks.
++func (e *encoder) paths(b *Body) map[int]func(*buffer) {
++	ops := b.Ops
++	paths := make(map[int]func(*buffer))
++	for i, g := range ops {
++		if g.Code != 0x23 || i+3 >= len(ops) || ops[i+1].Code != 0xd4 || ops[i+2].Code != 0xfb02 {
++			continue
++		}
++		nn, get := ops[i+1], ops[i+2]
++		ty, field := int(get.A), int(get.B)
++		t := e.m.Types[ty].Fields[field].T
++		if t < 0 || e.m.Types[t.Index()].Kind != Array || e.m.Types[t.Index()].Fields[0].T != I32 {
++			continue
++		}
++		j, name, n, res := arrayUse(b, i+3)
++		if name == "" {
++			continue
++		}
++		// The first three emitted constants survive any pure index/value
++		// expression. Only the terminal helper borrows references, in Go.
++		paths[i] = func(w *buffer) { w.constant(int(g.A)) }
++		paths[i+1] = func(w *buffer) { w.constant(nn.Offset) }
++		paths[i+2] = func(w *buffer) { w.constant(get.Offset) }
++		paths[j] = func(w *buffer) { e.helper(w, name, ty, field, 3+n, res, ops[j].Offset) }
++	}
++	return paths
++}
++
++// Relative stack depth proves that scalar arguments are independent of the
++// pre-existing stack. Never defer a null check past a call, trap or side effect.
++func arrayUse(b *Body, first int) (int, string, int, int) {
++	depth := 0
++	for j := first; j < len(b.Ops); j++ {
++		op := b.Ops[j]
++		switch {
++		case op.Code == 0x41 || (op.Code == 0x20 && b.Locals[op.A] == I32):
++			depth++
++		case op.Code == 0x6a && depth >= 2:
++			depth--
++		case op.Code == 0xfb0f && depth == 0:
++			return j, "path_len", 0, 1
++		case op.Code == 0xfb0b && depth == 1:
++			return j, "path_read", 1, 1
++		case op.Code == 0xfb0e && depth == 2:
++			return j, "path_write", 2, 0
++		default:
++			return 0, "", 0, 0
++		}
++	}
++	return 0, "", 0, 0
++}
+--- a/roots/roots.go
++++ b/roots/roots.go
+@@ -148,0 +149,2 @@
++	case "path_len", "path_read", "path_write":
++		return f.path(b, v, at)
+@@ -229,0 +232,31 @@
++
++// path runs inside Apply after its closed-instance check. No borrowed
++// pointer survives this call. Re-read both edges even after re-entry.
++func (f *Frame) path(b front.Binding, v []uint64, at uint32) uint32 {
++	box := f.owner.globals[uint32(v[0])]
++	if box == nil {
++		panic(fmt.Sprintf("null reference at source offset %d", uint32(v[1])))
++	}
++	f.check(box, front.Ref(b.Type, false), uint32(v[2]))
++	m := f.owner.layout
++	ty := m.Types[b.Type].Fields[b.Field].T.Index()
++	a := f.check(box.Links[b.Field], front.Ref(ty, false), at)
++	if m.Types[ty].Kind != front.Array {
++		panic("array type required")
++	}
++	if b.Operation == "path_len" {
++		return uint32(len(a.Elements))
++	}
++	i := uint32(v[3])
++	if uint64(i) >= uint64(len(a.Elements)) {
++		panic(fmt.Sprintf("array index %d out of bounds at source offset %d", i, at))
++	}
++	if b.Operation == "path_read" {
++		return a.Elements[i]
++	}
++	if !m.Types[ty].Fields[0].Mutable {
++		panic("immutable array")
++	}
++	a.Elements[i] = uint32(v[4])
++	return 0
++}

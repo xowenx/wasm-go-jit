@@ -1,0 +1,44 @@
+{"Time":"2026-12-27T22:44:43.567983327+08:00","Action":"start","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine"}
+{"Time":"2026-12-27T22:44:43.573748704+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITGC"}
+{"Time":"2026-12-27T22:44:43.573928693+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITGC","Output":"=== RUN   TestJITGC\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:43.580729616+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITGC","Output":"--- PASS: TestJITGC (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:43.580773343+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITGC","Elapsed":0.01}
+{"Time":"2026-12-27T22:44:43.580967911+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITGCUnderCollection"}
+{"Time":"2026-12-27T22:44:43.580971858+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITGCUnderCollection","Output":"=== RUN   TestJITGCUnderCollection\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:43.874976391+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITGCUnderCollection","Output":"--- PASS: TestJITGCUnderCollection (0.29s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:43.875079695+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITGCUnderCollection","Elapsed":0.29}
+{"Time":"2026-12-27T22:44:43.875098311+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITHostReentry"}
+{"Time":"2026-12-27T22:44:43.875107732+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITHostReentry","Output":"=== RUN   TestJITHostReentry\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:43.875457823+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITHostReentry","Output":"--- PASS: TestJITHostReentry (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:43.875476417+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITHostReentry","Elapsed":0}
+{"Time":"2026-12-27T22:44:43.875483125+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITDropKeepsFrames"}
+{"Time":"2026-12-27T22:44:43.875487913+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITDropKeepsFrames","Output":"=== RUN   TestJITDropKeepsFrames\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:43.892296988+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITDropKeepsFrames","Output":"--- PASS: TestJITDropKeepsFrames (0.02s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:43.892631676+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITDropKeepsFrames","Elapsed":0.02}
+{"Time":"2026-12-27T22:44:43.892643834+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITDropKeepsInterleavedFrames"}
+{"Time":"2026-12-27T22:44:43.892647672+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITDropKeepsInterleavedFrames","Output":"=== RUN   TestJITDropKeepsInterleavedFrames\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.171760045+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITDropKeepsInterleavedFrames","Output":"--- PASS: TestJITDropKeepsInterleavedFrames (0.28s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.171983601+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestJITDropKeepsInterleavedFrames","Elapsed":0.28}
+{"Time":"2026-12-27T22:44:44.17200635+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC"}
+{"Time":"2026-12-27T22:44:44.172009555+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC","Output":"=== RUN   TestOptGC\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.17358061+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/idle"}
+{"Time":"2026-12-27T22:44:44.173587281+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/idle","Output":"=== RUN   TestOptGC/idle\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.182529397+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/idle","Output":"--- PASS: TestOptGC/idle (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.18256334+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/idle","Elapsed":0.01}
+{"Time":"2026-12-27T22:44:44.182570746+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/marking"}
+{"Time":"2026-12-27T22:44:44.182573231+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/marking","Output":"=== RUN   TestOptGC/marking\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.18611757+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/marking","Output":"--- PASS: TestOptGC/marking (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.186128149+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/marking","Elapsed":0}
+{"Time":"2026-12-27T22:44:44.186312052+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/clobbered"}
+{"Time":"2026-12-27T22:44:44.186320287+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/clobbered","Output":"=== RUN   TestOptGC/clobbered\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.189524296+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/clobbered","Output":"--- PASS: TestOptGC/clobbered (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.189537028+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC/clobbered","Elapsed":0}
+{"Time":"2026-12-27T22:44:44.189541434+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC","Output":"--- PASS: TestOptGC (0.02s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.189544174+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGC","Elapsed":0.02}
+{"Time":"2026-12-27T22:44:44.189597439+08:00","Action":"run","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGCUnderCollection"}
+{"Time":"2026-12-27T22:44:44.18960034+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGCUnderCollection","Output":"=== RUN   TestOptGCUnderCollection\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.444778578+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGCUnderCollection","Output":"--- PASS: TestOptGCUnderCollection (0.25s)\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.444844173+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Test":"TestOptGCUnderCollection","Elapsed":0.25}
+{"Time":"2026-12-27T22:44:44.444853508+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-27T22:44:44.446206843+08:00","Action":"output","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Output":"ok  \tgithub.com/go-quickjs/go-quickjs/wasm/internal/engine\t0.877s\n"}
+{"Time":"2026-12-27T22:44:44.446276534+08:00","Action":"pass","Package":"github.com/go-quickjs/go-quickjs/wasm/internal/engine","Elapsed":0.878}
