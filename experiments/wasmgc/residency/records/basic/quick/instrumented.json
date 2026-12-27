@@ -1,0 +1,32 @@
+[
+  {
+    "file": "github.com/go-quickjs/go-quickjs/wasm/runtime.go",
+    "before": "1347aea398bb1042d51a28fb1953ac53cee4d64c183f0aa0a6bad075ee691e18",
+    "after": "3d4d74d04122864e52ce11fc920abac591ce6b0b9af05643302d730216efdd97"
+  },
+  {
+    "file": "github.com/go-quickjs/go-quickjs/wasm/config.go",
+    "before": "476c874158a65a074fc530962d8309ea17a4b18e2f4270c9e89b6024233080d9",
+    "after": "c7042f557799704ef7a3b525eface56cc24115e9be1489cfad711b430b1b1215"
+  },
+  {
+    "file": "github.com/go-quickjs/go-quickjs/wasm/internal/engine/jitbudget.go",
+    "before": "c880b25b3fc567d702f5e8f33af6bef740f760c3be6312ff2298c8c1003b4a3e",
+    "after": "137d047774a7294560a687c98ca56c1acc9a7d176eaf794eb5008c5e4fe53aa4"
+  },
+  {
+    "file": "github.com/go-quickjs/go-quickjs/wasm/internal/engine/jit_mem.go",
+    "before": "6a0b8fcc9a25a3f42f36bc3596ec03b2eb825c4395b4ccf72a317edeacde76fa",
+    "after": "eae70ac3b47c3a37fd5c41b8186aa0a720d6e7548f424a279f769ab421b67d9e"
+  },
+  {
+    "file": "github.com/go-quickjs/go-quickjs/internal/jit/arena.go",
+    "before": "9b79b6a33672f838dac7947ca80c0ba728d4e9b25c0ae2a4bee3628f99c30853",
+    "after": "35ed5be8db646f1416044dd46ad89bb91025db4d0a03d406b0265ebf047c2331"
+  },
+  {
+    "file": "github.com/go-quickjs/go-quickjs/internal/jit/memory_unix.go",
+    "before": "ad17c725b3d072b89e553eab0f1fea67518b63f7684fd0aee8e788e1b3f6655c",
+    "after": "852ecc0d946264c66c78ef183c21bb604cda8999c92f58f237b3a6eb899b63c3"
+  }
+]

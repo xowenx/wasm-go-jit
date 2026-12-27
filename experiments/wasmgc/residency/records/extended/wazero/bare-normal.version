@@ -1,0 +1,11 @@
+bare-normal: go1.27.5
+	path	example.org/wasmgc/residency/minimal
+	mod	example.org/wasmgc/residency	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-tags=quickjs_jit
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

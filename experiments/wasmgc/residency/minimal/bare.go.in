@@ -1,0 +1,7 @@
+package main
+
+import "context"
+
+func run(ctx context.Context, _ []byte, n uint32, _ string) uint32 {
+	return add(ctx, n)
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "family": "qbe",
+    "flags": "normal",
+    "bytes": 12513040,
+    "checks": {
+      "c": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/qbe-normal-c.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/qbe-normal",
+          "add.wasm",
+          "4294967294",
+          "c"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "37855 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/qbe-normal\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"c\"], 0x7ffd2817b178 /* 3 vars */) = 0\n37855 clone(child_stack=0x1cb6cd0d8000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1cb6cd0f6090) = 37856\n37855 clone(child_stack=0x1cb6cd112000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1cb6cd0f6890) = 37857\n37855 clone(child_stack=0x1cb6cd10e000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1cb6cd0f7090) = 37858\n37857 clone(child_stack=0x1cb6cd198000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1cb6cd180090) = 37859\n37856 tgkill(37855, 37855, SIGURG <unfinished ...>\n37855 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=37855, si_uid=1000} ---\n37856 <... tgkill resumed>)             = 0\n37856 tgkill(37855, 37855, SIGURG)      = 0\n37855 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=37855, si_uid=1000} ---\n37855 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 4
+        }
+      }
+    },
+    "sha": "edac0c3aea2e10cd93365a3b5edd82d82ccf0ac8ff27d5e60f90adbb173390f4",
+    "input": "9f46292e39f5a9cccfa5a5266750153632d453944e0f53a0b5071dc72ee8ec12"
+  },
+  {
+    "family": "qbe",
+    "flags": "stripped",
+    "bytes": 8732832,
+    "checks": {
+      "c": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/qbe-stripped-c.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/qbe-stripped",
+          "add.wasm",
+          "4294967294",
+          "c"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "37893 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/qbe-stripped\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"c\"], 0x7ffeff3ca308 /* 3 vars */) = 0\n37893 clone(child_stack=0x2edc3a84000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2edc3aa2090) = 37894\n37893 clone(child_stack=0x2edc3abe000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2edc3aa2890) = 37895\n37893 clone(child_stack=0x2edc3aba000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2edc3aa3090) = 37896\n37895 clone(child_stack=0x2edc3b18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2edc3b00090) = 37897\n37893 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 4
+        }
+      }
+    },
+    "sha": "63bab152be0b6ad06362f10fee9340b800d15feafa602ec8b9f41917ab362dd5",
+    "input": "9f46292e39f5a9cccfa5a5266750153632d453944e0f53a0b5071dc72ee8ec12"
+  },
+  {
+    "family": "bare",
+    "flags": "normal",
+    "bytes": 2475954,
+    "checks": {
+      "c": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/bare-normal-c.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/bare-normal",
+          "add.wasm",
+          "4294967294",
+          "c"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "37931 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/bare-normal\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"c\"], 0x7ffee83cd9b8 /* 3 vars */) = 0\n37931 clone(child_stack=0x1f1db404000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1f1db422090) = 37932\n37931 clone(child_stack=0x1f1db43e000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1f1db422890) = 37933\n37931 clone(child_stack=0x1f1db43a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1f1db423090) = 37934\n37933 clone(child_stack=0x1f1db498000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1f1db480090) = 37935\n37932 tgkill(37931, 37934, SIGURG <unfinished ...>\n37931 clone(child_stack=0x1f1db494000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>\n37932 <... tgkill resumed>)             = 0\n37934 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=37931, si_uid=1000} ---\n37931 <... clone resumed>, tls=0x1f1db423890) = 37936\n37931 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 5
+        }
+      }
+    },
+    "sha": "67748593acba441b913eeb2df22b442abd0ee34cb59ff58b4a5ce747113ead28",
+    "input": "9f46292e39f5a9cccfa5a5266750153632d453944e0f53a0b5071dc72ee8ec12"
+  },
+  {
+    "family": "bare",
+    "flags": "stripped",
+    "bytes": 1597600,
+    "checks": {
+      "c": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/bare-stripped-c.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/bare-stripped",
+          "add.wasm",
+          "4294967294",
+          "c"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "37970 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/qbe/bare-stripped\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"c\"], 0x7ffdbc489a78 /* 3 vars */) = 0\n37970 clone(child_stack=0xad772678000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xad772696090) = 37971\n37970 clone(child_stack=0xad7726b2000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xad772696890) = 37972\n37970 clone(child_stack=0xad7726ae000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xad772697090) = 37973\n37972 clone(child_stack=0xad772718000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xad772700090) = 37974\n37970 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 4
+        }
+      }
+    },
+    "sha": "16656bc2448cb219592389be4925178f911761728d4b290b64461078a8a887c6",
+    "input": "9f46292e39f5a9cccfa5a5266750153632d453944e0f53a0b5071dc72ee8ec12"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "modernc.org/jit/wasm/internal/compiler/compiler.go",
+    "before": "de66e894e2d5d9ff6deb07afc14fd66e8e697498e14dfd9f979dcf053a55d95d",
+    "after": "74838ddb14b1ff6963205011eaca570341a3dab55b04688511411db5c8e7dbb3"
+  },
+  {
+    "file": "modernc.org/jit/wasm/runtime.go",
+    "before": "e860bf7decae693e89e5032ec4dd6b17458a3db93d9640a92552004901478612",
+    "after": "b002e315fd6b0a3d0b6fb6b0dd97a8329bbdb4b8851db69a3b4cfd9b0df5ef27"
+  },
+  {
+    "file": "modernc.org/qbe/internal/c9x/insb_mapped.go",
+    "before": "e23312d0adcdfd7db93eca35f220eb7041db673c3900f918a6b6870b285f0c95",
+    "after": "bd4f97b4b4811a7a6a9af3abde5034dc174cd9bcbbc27684386aaa7b632c7b68"
+  }
+]

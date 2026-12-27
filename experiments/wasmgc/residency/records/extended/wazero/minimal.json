@@ -1,0 +1,240 @@
+[
+  {
+    "family": "wazero",
+    "flags": "normal",
+    "bytes": 7362528,
+    "checks": {
+      "i": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-normal-i.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-normal",
+          "add.wasm",
+          "4294967294",
+          "i"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "36490 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-normal\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"i\"], 0x7fff67c07e28 /* 3 vars */) = 0\n36490 clone(child_stack=0x2a962e698000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2a962e6b6090) = 36491\n36490 clone(child_stack=0x2a962e6d2000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2a962e6b6890) = 36492\n36490 clone(child_stack=0x2a962e6ce000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2a962e6b7090) = 36493\n36492 clone(child_stack=0x2a962e718000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2a962e700090) = 36494\n36490 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 4
+        }
+      },
+      "c": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-normal-c.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-normal",
+          "add.wasm",
+          "4294967294",
+          "c"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "36498 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-normal\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"c\"], 0x7fffbb556278 /* 3 vars */) = 0\n36498 clone(child_stack=0x1d201dff2000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1d201e010090) = 36499\n36498 clone(child_stack=0x1d201e02c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1d201e010890) = 36500\n36498 clone(child_stack=0x1d201e028000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1d201e011090) = 36501\n36500 clone(child_stack=0x1d201e098000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1d201e080090) = 36502\n36498 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 4
+        }
+      }
+    },
+    "sha": "47bf2b1a2b5ea970c8360f956ee013ef2d038693f6638a2143f7af7b8b8f0ef9",
+    "input": "9f46292e39f5a9cccfa5a5266750153632d453944e0f53a0b5071dc72ee8ec12"
+  },
+  {
+    "family": "wazero",
+    "flags": "stripped",
+    "bytes": 4878496,
+    "checks": {
+      "i": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-stripped-i.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-stripped",
+          "add.wasm",
+          "4294967294",
+          "i"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "36535 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-stripped\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"i\"], 0x7ffd572e6808 /* 3 vars */) = 0\n36535 clone(child_stack=0x1b14daa36000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1b14daa54090) = 36536\n36535 clone(child_stack=0x1b14daa70000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1b14daa54890) = 36537\n36535 clone(child_stack=0x1b14daa6c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x1b14daa55090) = 36538\n36537 clone(child_stack=0x1b14daaa0000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>\n36536 tgkill(36535, 36538, SIGURG)      = 0\n36537 <... clone resumed>, tls=0x1b14daa88090) = 36539\n36538 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=36535, si_uid=1000} ---\n36535 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 4
+        }
+      },
+      "c": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-stripped-c.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-stripped",
+          "add.wasm",
+          "4294967294",
+          "c"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "36543 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/wazero-stripped\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"c\"], 0x7ffc197e5a48 /* 3 vars */) = 0\n36543 clone(child_stack=0x2891e74a0000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2891e74be090) = 36544\n36543 clone(child_stack=0x2891e74da000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2891e74be890) = 36545\n36543 clone(child_stack=0x2891e74d6000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2891e74bf090) = 36546\n36545 clone(child_stack=0x2891e7518000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2891e7500090) = 36547\n36543 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 4
+        }
+      }
+    },
+    "sha": "8d6f344b52e75bd375443acf1119db69639cba2e1790dbebaa53e21e921e4272",
+    "input": "9f46292e39f5a9cccfa5a5266750153632d453944e0f53a0b5071dc72ee8ec12"
+  },
+  {
+    "family": "bare",
+    "flags": "normal",
+    "bytes": 2475954,
+    "checks": {
+      "c": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/bare-normal-c.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/bare-normal",
+          "add.wasm",
+          "4294967294",
+          "c"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "36582 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/bare-normal\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"c\"], 0x7fff86923c28 /* 3 vars */) = 0\n36582 clone(child_stack=0x3a234caa0000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3a234cabe090) = 36583\n36582 clone(child_stack=0x3a234cada000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3a234cabe890) = 36584\n36582 clone(child_stack=0x3a234cad6000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3a234cabf090) = 36585\n36584 clone(child_stack=0x3a234cb18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3a234cb00090) = 36586\n36585 clone(child_stack=0x3a234cb14000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x3a234cb00890) = 36587\n36582 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 5
+        }
+      }
+    },
+    "sha": "67748593acba441b913eeb2df22b442abd0ee34cb59ff58b4a5ce747113ead28",
+    "input": "9f46292e39f5a9cccfa5a5266750153632d453944e0f53a0b5071dc72ee8ec12"
+  },
+  {
+    "family": "bare",
+    "flags": "stripped",
+    "bytes": 1597600,
+    "checks": {
+      "c": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/bare-stripped-c.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/bare-stripped",
+          "add.wasm",
+          "4294967294",
+          "c"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "36621 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/bare-stripped\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"c\"], 0x7ffdec92db58 /* 3 vars */) = 0\n36621 clone(child_stack=0xe36919de000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xe36919fc090) = 36622\n36621 clone(child_stack=0xe3691a18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xe36919fc890) = 36623\n36621 clone(child_stack=0xe3691a14000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xe36919fd090) = 36624\n36623 clone(child_stack=0xe3691a98000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0xe3691a80090) = 36625\n36622 tgkill(36621, 36621, SIGURG)      = 0\n36621 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=36621, si_uid=1000} ---\n36623 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 4
+        }
+      }
+    },
+    "sha": "16656bc2448cb219592389be4925178f911761728d4b290b64461078a8a887c6",
+    "input": "9f46292e39f5a9cccfa5a5266750153632d453944e0f53a0b5071dc72ee8ec12"
+  },
+  {
+    "family": "I",
+    "flags": "normal",
+    "bytes": 7581754,
+    "checks": {
+      "i": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/I-normal-i.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/I-normal",
+          "add.wasm",
+          "4294967294",
+          "i"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "36668 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/I-normal\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"i\"], 0x7ffee1665828 /* 3 vars */) = 0\n36668 clone(child_stack=0x178b96b92000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x178b96bb0090) = 36669\n36668 clone(child_stack=0x178b96bcc000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x178b96bb0890) = 36670\n36668 clone(child_stack=0x178b96bc8000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x178b96bb1090) = 36671\n36670 clone(child_stack=0x178b96c18000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x178b96c00090) = 36672\n36668 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 4
+        }
+      }
+    },
+    "sha": "8e4cd8d3967a44cad67864860b22f4017e4b7478154bd23eb790f8f2903d8bf2",
+    "input": "9f46292e39f5a9cccfa5a5266750153632d453944e0f53a0b5071dc72ee8ec12"
+  },
+  {
+    "family": "I",
+    "flags": "stripped",
+    "bytes": 5025952,
+    "checks": {
+      "i": {
+        "argv": [
+          "/usr/bin/strace",
+          "-qq",
+          "-f",
+          "-o",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/I-stripped-i.trace",
+          "-e",
+          "trace=%process",
+          "/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/I-stripped",
+          "add.wasm",
+          "4294967294",
+          "i"
+        ],
+        "code": 0,
+        "stdout": "4294967295\n",
+        "stderr": "",
+        "trace": "36705 execve(\"/workspace/scratch/wasmgc/tmp/wasmgc-residency-j7rciye0/wazero/I-stripped\", [\"/workspace/scratch/wasmgc/tmp/wa\"..., \"add.wasm\", \"4294967294\", \"i\"], 0x7fff0edc6228 /* 3 vars */) = 0\n36705 clone(child_stack=0x2d75855ce000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2d75855ec090) = 36706\n36705 clone(child_stack=0x2d7585608000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2d75855ec890) = 36707\n36705 clone(child_stack=0x2d7585604000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2d75855ed090) = 36708\n36705 clone(child_stack=0x2d7585694000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>\n36707 clone(child_stack=0x2d7585698000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>\n36705 <... clone resumed>, tls=0x2d75855ed890) = 36709\n36707 <... clone resumed>, tls=0x2d7585680090) = 36710\n36705 exit_group(0)                     = ?\n",
+        "processes": {
+          "execve": 1,
+          "thread_calls": 5
+        }
+      }
+    },
+    "sha": "1716ad2e28afe6f6102588720814ac6e1dade9ee20920ecca192b1f8d8cc08a0",
+    "input": "9f46292e39f5a9cccfa5a5266750153632d453944e0f53a0b5071dc72ee8ec12"
+  }
+]

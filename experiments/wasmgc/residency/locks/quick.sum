@@ -1,0 +1,4 @@
+github.com/go-quickjs/go-quickjs v0.49.4-0.20261226130247-2bbdfa8fe13f h1:RNbb899iLfuu00X60jqvuaUW8KXEW5FH0KqkuzAIRgY=
+github.com/go-quickjs/go-quickjs v0.49.4-0.20261226130247-2bbdfa8fe13f/go.mod h1:p6lsSiR1wt+gI4tsikVU4coMCOVRFMH1v9v2xbVqHqs=
+golang.org/x/sys v0.41.0 h1:Ivj+2Cp/ylzLiEU89QhWblYnOE9zerudt9Ftecq2C6k=
+golang.org/x/sys v0.41.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=

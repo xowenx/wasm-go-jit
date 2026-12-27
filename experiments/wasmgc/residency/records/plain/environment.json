@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-27T07:25:49.915392+00:00",
+  "git": "c6b37f2f522b80229c794a0179078caa207d3ad0dc48ba39d78d381af9c43f6f",
+  "start": "f5fe28dd422008bf2a535fdd05d874750181c35a51c9414bbe202f2c4a8a5e29",
+  "go": "go version go1.27.5 linux/amd64",
+  "python": "3.12.14",
+  "linux": "6.18.64",
+  "env": {
+    "PATH": "/nonexistent",
+    "GOMAXPROCS": "4",
+    "GOMEMLIMIT": "384MiB"
+  },
+  "limits": {
+    "as_bytes": 2147483648,
+    "cpu_seconds": 45,
+    "wall_seconds": 60,
+    "rss_stop_bytes": 536870912
+  },
+  "strace": "strace -- version 6.13",
+  "suite": "plain",
+  "modes": [
+    "J-I",
+    "J-C",
+    "W-C",
+    "L-I",
+    "L-C",
+    "L-Q"
+  ],
+  "argv": [
+    "experiments/wasmgc/residency/run.py",
+    "--suite",
+    "plain",
+    "--out",
+    "/workspace/scratch/wasmgc/residency/plain"
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+}

@@ -1,0 +1,24 @@
+qbe-stripped: go1.27.5
+	path	example.org/wasmgc/residency/minimal
+	mod	example.org/wasmgc/residency	(devel)	
+	dep	github.com/dustin/go-humanize	v1.1.0	h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
+	dep	github.com/google/uuid	v1.6.0	h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+	dep	github.com/remyoudompheng/bigfft	v0.0.0-20230129092748-24d4a6f8daec	h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=
+	dep	golang.org/x/sys	v0.49.0	h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+	dep	modernc.org/goabi0	v0.2.1	h1:3pes1FdZWxqXYzQzhqx9rUrcCWpAc5BqHSBNFaCNqDU=
+	dep	modernc.org/jit/qbe	v0.7.0	h1:Y/BF6lt9LtDUQGueu/KUEU2bn8UyXtGKU0LQFceD2VA=
+	dep	modernc.org/jit/wasm	v0.6.0	h1:X05eDOvbkShtdrS8euOeueN9pdT26AIe2OXhhUTCc3Q=
+	dep	modernc.org/libc	v1.82.12	h1:3LlUqDH3BODvwvLxiqSZi+5X0pihoY3a1U5ifImqiXo=
+	dep	modernc.org/libqbe	v0.20.2	h1:QLaw8IGDGsC2AGnfYOiWf2GNvm8gSDJywIegZXpGBkQ=
+	dep	modernc.org/mathutil	v1.7.1	h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU=
+	dep	modernc.org/memory	v1.13.0	h1:w9OBwQd9VNvf8vA+KRBf+Es0TFCGcQsXvRiOVpbRfAY=
+	dep	modernc.org/qbe	v0.20.5	h1:i89+5Yik0LNnuuas/cFTNyeCIcUNgl75TlyhKCF9idM=
+	dep	modernc.org/token	v1.1.0	h1:Xl7Ap9dKaEs5kLoOQeQmPWevfnk/DM5qcLcYlA8ys6Y=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-tags=quickjs_jit
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
