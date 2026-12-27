@@ -1,0 +1,32 @@
+package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+func init() {
+	commands["numeric"] = func(s *session, _ []string) {
+		s.load(false)
+		g := s.instantiate("numeric")
+		f := g.function("carry")
+		s.row["function_type"] = fmt.Sprintf("%T", f)
+		tests := [][3]uint32{{0, 2147483647, 2}, {1, 0xffffffff, 17}, {65532, 0x80000000, 1}}
+		var results []int32
+		for i, t := range tests {
+			got := g.one("carry", uint64(t[0]), uint64(t[1]), uint64(t[2]))
+			want := int32(t[1] + t[2])
+			require(got == want, "carry[%d] got %d want %d", i, got, want)
+			v, ok := g.m.Memory().ReadUint32Le(t[0])
+			require(ok && int32(v) == want, "memory at %d", t[0])
+			results = append(results, got)
+		}
+		_, err := g.call(g.ctx, f, 65533, 5, 3)
+		require(err != nil, "expected memory bounds trap")
+		s.row["bounds"] = err.Error()
+		require(strings.Contains(strings.ToLower(err.Error()), "bound"), "expected bounds error: %v", err)
+		require(g.one("carry", 65532, 5, 3) == 8, "trap recovery")
+		s.row["values"] = results
+		g.clear()
+	}
+}

@@ -96,6 +96,8 @@ def run(
     guest = work / "inputs" / (case + ".wasm")
     command = [str(work / "bin" / binary), mode, action, guest.name, *map(str, args)]
     env = {"PATH": "/nonexistent", "GOMAXPROCS": str(procs), "GOGC": "100", "LANG": "C"}
+    if mode.startswith("L-") and action not in ("timed","warm","cache","batch","budget"):
+        env["PRODUCTS"] = str((work / "products").resolve())
     if diagnostic:
         env["LAB_DIAGNOSTIC"] = "1"
     if trace:

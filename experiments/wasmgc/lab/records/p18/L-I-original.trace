@@ -1,0 +1,6 @@
+43613 execve("/workspace/scratch/wasmgc/try3/bin/w", ["/workspace/scratch/wasmgc/try3/b"..., "L-I", "contracts", "original.wasm", "start"], 0x7fff3c377b40 /* 6 vars */) = 0
+43613 clone(child_stack=0x2df109774000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2df109792090) = 43614
+43613 clone(child_stack=0x2df1097ae000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2df109792890) = 43615
+43613 clone(child_stack=0x2df1097aa000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2df109793090) = 43616
+43615 clone(child_stack=0x2df109818000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2df109800090) = 43617
+43613 exit_group(0)                     = ?

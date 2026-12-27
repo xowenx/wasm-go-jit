@@ -11,6 +11,7 @@ require (
 	github.com/ncruces/go-strftime v1.1.0 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	golang.org/x/sys v0.49.0 // indirect
+	lab.local/wasmgc v0.0.0
 	modernc.org/goabi0 v0.2.1 // indirect
 	modernc.org/jit/qbe v0.7.0 // indirect
 	modernc.org/libc v1.82.12 // indirect
@@ -20,3 +21,5 @@ require (
 	modernc.org/qbe v0.20.5 // indirect
 	modernc.org/token v1.1.0 // indirect
 )
+
+replace lab.local/wasmgc => ../..

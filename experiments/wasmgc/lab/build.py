@@ -51,7 +51,8 @@ def build(work, key, logs, refresh=False):
     )
     for name in ("go.mod", "go.sum"):
         shutil.copyfile(src / kind / name, target / name)
-    for f in [*src.glob("*.go.txt"), *(src / kind).glob("*.go.txt")]:
+    extra = list((src / "lower").glob("*.go.txt")) if kind in "wq" else []
+    for f in [*src.glob("*.go.txt"), *(src / kind).glob("*.go.txt"), *extra]:
         text = f.read_text().replace("lab.local/backend", IMPORT[kind])
         if key == "jd":
             text = text.replace("// ADD_DISPATCH_OBSERVER", 'row["dispatch"]=engine.P15Trace()')
@@ -63,6 +64,7 @@ def build(work, key, logs, refresh=False):
             [str(s) for s in cmd], cwd=target, env=env, text=True, capture_output=True, timeout=360
         )
         out = "$ " + " ".join(map(str, cmd)) + "\n" + p.stdout + p.stderr
+        out = "\n".join(x.rstrip() for x in out.split("\n"))
         with log.open("a") as f:
             f.write(
                 out.replace(str(work), "$WORK")
