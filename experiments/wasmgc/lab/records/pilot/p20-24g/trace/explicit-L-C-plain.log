@@ -1,0 +1,29 @@
+48227 execve("/workspace/scratch/wasmgc/try5/bin/w", ["/workspace/scratch/wasmgc/try5/b"..., "L-C", "compare", "explicit.wasm", "explicit.plan"], 0x7ffdf7916620 /* 5 vars */) = 0
+48227 clone(child_stack=0x168ee6dd0000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x168ee6dee090) = 48228
+48227 clone(child_stack=0x168ee6e0a000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x168ee6dee890) = 48229
+48227 clone(child_stack=0x168ee6e06000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+48228 tgkill(48227, 48227, SIGURG)      = 0
+48227 <... clone resumed>, tls=0x168ee6def090) = 48230
+48227 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48227, si_uid=1000} ---
+48229 clone(child_stack=0x168ee6e98000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x168ee6e80090) = 48231
+48231 tgkill(48227, 48227, SIGURG)      = 0
+48227 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48227, si_uid=1000} ---
+48231 tgkill(48227, 48230, SIGURG)      = 0
+48230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48227, si_uid=1000} ---
+48231 tgkill(48227, 48230, SIGURG)      = 0
+48230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48227, si_uid=1000} ---
+48231 tgkill(48227, 48230, SIGURG)      = 0
+48230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48227, si_uid=1000} ---
+48231 tgkill(48227, 48230, SIGURG)      = 0
+48230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48227, si_uid=1000} ---
+48231 tgkill(48227, 48230, SIGURG)      = 0
+48230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48227, si_uid=1000} ---
+48231 tgkill(48227, 48230, SIGURG)      = 0
+48230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48227, si_uid=1000} ---
+48231 tgkill(48227, 48230, SIGURG)      = 0
+48230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48227, si_uid=1000} ---
+48231 tgkill(48227, 48230, SIGURG)      = 0
+48230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48227, si_uid=1000} ---
+48231 tgkill(48227, 48230, SIGURG)      = 0
+48230 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48227, si_uid=1000} ---
+48229 exit_group(0)                     = ?

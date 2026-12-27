@@ -1,0 +1,9 @@
+48203 execve("/workspace/scratch/wasmgc/try5/bin/j", ["/workspace/scratch/wasmgc/try5/b"..., "J-I", "compare", "explicit.wasm", "explicit.plan"], 0x7ffcb754ad00 /* 4 vars */) = 0
+48203 clone(child_stack=0x11ea9a60c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x11ea9a62a090) = 48204
+48203 clone(child_stack=0x11ea9a646000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x11ea9a62a890) = 48205
+48204 tgkill(48203, 48203, SIGURG)      = 0
+48203 clone(child_stack=0x11ea9a642000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x11ea9a62b090) = 48206
+48205 clone(child_stack=0x11ea9a698000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS <unfinished ...>
+48203 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=48203, si_uid=1000} ---
+48205 <... clone resumed>, tls=0x11ea9a680090) = 48207
+48203 exit_group(0)                     = ?

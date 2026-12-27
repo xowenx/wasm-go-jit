@@ -159,7 +159,8 @@ func (g *guest) one(name string, args ...uint64) int32 {
 	return int32(vals[0])
 }
 func (g *guest) clear() {
-	if g.m != nil && !g.m.IsClosed() {
+	// Poll cancellation can close the instance without removing its runtime name.
+	if g.m != nil {
 		check(g.m.Close(g.ctx))
 	}
 	if g.release != nil {

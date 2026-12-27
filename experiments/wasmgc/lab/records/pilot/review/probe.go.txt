@@ -1,0 +1,29 @@
+package main
+import (
+ "context"
+ "fmt"
+ "github.com/tetratelabs/wazero"
+ "github.com/tetratelabs/wazero/api"
+ "lab.local/wasmgc/front"
+)
+func configure(ctx context.Context, mode string)(wazero.RuntimeConfig,context.Context){
+ if mode == "L-I"{return wazero.NewRuntimeConfigInterpreter(),ctx}
+ if mode == "L-C"{return wazero.NewRuntimeConfigCompiler(),ctx}
+ panic(mode)
+}
+func metrics()fields{return fields{}}
+func init(){commands["probe"]=func(s *session,a []string){
+ if a[0]=="with" {s.phase=func(ctx context.Context,m api.Module,n uint32){s.row["phase"]=n;s.row["caller"]=m.Name()}}
+ s.probe=&monitor{}
+ p,err:=front.Lower(s.raw);check(err)
+ s.row["output"]=fmt.Sprintf("%x",p.Wasm)
+ s.load(false)
+ g,e:=s.tryInstance("a");check(e)
+ if len(a)>1{
+  args:=[]uint64{}
+  for _,n:=range a[2:]{args=append(args,uint64(number(n)))}
+  val,e:=g.call(g.ctx,g.function(a[1]),args...)
+  s.row["val"]=val;check(e)
+ }
+ g.clear()
+}}

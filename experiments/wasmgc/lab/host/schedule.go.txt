@@ -131,7 +131,10 @@ func schedule(s *session, a []string) {
 		}
 	}
 	if g.m.IsClosed() {
+		r["registered_when_closed"] = s.runtime.Module("task") != nil
 		g.clear()
+		r["registered_after_close"] = s.runtime.Module("task") != nil
+		require(s.runtime.Module("task") == nil, "still registered after Close")
 		g = s.instantiate("task")
 		verify(g)
 		r["after"] = "rebuilt"

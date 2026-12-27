@@ -1,0 +1,10 @@
+{
+  "binary": "w",
+  "bytes": 9059867,
+  "sha256": "03961bf624a1a5b977c1143bfbc9aa4be952ba34fd6e81f2a230c4f020d9a258",
+  "dependencies": 156,
+  "pins": {
+    "github.com/tetratelabs/wazero": "v1.12.0"
+  },
+  "diagnostic": false
+}

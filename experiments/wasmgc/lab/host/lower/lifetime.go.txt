@@ -1,0 +1,376 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"math"
+	"runtime"
+	"slices"
+	"strings"
+	"time"
+	"weak"
+
+	"lab.local/backend/api"
+	"lab.local/wasmgc/front"
+	"lab.local/wasmgc/roots"
+)
+
+type watches []weak.Pointer[roots.Object]
+
+func (w *watches) observe(x *roots.Object) { *w = append(*w, weak.Make(x)) }
+
+//go:noinline
+func (w watches) alive() int {
+	n := 0
+	for _, p := range w {
+		if p.Value() != nil {
+			n++
+		}
+	}
+	return n
+}
+
+//go:noinline
+func (w watches) ring() bool {
+	if len(w) != 2 {
+		return false
+	}
+	a, b := w[0].Value(), w[1].Value()
+	return a != nil && b != nil && a != b && a.Links[1] == b && b.Links[1] == a
+}
+
+func (w watches) window(want int) []int {
+	out := []int{w.alive()}
+	for range 8 {
+		runtime.GC()
+		out = append(out, w.alive())
+		if out[len(out)-1] <= want {
+			break
+		}
+	}
+	return out
+}
+func caught(fn func()) (err string) {
+	defer func() {
+		if e := recover(); e != nil {
+			err = fmt.Sprint(e)
+		}
+	}()
+	fn()
+	return ""
+}
+func trapped(e error, part string) {
+	require(e != nil && strings.Contains(strings.ToLower(e.Error()), part), "expected %s: %v", part, e)
+}
+func init() {
+	commands["lifetime"] = lifetime
+	commands["nest"] = nest
+	commands["drop"] = dropInFlight
+	commands["initfail"] = initfail
+	commands["retain"] = retain
+	commands["quota"] = quota
+	commands["cancelroot"] = cancelroot
+}
+
+func lifetime(s *session, args []string) {
+	leak := args[0] == "leak"
+	var w watches
+	var spare uint32
+	var obs []fields
+	var phases []uint32
+	failedBefore := -1
+	mon := &monitor{observe: w.observe}
+	mon.before = func(a *activation, b front.Binding, v []uint64) {
+		if leak && spare == 0 && b.Operation == "drop" && uint32(v[0]) != 0 {
+			// Take one extra, real owning ticket. The guest never receives it.
+			spare = a.frame.Apply(front.Binding{Operation: "copy", In: 2}, v)
+		}
+	}
+	mon.finish = func(a *activation, err error) {
+		if err != nil {
+			failedBefore = a.frame.Count()
+		}
+	}
+	s.probe = mon
+	s.phase = func(ctx context.Context, m api.Module, id uint32) {
+		a := ctx.Value(activationKey{}).(*activation)
+		phases = append(phases, id)
+		count := a.frame.Count()
+		expected := 0
+		if id < 5 {
+			expected++
+		}
+		if leak {
+			expected++
+		}
+		targets := 0
+		if expected > 0 {
+			targets = 2
+		}
+		history := w.window(targets)
+		ring := w.ring()
+		obs = append(obs, fields{"phase": id, "roots": count, "weak": history, "ring": ring})
+		s.row["phases"] = obs
+		require(len(w) == 2 && count == expected, "phase %d: %d roots, want %d", id, count, expected)
+		if targets != 0 {
+			require(slices.Min(history) == 2 && ring, "cycle lost at phase %d", id)
+		}
+	}
+	s.load(false)
+	g := s.instantiate("cycle")
+	good := func() {
+		phases = nil
+		require(g.one("probe", 4096, 0) == 42 && slices.Equal(phases, []uint32{1, 2, 3, 4, 5, 6}), "phases %v", phases)
+	}
+	if leak {
+		err := caught(good)
+		s.row["negative_error"] = err
+		require(spare != 0 && len(phases) == 6 && err == "unreleased handle on normal return" && g.roots() == 0, "leak detector %v", err)
+		s.row["after_leak_cleanup"] = w.window(0)
+		g.clear()
+		return
+	}
+	good()
+	h := g.m.ExportedGlobal("hash")
+	require(int32(h.Get()) == 1295462523 && g.roots() == 0, "initial state")
+	w = nil
+	phases = nil
+	var records []fields
+	for k := 1; k <= 512; k++ {
+		_, err := g.call(g.ctx, g.function("probe"), 5, 1)
+		trapped(err, "unreachable")
+		records = append(records, fields{"n": k, "before": failedBefore, "after": g.roots(), "hash": int32(h.Get()), "error": err.Error()})
+		s.row["traps"] = records
+		require(len(phases) == 0 && failedBefore == 2 && g.roots() == 0 && int32(h.Get()) == 1295462523, "trap %d", k)
+		failedBefore = -1
+	}
+	require(len(w) == 1024, "missed allocations")
+	s.row["after_traps"] = w.window(0)
+	w = nil
+	good()
+	require(int32(h.Get()) == -1100062597 && g.roots() == 0, "recovery")
+	g.clear()
+	s.row["after_close"] = w.window(0)
+}
+
+func nest(s *session, _ []string) {
+	var outer, other *guest
+	var token, stale uint32
+	var depth []int
+	var cross, old, foreign, missing string
+	var entered bool
+	mon := &monitor{}
+	s.probe = mon
+	mon.before = func(a *activation, b front.Binding, v []uint64) {
+		if b.Operation == "copy" && uint32(v[0]) != 0 && !entered && token == 0 {
+			token = uint32(v[0])
+		}
+		if a.inst.depth == 2 {
+			depth = append(depth, 2)
+			if cross == "" {
+				cross = caught(func() { a.frame.Lookup(token) })
+			}
+		}
+	}
+	s.phase = func(ctx context.Context, m api.Module, n uint32) {
+		a := ctx.Value(activationKey{}).(*activation)
+		if n != 1 || entered {
+			return
+		}
+		entered = true
+		require(a.inst.owner == outer.m && a.inst.depth == 1 && token != 0, "outer identity")
+		require(a.frame.Lookup(0) == nil, "null slot")
+		missing = caught(func() { a.frame.Lookup(math.MaxUint32) })
+		foreign = caught(func() { a.bind(other.m) })
+		x := a.frame.Lookup(token)
+		require(x != nil && x.Links[1].Links[1] == x, "outer cycle")
+		sibling := other.payload.(*activation)
+		old = caught(func() { sibling.frame.Lookup(token) })
+		require(other.one("probe", 21, 0) == 42 && other.roots() == 0, "nested instance")
+		// Re-enter with a fresh exported function handle, no concurrent Call.
+		_, err := outer.call(ctx, outer.function("probe"), 5, 1)
+		trapped(err, "unreachable")
+		s.row["nested_trap"] = err.Error()
+		require(a.active && a.inst.depth == 1 && a.frame.Count() == 1 && a.frame.Lookup(token) == x, "suspended root")
+		stale = token
+	}
+	s.load(false)
+	outer, other = s.instantiate("outer"), s.instantiate("other")
+	require(outer.one("probe", 4096, 0) == 42 && stale > 0 && len(depth) > 0, "nested progress")
+	require(int32(outer.m.ExportedGlobal("hash").Get()) == 1295462523 && uint32(other.m.ExportedGlobal("hash").Get()) == expectWork(63, 123), "cross instance hash")
+	a := outer.payload.(*activation)
+	expired := caught(func() { a.frame.Lookup(stale) })
+	outer.clear()
+	closed := caught(func() { a.frame.Lookup(stale) })
+	h := s.instantiate("outer")
+	reused := caught(func() { h.payload.(*activation).frame.Lookup(stale) })
+	reasons := []string{missing, old, cross, foreign, expired, closed, reused}
+	s.row["rejections"] = reasons
+	s.row["nested_callbacks"] = len(depth)
+	for i, part := range []string{"unknown", "foreign", "foreign", "foreign caller", "stale", "closed", "stale"} {
+		require(strings.Contains(reasons[i], part), "missing rejection %d: %s", i, reasons[i])
+	}
+	require(h.one("probe", 4096, 0) == 42 && int32(h.m.ExportedGlobal("hash").Get()) == 1295462523, "rebuilt hash")
+	h.clear()
+	other.clear()
+}
+
+func initfail(s *session, _ []string) {
+	var w watches
+	var discarded []int
+	var before []int
+	s.probe = &monitor{observe: w.observe, finish: func(a *activation, err error) {
+		require(err != nil && a.inst.owner != nil, "start owner")
+		before = append(before, a.inst.data.Count())
+	}, close: func(i *instance) { discarded = append(discarded, i.data.Count()) }}
+	s.load(false)
+	var attempts []fields
+	for k := range 2 {
+		_, err := s.tryInstance("same")
+		attempts = append(attempts, fields{"error": fmt.Sprint(err), "unpublished": s.runtime.Module("same") == nil, "weak": w.window(0)})
+		s.row["attempts"] = attempts
+		s.row["globals_before"] = before
+		s.row["globals_after"] = discarded
+		trapped(err, "unreachable")
+		require(s.runtime.Module("same") == nil && len(w) == k+1 && discarded[k] == 0 && before[k] == 1, "failed start %d", k)
+	}
+}
+
+func retain(s *session, _ []string) {
+	var w watches
+	s.probe = &monitor{observe: w.observe}
+	s.load(false)
+	g := s.instantiate("dense")
+	f := func(seed uint64) {
+		require(g.one("churn", 4096, seed) == int32(4096*(2*seed+4096)) && g.roots() == 0, "dense return")
+		require(g.one("peek") == int32(2*(seed+4096)-1), "persistent global")
+	}
+	f(17)
+	require(len(w) == 8192, "allocation count")
+	s.row["while_active"] = w.window(2)
+	require(w[len(w)-2:].ring(), "active ring")
+	old := w
+	w = nil
+	f(71)
+	s.row["overwritten"] = old.window(0)
+	require(len(w) == 8192 && w[len(w)-2:].ring() && g.one("allocs") == 16384, "replacement")
+	_, e := g.call(g.ctx, g.function("release"))
+	check(e)
+	require(g.one("peek") == -1, "unreleased global")
+	s.row["released"] = w.window(0)
+	_, e = g.call(g.ctx, g.function("nullread"))
+	trapped(e, "null")
+	s.row["null_error"] = e.Error()
+	w = nil
+	f(99)
+	g.clear()
+	s.row["closed"] = w.window(0)
+}
+
+func quota(s *session, _ []string) {
+	// Same guest as the direct engine's prefetch boundary. Count successful
+	// object requests; do not compare address sizes to its internal meter.
+	n := 0
+	s.probe = &monitor{limit: &n}
+	s.load(false)
+	g := s.instantiate("one")
+	_, err := g.call(g.ctx, g.function("one"))
+	trapped(err, "object allocation limit")
+	require(g.roots() == 0, "partial allocation")
+	s.row["zero"] = err.Error()
+	n = 1
+	val := g.one("one")
+	require(val == 42 && g.roots() == 0, "one-object allowance")
+	s.row["one"] = val
+	g.clear()
+}
+
+func dropInFlight(s *session, args []string) {
+	var w watches
+	var t2, t3 int64
+	var liveAt3 int
+	wake, done := make(chan struct{}), make(chan fields, 1)
+	s.probe = &monitor{observe: w.observe}
+	var start time.Time
+	s.phase = func(ctx context.Context, m api.Module, id uint32) {
+		a := ctx.Value(activationKey{}).(*activation)
+		switch id {
+		case 1:
+			require(len(w) == 1 && a.frame.Count() == 1, "spin root")
+			s.row["active"] = w.window(1)
+			require(w.alive() == 1, "early loss")
+		case 2:
+			require(a.frame.Count() == 0, "spin root still present")
+			t2 = elapsed(start)
+			close(wake)
+		case 3:
+			t3 = elapsed(start)
+			liveAt3 = w.alive()
+		default:
+			panic("unknown spin phase")
+		}
+	}
+	s.load(true)
+	g := s.instantiate("spin")
+	go func() {
+		<-wake
+		time.Sleep(2 * time.Millisecond) // separate the request from the phase-2 callback
+		at := elapsed(start)
+		history := w.window(0)
+		done <- fields{"request": at, "done": elapsed(start), "weak": history}
+	}()
+	start = time.Now()
+	require(g.one("spin", uint64(number(args[0]))) == 42, "spin result")
+	end := elapsed(start)
+	obs := <-done
+	obs["drop"], obs["phase3"], obs["alive_at_3"], obs["return"] = t2, t3, liveAt3, end
+	obs["inside"] = t2 > 0 && t2 < obs["request"].(int64) && obs["done"].(int64) < t3 && t3 < end
+	s.row["window"] = obs
+	require(g.roots() == 0 && t3 > t2, "spin did not release")
+	g.clear()
+	s.row["after"] = w.window(0)
+	runtime.KeepAlive(w)
+}
+
+func cancelroot(s *session, _ []string) {
+	var w watches
+	var cancel context.CancelFunc
+	var before, atCancel int
+	var attempt bool
+	s.probe = &monitor{observe: w.observe, finish: func(a *activation, e error) {
+		if e != nil {
+			before = a.frame.Count()
+		}
+	}}
+	s.phase = func(ctx context.Context, _ api.Module, p uint32) {
+		if p == 1 && !attempt {
+			attempt = true
+			atCancel = ctx.Value(activationKey{}).(*activation).frame.Count()
+			cancel()
+		}
+	}
+	s.load(true)
+	g := s.instantiate("cancel")
+	ctx, stop := context.WithCancel(g.ctx)
+	cancel = stop
+	defer stop()
+	_, err := g.call(ctx, g.function("probe"), 1000000, 0)
+	s.row["cancel"] = fields{"at_request": atCancel, "at_exit": before, "after": g.roots(), "closed": g.m.IsClosed(), "error": fmt.Sprint(err)}
+	require(atCancel == 1 && g.roots() == 0 && g.m.IsClosed(), "cancel and close")
+	trapped(err, "cancel")
+	registered := s.runtime.Module("cancel") != nil
+	s.row["registered_on_cancel"] = registered
+	if registered {
+		_, busy := s.tryInstance("cancel")
+		s.row["before_explicit_close"] = fmt.Sprint(busy)
+		trapped(busy, "already been instantiated")
+	}
+	g.clear()
+	s.row["registered_after_close"] = s.runtime.Module("cancel") != nil
+	require(s.runtime.Module("cancel") == nil, "name after close")
+	s.row["after"] = w.window(0)
+	h := s.instantiate("cancel")
+	require(h.one("probe", 4096, 0) == 42 && h.roots() == 0 && int32(h.m.ExportedGlobal("hash").Get()) == 1295462523, "cancel rebuild")
+	h.clear()
+	s.row["rebuilt"] = true
+}

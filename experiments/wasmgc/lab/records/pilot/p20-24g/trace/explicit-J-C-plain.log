@@ -1,0 +1,6 @@
+48211 execve("/workspace/scratch/wasmgc/try5/bin/j", ["/workspace/scratch/wasmgc/try5/b"..., "J-C", "compare", "explicit.wasm", "explicit.plan"], 0x7fff2c6200c0 /* 4 vars */) = 0
+48211 clone(child_stack=0x2dbe73f52000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2dbe73f70090) = 48212
+48211 clone(child_stack=0x2dbe73f90000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2dbe73f70890) = 48213
+48211 clone(child_stack=0x2dbe73f8c000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2dbe73f71090) = 48214
+48213 clone(child_stack=0x2dbe74018000, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS, tls=0x2dbe74000090) = 48215
+48211 exit_group(0)                     = ?
